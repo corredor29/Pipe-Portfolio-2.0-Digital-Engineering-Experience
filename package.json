@@ -1,0 +1,59 @@
+{
+  "name": "pipe-portfolio-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && tsx scripts/sitemap.ts",
+    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run format:check && npm run lint && npm run test:coverage && npm run build",
+    "test:design-lab": "playwright test --config playwright.lab.config.ts",
+    "build:design-lab": "npm run typecheck && vite build --config vite.lab.config.ts --mode design-lab-benchmark --outDir .lab-benchmark",
+    "preview:design-lab": "vite preview --outDir .lab-benchmark --host 127.0.0.1 --port 4175 --strictPort"
+  },
+  "dependencies": {
+    "i18next": "27.2.11",
+    "lucide-react": "1.88.0",
+    "motion": "15.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "react-router": "8.5.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

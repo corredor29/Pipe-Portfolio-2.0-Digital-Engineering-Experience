@@ -1,0 +1,135 @@
+[
+  {
+    "id": "1",
+    "name": "Wendy Angelica",
+    "role": {
+      "es": "Desarrolladora Full Stack Junior",
+      "en": "Junior Full Stack Developer"
+    },
+    "company": "Campusland",
+    "quote": {
+      "es": "Tuve la oportunidad de trabajar con Felipe en varios proyectos, y puedo decir con total confianza que es una persona que se desempeña muy bien en equipo. Destaca por su puntualidad, responsabilidad y eficiencia en cada tarea que asume. Siempre aporta ideas valiosas, mantiene una excelente actitud colaborativa y cumple con sus compromisos de manera impecable. Sin duda, es un gran compañero de trabajo y un profesional en quien se puede confiar.",
+      "en": "I had the opportunity to work with Felipe on several projects, and I can say with full confidence that he is someone who performs very well in a team. He stands out for his punctuality, responsibility, and efficiency in every task he takes on. He always contributes valuable ideas, maintains an excellent collaborative attitude, and fulfills his commitments impeccably."
+    },
+    "relation": {
+      "es": "Compañera de grupo",
+      "en": "Teammate"
+    },
+    "image": "wen.jpg",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  },
+  {
+    "id": "2",
+    "name": "Heiling Bernal",
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "company": "Campusland",
+    "quote": {
+      "es": "Tuve la oportunidad de trabajar y compartir con él, y puedo decir que es una persona con una actitud muy responsable y disciplinada. Se destaca por su compromiso en cada tarea que realiza y por el conocimiento que tiene en lo que hace. Siempre busca hacer las cosas de la mejor manera, mostrando dedicación y constancia. Además, es alguien en quien se puede confiar para cumplir con sus responsabilidades y aportar positivamente al equipo.",
+      "en": "I had the opportunity to work alongside him, and I can say he is a very responsible and disciplined person. He stands out for his commitment in every task he performs and the knowledge he brings. He always seeks to do things the best way possible, showing dedication and consistency."
+    },
+    "relation": {
+      "es": "Compañera de trabajo",
+      "en": "Coworker"
+    },
+    "image": "heili.jpeg",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  },
+  {
+    "id": "3",
+    "name": "Dilan Corredor",
+    "role": {
+      "es": "Senior Developer",
+      "en": "Senior Developer"
+    },
+    "company": null,
+    "quote": {
+      "es": "Se encuentra en un proceso activo de aprendizaje, con buenas bases técnicas y gran disposición para mejorar. Se adapta rápidamente a nuevas tecnologías, aprende de forma autónoma y aplica eficazmente lo aprendido, demostrando capacidad de análisis, resolución de problemas y trabajo en equipo.",
+      "en": "He is in an active learning process, with good technical foundations and a great willingness to improve. He adapts quickly to new technologies, learns autonomously, and effectively applies what he has learned, demonstrating analytical skills, problem-solving ability, and teamwork."
+    },
+    "relation": {
+      "es": "Colaboración de proyecto",
+      "en": "Project collaboration"
+    },
+    "image": "dilan.jpg",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  },
+  {
+    "id": "4",
+    "name": "Sebastian Gualdron",
+    "role": {
+      "es": "Comercial y Product Manager",
+      "en": "Commercial & Product Manager"
+    },
+    "company": "Campusland",
+    "quote": {
+      "es": "Felipe Corredor Silva ha demostrado ser un programador con un perfil técnico sólido y una capacidad analítica destacable para la resolución de problemas complejos. Su dominio de diversos lenguajes de programación y arquitecturas de software le permite desarrollar soluciones eficientes, escalables y bien estructuradas, manteniendo siempre un código limpio y fácil de mantener.",
+      "en": "Felipe Corredor Silva has proven to be a programmer with a solid technical profile and remarkable analytical capacity for solving complex problems. His command of various programming languages and software architectures allows him to develop efficient, scalable, and well-structured solutions while maintaining clean, maintainable code."
+    },
+    "relation": {
+      "es": "Compañero de trabajo",
+      "en": "Coworker"
+    },
+    "image": "panelita.png",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  },
+  {
+    "id": "5",
+    "name": "Juan Tapias",
+    "role": {
+      "es": "Full Stack Developer Junior",
+      "en": "Junior Full Stack Developer"
+    },
+    "company": "Campusland",
+    "quote": {
+      "es": "Recomiendo a esta persona, quien ha estado acompañando a Felipe desde sus primeros aprendizajes, demostrando siempre esfuerzo por mejorar, responsabilidad y buenas bases técnicas. Su compromiso y dedicación lo hacen confiable y capaz de adaptarse rápidamente a nuevos desafíos.",
+      "en": "I recommend this person, who has been accompanying Felipe since his early learning stages, always showing effort to improve, responsibility, and good technical foundations. His commitment and dedication make him reliable and capable of quickly adapting to new challenges."
+    },
+    "relation": {
+      "es": "Compañero de bootcamp",
+      "en": "Bootcamp peer"
+    },
+    "image": "sebas.png",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  },
+  {
+    "id": "6",
+    "name": "Tomas Gonzalez",
+    "role": {
+      "es": "Desarrollador Backend Junior",
+      "en": "Junior Backend Developer"
+    },
+    "company": "Campusland",
+    "quote": {
+      "es": "Felipe Corredor es un programador sobresaliente, con gran dominio técnico y un enfoque claro en la calidad. Se destaca por su excelente trabajo en equipo y sus sólidas habilidades sociales, aportando siempre valor al grupo. Su combinación de aptitudes y actitudes lo convierte en un profesional altamente confiable y en un gran activo para cualquier proyecto.",
+      "en": "Felipe Corredor is an outstanding programmer, with strong technical expertise and a clear focus on quality. He stands out for his excellent teamwork and solid social skills, always adding value to the group. His combination of skills and attitude makes him a highly reliable professional and a great asset to any project."
+    },
+    "relation": {
+      "es": "Compañero de trabajo",
+      "en": "Coworker"
+    },
+    "image": "tomas.png",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  },
+  {
+    "id": "7",
+    "name": "Juan Cogollo",
+    "role": {
+      "es": "Desarrollador Backend Junior",
+      "en": "Junior Backend Developer"
+    },
+    "company": "Campusland",
+    "quote": {
+      "es": "Soy programador de software y como compañero recomiendo a Felipe Corredor, ya que he trabajado de la mano con él y he podido comprobar que posee múltiples habilidades técnicas que sabe aplicar eficazmente en su trabajo. Además, es una persona muy colaboradora, comprometida con mejorar continuamente y capaz de adaptarse rápidamente a nuevos desafíos.",
+      "en": "As a fellow software developer, I recommend Felipe Corredor. I have worked closely with him and can confirm that he possesses multiple technical skills that he knows how to apply effectively in his work. He is also very collaborative, committed to continuous improvement, and able to adapt quickly to new challenges."
+    },
+    "relation": {
+      "es": "Compañero de trabajo",
+      "en": "Coworker"
+    },
+    "image": "cogollo.png",
+    "source": "Portafolio v1; testimonios proporcionados por el propietario, no verificados externamente"
+  }
+]

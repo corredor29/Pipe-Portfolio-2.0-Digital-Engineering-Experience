@@ -1,0 +1,173 @@
+{
+  "sectionNum": "05 /",
+  "sectionLabel": "skills",
+  "heading1": "My",
+  "heading2": "tech",
+  "heading3": "stack.",
+  "subheading": "Technologies and tools I use to build modern products — and the skills that let me work well with any team.",
+  "tabTech": "Technical skills",
+  "tabSoft": "Soft skills",
+  "barsLabel": "Proficiency level",
+  "techLabel": "Technologies",
+  "bars": [
+    {
+      "name": "C#",
+      "level": 90,
+      "color": "#9b4f96"
+    },
+    {
+      "name": ".NET / ASP.NET",
+      "level": 88,
+      "color": "#512bd4"
+    },
+    {
+      "name": "Python",
+      "level": 90,
+      "color": "#3776ab"
+    },
+    {
+      "name": "PHP",
+      "level": 80,
+      "color": "#777bb4"
+    },
+    {
+      "name": "React",
+      "level": 82,
+      "color": "#61dafb"
+    },
+    {
+      "name": "JavaScript",
+      "level": 80,
+      "color": "#f7df1e"
+    },
+    {
+      "name": "Tailwind CSS",
+      "level": 82,
+      "color": "#06b6d4"
+    },
+    {
+      "name": "MySQL",
+      "level": 78,
+      "color": "#f59e0b"
+    },
+    {
+      "name": "Git",
+      "level": 100,
+      "color": "#f97316"
+    }
+  ],
+  "techStack": [
+    {
+      "id": "csharp",
+      "name": "C#"
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET / ASP.NET"
+    },
+    {
+      "id": "php",
+      "name": "PHP"
+    },
+    {
+      "id": "react",
+      "name": "React"
+    },
+    {
+      "id": "js",
+      "name": "JavaScript"
+    },
+    {
+      "id": "python",
+      "name": "Python"
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind"
+    },
+    {
+      "id": "html",
+      "name": "HTML/CSS"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL"
+    },
+    {
+      "id": "git",
+      "name": "Git"
+    },
+    {
+      "id": "github",
+      "name": "GitHub"
+    },
+    {
+      "id": "node",
+      "name": "Node.js"
+    }
+  ],
+  "softSkills": [
+    {
+      "emoji": "🧭",
+      "label": "Leadership",
+      "desc": "Ability to guide teams and make decisions under uncertainty.",
+      "color": "#3b82f6"
+    },
+    {
+      "emoji": "🤝",
+      "label": "Teamwork",
+      "desc": "I collaborate actively, listen, and adapt my work to the team's rhythm.",
+      "color": "#10b981"
+    },
+    {
+      "emoji": "💬",
+      "label": "Communication",
+      "desc": "I convey technical ideas clearly to both technical and non-technical audiences.",
+      "color": "#a855f7"
+    },
+    {
+      "emoji": "⚡",
+      "label": "Working under pressure",
+      "desc": "I maintain quality and focus in high-demand environments with tight deadlines.",
+      "color": "#f59e0b"
+    },
+    {
+      "emoji": "🚀",
+      "label": "Continuous learning",
+      "desc": "I quickly adapt to new technologies and methodologies autonomously.",
+      "color": "#61dafb"
+    },
+    {
+      "emoji": "🔍",
+      "label": "Problem solving",
+      "desc": "I analyze, break down and solve complex problems with logical thinking.",
+      "color": "#ec4899"
+    },
+    {
+      "emoji": "🎨",
+      "label": "Creativity",
+      "desc": "I bring original solutions and designs focused on the user experience.",
+      "color": "#f97316"
+    },
+    {
+      "emoji": "⏰",
+      "label": "Punctuality",
+      "desc": "I meet deadlines and manage my priorities efficiently.",
+      "color": "#22c55e"
+    }
+  ],
+  "stats": [
+    {
+      "value": "1+",
+      "label": "yr exp."
+    },
+    {
+      "value": "10+",
+      "label": "projects"
+    },
+    {
+      "value": "5+",
+      "label": "technologies"
+    }
+  ]
+}

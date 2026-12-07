@@ -1,0 +1,102 @@
+[
+  {
+    "file": "src/pages/design-lab/final/assets/portrait-480.webp",
+    "width": 480,
+    "height": 640,
+    "bytes": 37906,
+    "source": "src/assets/images/felipe-glasses-cutout-hero.png",
+    "sourceBytes": 939137,
+    "sourceSha256": "9c633e6b9d8fac265528861dd16027004fa414abc36c7617ae7e10dd59e00a4c",
+    "crop": null
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/portrait-800.webp",
+    "width": 800,
+    "height": 1067,
+    "bytes": 72442,
+    "source": "src/assets/images/felipe-glasses-cutout-hero.png",
+    "sourceBytes": 939137,
+    "sourceSha256": "9c633e6b9d8fac265528861dd16027004fa414abc36c7617ae7e10dd59e00a4c",
+    "crop": null
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/portrait-1200.webp",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 114670,
+    "source": "src/assets/images/felipe-glasses-cutout-hero.png",
+    "sourceBytes": 939137,
+    "sourceSha256": "9c633e6b9d8fac265528861dd16027004fa414abc36c7617ae7e10dd59e00a4c",
+    "crop": null
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/kodetto-desktop-640.webp",
+    "width": 640,
+    "height": 407,
+    "bytes": 13966,
+    "source": "src/pages/design-lab/evolution/assets/kodetto-desktop.webp",
+    "sourceBytes": 81308,
+    "sourceSha256": "104a9f3071797664e319d0d78ceb665568491e48e6fb568a89fe9f3188fc97d2",
+    "crop": [0, 0, 1100, 700]
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/kodetto-desktop-1100.webp",
+    "width": 1100,
+    "height": 700,
+    "bytes": 23230,
+    "source": "src/pages/design-lab/evolution/assets/kodetto-desktop.webp",
+    "sourceBytes": 81308,
+    "sourceSha256": "104a9f3071797664e319d0d78ceb665568491e48e6fb568a89fe9f3188fc97d2",
+    "crop": [0, 0, 1100, 700]
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/kodetto-mobile-360.webp",
+    "width": 360,
+    "height": 762,
+    "bytes": 24490,
+    "source": "src/pages/design-lab/evolution/assets/kodetto-mobile.webp",
+    "sourceBytes": 74216,
+    "sourceSha256": "eae284071ce0a53e42cc6e6d2f8399ba04a303e80271c84571755cf749c2ef80",
+    "crop": [0, 0, 520, 1100]
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/kodetto-mobile-520.webp",
+    "width": 520,
+    "height": 1100,
+    "bytes": 31468,
+    "source": "src/pages/design-lab/evolution/assets/kodetto-mobile.webp",
+    "sourceBytes": 74216,
+    "sourceSha256": "eae284071ce0a53e42cc6e6d2f8399ba04a303e80271c84571755cf749c2ef80",
+    "crop": [0, 0, 520, 1100]
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/autotaller-480.webp",
+    "width": 480,
+    "height": 230,
+    "bytes": 6010,
+    "source": "src/assets/projects/autotaller.png",
+    "sourceBytes": 177462,
+    "sourceSha256": "1f3d95c1a321d9af455aa29c3cb526c64576faf2b1c5047179da527118b57dd2",
+    "crop": null
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/autotaller-800.webp",
+    "width": 800,
+    "height": 384,
+    "bytes": 11542,
+    "source": "src/assets/projects/autotaller.png",
+    "sourceBytes": 177462,
+    "sourceSha256": "1f3d95c1a321d9af455aa29c3cb526c64576faf2b1c5047179da527118b57dd2",
+    "crop": null
+  },
+  {
+    "file": "src/pages/design-lab/final/assets/autotaller-1100.webp",
+    "width": 1100,
+    "height": 528,
+    "bytes": 17676,
+    "source": "src/assets/projects/autotaller.png",
+    "sourceBytes": 177462,
+    "sourceSha256": "1f3d95c1a321d9af455aa29c3cb526c64576faf2b1c5047179da527118b57dd2",
+    "crop": null
+  }
+]

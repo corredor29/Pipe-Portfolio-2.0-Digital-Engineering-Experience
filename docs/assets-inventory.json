@@ -1,0 +1,236 @@
+[
+  {
+    "name": "autotaller.png",
+    "bytes": 177462,
+    "sha256": "1f3d95c1a321d9af455aa29c3cb526c64576faf2b1c5047179da527118b57dd2",
+    "preserved": true
+  },
+  {
+    "name": "bet.jpg",
+    "bytes": 67610,
+    "sha256": "6b9482b3c490bcd404ffb73e02220c9ade2cf7b9ff7ba2e5f7842263123133bc",
+    "preserved": true
+  },
+  {
+    "name": "cogollo.png",
+    "bytes": 107511,
+    "sha256": "2dbb7df10760e8d4444c9b176def9945dac173f78c06b3f8e715d7af3d4fb224",
+    "preserved": true
+  },
+  {
+    "name": "coleccion.jpg",
+    "bytes": 84219,
+    "sha256": "db3d25fa802f7f345cda32193256a35d780e92a36e0c970fc3680748f778c4ea",
+    "preserved": true
+  },
+  {
+    "name": "csharp.png",
+    "bytes": 20614,
+    "sha256": "ea55759910d42b93d8f12703f747f93dc154b81565d4cf13aefd7240c6f34387",
+    "preserved": true
+  },
+  {
+    "name": "dilan.jpg",
+    "bytes": 9993,
+    "sha256": "22f3060bbf6290d59e551d256e126f8c7ed9410660c16f4400bc62c7005af00a",
+    "preserved": true
+  },
+  {
+    "name": "dotnet.png",
+    "bytes": 2727,
+    "sha256": "5466d89207576536673f4467bff13e69b69c6b9fa285170935098d83902b2b50",
+    "preserved": true
+  },
+  {
+    "name": "felipe-glasses-cutout-hero.png",
+    "bytes": 939137,
+    "sha256": "9c633e6b9d8fac265528861dd16027004fa414abc36c7617ae7e10dd59e00a4c",
+    "preserved": true
+  },
+  {
+    "name": "git.webp",
+    "bytes": 4022,
+    "sha256": "8d7b9b49718a801d0de5d0cbc1ddfccbbb5090afdee7854140cde9d7d600295c",
+    "preserved": true
+  },
+  {
+    "name": "github.png",
+    "bytes": 14596,
+    "sha256": "f11e6072680b1b19a650ec9b871fa58de4e04b5ce7e4cb50dfce88d78f62a35a",
+    "preserved": true
+  },
+  {
+    "name": "heili.jpeg",
+    "bytes": 113513,
+    "sha256": "20714303f12a9b112ea8e2b4d46e463aa41fafc2801c6a7d5c0300cbee4ac86e",
+    "preserved": true
+  },
+  {
+    "name": "Herd-1.30.0-setup.exe",
+    "bytes": 228598552,
+    "sha256": "217cac249df4d501b7cbb9b5cc2e8dadfda7f5d361082a202b27ec2223a85556",
+    "preserved": false
+  },
+  {
+    "name": "hero.png",
+    "bytes": 44919,
+    "sha256": "72a860570eddf1dd9988f26c7106c67be286bc9f2fd3303c465ce87edb1ae6cd",
+    "preserved": true
+  },
+  {
+    "name": "html-css.png",
+    "bytes": 70607,
+    "sha256": "94a944f13c087edadb493beb1411acdec4ea31aa943680df8141a126dfa7168f",
+    "preserved": true
+  },
+  {
+    "name": "JavaScript.png",
+    "bytes": 27533,
+    "sha256": "a899346c0c7cc818ebd9b4bbe7ce8a811aaeac05f55ceb1f6ecac23371d84be5",
+    "preserved": true
+  },
+  {
+    "name": "luxtime.png",
+    "bytes": 981290,
+    "sha256": "07fefe2511f5eb2096f44cbb74b61067522d5d8255bff36101901cb2ea910ab1",
+    "preserved": true
+  },
+  {
+    "name": "mysql.png",
+    "bytes": 25409,
+    "sha256": "fc380b24941e9acdd1b192a78f34ed88418cf6d36e020f320e5f265561c1e6c0",
+    "preserved": true
+  },
+  {
+    "name": "mysql_cropped.png",
+    "bytes": 7978,
+    "sha256": "59c9940ed0b1fc501e35119878190f495da9ba811c7a7a995a037808f028adbc",
+    "preserved": true
+  },
+  {
+    "name": "n8n.png",
+    "bytes": 279212,
+    "sha256": "0ac26e7c15c270dd6adf83ce8de8e7798798aeb5e45a5d1df94761b327c8138c",
+    "preserved": true
+  },
+  {
+    "name": "nexusodonto.png",
+    "bytes": 1335384,
+    "sha256": "6dc500144a8db4d0a0bc846b672e4159ce30bc37f22a9a403621bad56a640792",
+    "preserved": true
+  },
+  {
+    "name": "node.png",
+    "bytes": 30325,
+    "sha256": "3e97033239d33c12f809052e2f3d755c4e7df554519cc32404d9a000c91c4912",
+    "preserved": true
+  },
+  {
+    "name": "node.svg",
+    "bytes": 992,
+    "sha256": "3ae570b9149b86b0316710e487c89434cbe84fcfdf668544594711f790e6f2e2",
+    "preserved": true
+  },
+  {
+    "name": "panelita.png",
+    "bytes": 417811,
+    "sha256": "2dd4b225b91de15578642d1b09762462f52d5f45f00904b487e76337d12826be",
+    "preserved": true
+  },
+  {
+    "name": "php.png",
+    "bytes": 32172,
+    "sha256": "80069a19404a06ced8775110e99b6b7f1d846dd5fab44430bb659fd10273db21",
+    "preserved": true
+  },
+  {
+    "name": "portada.jpeg",
+    "bytes": 131153,
+    "sha256": "e785d737073dfb01aea5cab18b7d2ccf42d4dc2d3ae4c0ce2a348275c0d16d59",
+    "preserved": true
+  },
+  {
+    "name": "portada1-cutout.png",
+    "bytes": 1075058,
+    "sha256": "c92af32d6c53598bf200a45a208b727915fcfe57a98e694ad1ef39f1711ce55c",
+    "preserved": true
+  },
+  {
+    "name": "portada1.jpeg",
+    "bytes": 107164,
+    "sha256": "043ee0053154a6d04514f9491166fad4a0598643453883aea0cad2172e7be8c4",
+    "preserved": true
+  },
+  {
+    "name": "python.png",
+    "bytes": 26322,
+    "sha256": "a02e8d64df260d2cdc17978c5adb2eb4b66cc0679b511d1973b308a34850e77a",
+    "preserved": true
+  },
+  {
+    "name": "pythonfastapi.webp",
+    "bytes": 10084,
+    "sha256": "5e2ad82920fb787723f9705884c31d8158df0250870267f42431e3ba300bae1a",
+    "preserved": true
+  },
+  {
+    "name": "react.jpg",
+    "bytes": 49766,
+    "sha256": "7a52fbb82588f87a506cd3e6de9ca12e00fde726d876c369032771eedc998ab8",
+    "preserved": true
+  },
+  {
+    "name": "react.png",
+    "bytes": 237367,
+    "sha256": "bcdf9eac1963987e5f959f663da6c713ef8510fa7dbf6311293f573625381e40",
+    "preserved": true
+  },
+  {
+    "name": "react.svg",
+    "bytes": 4126,
+    "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+    "preserved": true
+  },
+  {
+    "name": "RinconCarmen.png",
+    "bytes": 1703590,
+    "sha256": "1ad3f816f1b4eef5940577622223d189c1f3c45c5426e6d5f3c46e8ab34490d2",
+    "preserved": true
+  },
+  {
+    "name": "sebas.png",
+    "bytes": 227930,
+    "sha256": "4dbd3de75e5fd166b31330b5af790dc9349d32f6a5a046bd4fdf43f4ec098774",
+    "preserved": true
+  },
+  {
+    "name": "smartinventory.png",
+    "bytes": 193598,
+    "sha256": "e41005c39747059a7404cdc7b2a0a04b524d513142bb323bf167b0a1832e22bb",
+    "preserved": true
+  },
+  {
+    "name": "Tailwind.png",
+    "bytes": 20011,
+    "sha256": "99251dfbeec4982a1ee7d25520febc214de05b1cd94c121acd2fb27527e6b638",
+    "preserved": true
+  },
+  {
+    "name": "tomas.png",
+    "bytes": 204643,
+    "sha256": "006528ad0f184e0415e2355c14b0b8f501e4e0d8d7b376a24be77b63a45cf877",
+    "preserved": true
+  },
+  {
+    "name": "vite.svg",
+    "bytes": 8709,
+    "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+    "preserved": true
+  },
+  {
+    "name": "wen.jpg",
+    "bytes": 37899,
+    "sha256": "5b9c7f2aa35b6fa80578c7dfc4a99dacfcfee40ca1fd2f03e4af3c2b0e093d62",
+    "preserved": true
+  }
+]

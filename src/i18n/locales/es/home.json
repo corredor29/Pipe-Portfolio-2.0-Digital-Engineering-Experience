@@ -1,0 +1,18 @@
+{
+  "greeting": "Hola soy Felipe",
+  "badge": "Disponible para proyectos",
+  "sub1": "Desarrollador",
+  "sub2": "Fullstack",
+  "sub3": "enfocado en crear experiencias modernas, rápidas y",
+  "sub4": "atractivas",
+  "cta1": "Ver proyectos",
+  "cta2": "Sobre mí",
+  "stat1": ["1", "año exp."],
+  "stat2": ["10+", "proyectos"],
+  "stat3": ["5+", "tecnologías"],
+  "floatingBadge": "Fullstack Dev Junior",
+  "scroll": "scroll",
+  "title": "Felipe Corredor",
+  "intro": "Desarrollador fullstack. Proyectos, formación y formas de contacto.",
+  "viewProjects": "Ver proyectos"
+}

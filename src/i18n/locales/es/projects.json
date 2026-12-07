@@ -1,0 +1,21 @@
+{
+  "sectionNum": "03 /",
+  "sectionLabel": "proyectos",
+  "heading1": "Mis",
+  "heading2": "proyectos",
+  "subheading": "Una selección de proyectos que muestran mis habilidades en desarrollo fullstack, desde el diseño hasta el despliegue.",
+  "filterAll": "Todos",
+  "featured": "Destacado",
+  "noDemo": "Sin demo",
+  "github": "GitHub",
+  "demo": "Demo",
+  "viewMore": "Ver más en GitHub",
+  "viewDetails": "Ver detalles",
+  "modalTitle": "Detalles del Proyecto",
+  "modalArchitecture": "Arquitectura y Desafíos",
+  "modalFeatures": "Características Clave",
+  "modalClose": "Cerrar",
+  "title": "Proyectos",
+  "archive": "Archivo histórico",
+  "description": "Selección de proyectos de desarrollo frontend, backend y automatización."
+}

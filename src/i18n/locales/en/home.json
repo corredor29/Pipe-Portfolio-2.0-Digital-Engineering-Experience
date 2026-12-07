@@ -1,0 +1,18 @@
+{
+  "greeting": "Hi, I'm Felipe",
+  "badge": "Available for projects",
+  "sub1": "",
+  "sub2": "Fullstack",
+  "sub3": "developer focused on building modern, fast and",
+  "sub4": "beautiful",
+  "cta1": "View projects",
+  "cta2": "About me",
+  "stat1": ["1", "yr exp."],
+  "stat2": ["10+", "projects"],
+  "stat3": ["5+", "technologies"],
+  "floatingBadge": "Fullstack Dev Junior",
+  "scroll": "scroll",
+  "title": "Felipe Corredor",
+  "intro": "Fullstack developer. Projects, education and ways to get in touch.",
+  "viewProjects": "View projects"
+}

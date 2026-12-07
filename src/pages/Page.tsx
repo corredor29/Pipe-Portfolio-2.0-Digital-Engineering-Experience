@@ -1,0 +1,36 @@
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
+import { Container } from '@/shared/components/layout/Container';
+import { SEO } from '@/shared/components/seo/SEO';
+import { PageTransition } from '@/shared/animations/components/PageTransition';
+import { site } from '@/app/config/site.config';
+export function Page({
+  title,
+  description,
+  children,
+  noindex = false,
+}: {
+  title: string;
+  description?: string;
+  children: ReactNode;
+  noindex?: boolean;
+}) {
+  const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
+  return (
+    <PageTransition>
+      <SEO
+        title={title}
+        description={description || t('description')}
+        canonical={`${site.url}${pathname}`}
+        language={i18n.resolvedLanguage || 'es'}
+        noindex={noindex}
+      />
+      <Container className="page">
+        <h1 tabIndex={-1}>{title}</h1>
+        {children}
+      </Container>
+    </PageTransition>
+  );
+}

@@ -1,0 +1,84 @@
+{
+  "sectionNum": "02 /",
+  "sectionLabel": "sobre mí",
+  "role": "Fullstack Developer Junior",
+  "factsLabel": "Ubicación",
+  "downloadCV": "Descargar CV",
+  "facts": [
+    {
+      "icon": "📍",
+      "label": "Ubicación",
+      "value": "Colombia"
+    },
+    {
+      "icon": "🎓",
+      "label": "Formación",
+      "value": "Desarrollador Full Stack Junior"
+    },
+    {
+      "icon": "💼",
+      "label": "Estado",
+      "value": "Disponible"
+    },
+    {
+      "icon": "🌐",
+      "label": "Idiomas",
+      "value": "ES / EN"
+    }
+  ],
+  "hobbiesLabel": "Intereses",
+  "hobbies": [
+    {
+      "emoji": "🎮",
+      "label": "Videojuegos",
+      "sub": "Strategy / RPG"
+    },
+    {
+      "emoji": "🎵",
+      "label": "Música",
+      "sub": "Cumbiar / Electrónica"
+    },
+    {
+      "emoji": "📚",
+      "label": "Lectura",
+      "sub": "Ciencia / Ficción"
+    },
+    {
+      "emoji": "🚀",
+      "label": "Tecnología",
+      "sub": "IA / Open Source"
+    },
+    {
+      "emoji": "🏓",
+      "label": "Ping Pong",
+      "sub": "Atacante"
+    },
+    {
+      "emoji": "⚽",
+      "label": "Fútbol",
+      "sub": "Jugador / Hincha"
+    }
+  ],
+  "headline1": "Construyo",
+  "headline2": "cosas",
+  "headline3": "que",
+  "headline4": "importan.",
+  "bio": "Hola soy Felipe — Desarrollador Fullstack enfocado en crear experiencias modernas, rápidas y atractivas.",
+  "bioParts": [
+    {
+      "text": "Hola soy Felipe — Desarrollador "
+    },
+    {
+      "text": "Fullstack",
+      "highlight": true
+    },
+    {
+      "text": " enfocado en crear experiencias modernas, rápidas y atractivas."
+    }
+  ],
+  "quote": "\"El código limpio no se escribe siguiendo reglas, se escribe cuidando al desarrollador que vendrá después.\"",
+  "stackLabel": "Stack principal",
+  "ctaProjects": "Ver proyectos",
+  "ctaContact": "Contacto",
+  "title": "Sobre mí"
+}

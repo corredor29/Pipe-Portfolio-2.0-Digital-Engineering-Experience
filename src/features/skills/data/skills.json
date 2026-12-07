@@ -1,0 +1,98 @@
+[
+  {
+    "id": "C#",
+    "name": "C#",
+    "category": "backend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": ".NET / ASP.NET",
+    "name": ".NET / ASP.NET",
+    "category": "backend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Python",
+    "name": "Python",
+    "category": "backend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "PHP",
+    "name": "PHP",
+    "category": "backend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Node.js",
+    "name": "Node.js",
+    "category": "backend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "React",
+    "name": "React",
+    "category": "frontend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "JavaScript",
+    "name": "JavaScript",
+    "category": "frontend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Tailwind CSS",
+    "name": "Tailwind CSS",
+    "category": "frontend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "HTML/CSS",
+    "name": "HTML/CSS",
+    "category": "frontend",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "MySQL",
+    "name": "MySQL",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "PostgreSQL",
+    "name": "PostgreSQL",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Oracle",
+    "name": "Oracle",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Supabase",
+    "name": "Supabase",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Firebase",
+    "name": "Firebase",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "Git",
+    "name": "Git",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  },
+  {
+    "id": "GitHub",
+    "name": "GitHub",
+    "category": "data",
+    "source": "archive/local-v1/src/sections/skills.jsx"
+  }
+]

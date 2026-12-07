@@ -1,0 +1,173 @@
+{
+  "sectionNum": "05 /",
+  "sectionLabel": "habilidades",
+  "heading1": "Mi",
+  "heading2": "stack",
+  "heading3": "técnico.",
+  "subheading": "Tecnologías y herramientas con las que construyo productos modernos — y las habilidades que me permiten trabajar bien con cualquier equipo.",
+  "tabTech": "Habilidades técnicas",
+  "tabSoft": "Habilidades blandas",
+  "barsLabel": "Nivel de dominio",
+  "techLabel": "Tecnologías",
+  "bars": [
+    {
+      "name": "C#",
+      "level": 90,
+      "color": "#9b4f96"
+    },
+    {
+      "name": ".NET / ASP.NET",
+      "level": 88,
+      "color": "#512bd4"
+    },
+    {
+      "name": "Python",
+      "level": 90,
+      "color": "#3776ab"
+    },
+    {
+      "name": "PHP",
+      "level": 80,
+      "color": "#777bb4"
+    },
+    {
+      "name": "React",
+      "level": 82,
+      "color": "#61dafb"
+    },
+    {
+      "name": "JavaScript",
+      "level": 80,
+      "color": "#f7df1e"
+    },
+    {
+      "name": "Tailwind CSS",
+      "level": 82,
+      "color": "#06b6d4"
+    },
+    {
+      "name": "MySQL",
+      "level": 78,
+      "color": "#f59e0b"
+    },
+    {
+      "name": "Git",
+      "level": 100,
+      "color": "#f97316"
+    }
+  ],
+  "techStack": [
+    {
+      "id": "csharp",
+      "name": "C#"
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET / ASP.NET"
+    },
+    {
+      "id": "php",
+      "name": "PHP"
+    },
+    {
+      "id": "react",
+      "name": "React"
+    },
+    {
+      "id": "js",
+      "name": "JavaScript"
+    },
+    {
+      "id": "python",
+      "name": "Python"
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind"
+    },
+    {
+      "id": "html",
+      "name": "HTML/CSS"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL"
+    },
+    {
+      "id": "git",
+      "name": "Git"
+    },
+    {
+      "id": "github",
+      "name": "GitHub"
+    },
+    {
+      "id": "node",
+      "name": "Node.js"
+    }
+  ],
+  "softSkills": [
+    {
+      "emoji": "🧭",
+      "label": "Liderazgo",
+      "desc": "Capacidad de guiar equipos y tomar decisiones bajo incertidumbre.",
+      "color": "#3b82f6"
+    },
+    {
+      "emoji": "🤝",
+      "label": "Trabajo en equipo",
+      "desc": "Colaboro activamente, escucho y adapto mi trabajo al ritmo del equipo.",
+      "color": "#10b981"
+    },
+    {
+      "emoji": "💬",
+      "label": "Comunicación",
+      "desc": "Transmito ideas técnicas con claridad a audiencias técnicas y no técnicas.",
+      "color": "#a855f7"
+    },
+    {
+      "emoji": "⚡",
+      "label": "Trabajo bajo presión",
+      "desc": "Mantengo la calidad y enfoque en entornos de alta exigencia y plazos ajustados.",
+      "color": "#f59e0b"
+    },
+    {
+      "emoji": "🚀",
+      "label": "Aprendizaje continuo",
+      "desc": "Me adapto rápidamente a nuevas tecnologías y metodologías de forma autónoma.",
+      "color": "#61dafb"
+    },
+    {
+      "emoji": "🔍",
+      "label": "Resolución de problemas",
+      "desc": "Analizo, descompongo y resuelvo problemas complejos con pensamiento lógico.",
+      "color": "#ec4899"
+    },
+    {
+      "emoji": "🎨",
+      "label": "Creatividad",
+      "desc": "Aporto soluciones originales y diseños pensados en la experiencia del usuario.",
+      "color": "#f97316"
+    },
+    {
+      "emoji": "⏰",
+      "label": "Puntualidad",
+      "desc": "Cumplo con los tiempos establecidos y gestiono mis prioridades eficientemente.",
+      "color": "#22c55e"
+    }
+  ],
+  "stats": [
+    {
+      "value": "1+",
+      "label": "año exp."
+    },
+    {
+      "value": "10+",
+      "label": "proyectos"
+    },
+    {
+      "value": "5+",
+      "label": "tecnologías"
+    }
+  ]
+}

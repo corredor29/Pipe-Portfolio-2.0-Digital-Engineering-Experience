@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portafoliopipecor.netlify.app/sitemap.xml

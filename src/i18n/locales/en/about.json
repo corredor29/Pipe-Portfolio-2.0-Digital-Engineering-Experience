@@ -1,0 +1,83 @@
+{
+  "sectionNum": "02 /",
+  "sectionLabel": "about me",
+  "role": "Fullstack Developer Junior",
+  "downloadCV": "Download CV",
+  "facts": [
+    {
+      "icon": "📍",
+      "label": "Location",
+      "value": "Colombia"
+    },
+    {
+      "icon": "🎓",
+      "label": "Education",
+      "value": "Junior Full Stack Developer"
+    },
+    {
+      "icon": "💼",
+      "label": "Status",
+      "value": "Available"
+    },
+    {
+      "icon": "🌐",
+      "label": "Languages",
+      "value": "ES / EN"
+    }
+  ],
+  "hobbiesLabel": "Interests",
+  "hobbies": [
+    {
+      "emoji": "🎮",
+      "label": "Video Games",
+      "sub": "Strategy / RPG"
+    },
+    {
+      "emoji": "🎵",
+      "label": "Music",
+      "sub": "Cumbia / Electronic"
+    },
+    {
+      "emoji": "📚",
+      "label": "Reading",
+      "sub": "Science / Fiction"
+    },
+    {
+      "emoji": "🚀",
+      "label": "Technology",
+      "sub": "AI / Open Source"
+    },
+    {
+      "emoji": "🏓",
+      "label": "Ping Pong",
+      "sub": "Attacker"
+    },
+    {
+      "emoji": "⚽",
+      "label": "Football",
+      "sub": "Player / Fan"
+    }
+  ],
+  "headline1": "I build",
+  "headline2": "things",
+  "headline3": "that",
+  "headline4": "matter.",
+  "bio": "Hi, I'm Felipe — Fullstack developer focused on building modern, fast, and engaging experiences.",
+  "bioParts": [
+    {
+      "text": "Hi, I'm Felipe — "
+    },
+    {
+      "text": "Fullstack",
+      "highlight": true
+    },
+    {
+      "text": " developer focused on building modern, fast, and engaging experiences."
+    }
+  ],
+  "quote": "\"Clean code is not written by following rules, it's written by caring about the developer who comes next.\"",
+  "stackLabel": "Main stack",
+  "ctaProjects": "View projects",
+  "ctaContact": "Contact",
+  "title": "About me"
+}

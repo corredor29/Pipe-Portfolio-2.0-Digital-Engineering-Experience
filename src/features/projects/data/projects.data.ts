@@ -414,25 +414,28 @@ export const projects: readonly Project[] = [
     tier: 'world',
     view: 'phones',
     what: {
-      es: 'Cada peso con un trabajo: finanzas personales en pesos colombianos.',
-      en: 'Every peso has a job: personal finance in Colombian pesos.',
+      es: 'Tu plata en sobres: una app Android que funciona sin internet.',
+      en: 'Your money in envelopes: an Android app that works offline.',
     },
     fact: {
       es: 'Calcula cuánto puedes gastar hoy, y ese tope no se mueve durante el día.',
       en: 'It works out how much you can spend today, and that limit stays put all day.',
     },
     role: {
-      es: 'Proyecto individual, todavía en desarrollo.',
-      en: 'Solo project, still in development.',
+      es: 'Proyecto individual, en desarrollo. Para Android 8 o posterior.',
+      en: 'Solo project, in development. For Android 8 or later.',
     },
-    architecture: null,
+    architecture: {
+      es: 'Todo corre en el teléfono: la interfaz en React usa un motor local en TypeScript, que guarda en SQLite mediante un plugin en Kotlin. La app no pide permiso de internet. La primera versión usaba una API en ASP.NET Core con PostgreSQL.',
+      en: 'Everything runs on the phone: the React interface uses a local TypeScript engine that saves to SQLite through a Kotlin plugin. The app does not ask for internet permission. The first version used an ASP.NET Core API with PostgreSQL.',
+    },
     technologies: [
-      'C#',
-      '.NET',
-      'EF Core',
-      'PostgreSQL',
+      'Kotlin',
+      'SQLite',
+      'Capacitor',
       'React',
       'TypeScript',
+      'Tailwind',
     ],
     shots: [
       {
@@ -442,8 +445,8 @@ export const projects: readonly Project[] = [
           en: 'Budget',
         },
         alt: {
-          es: 'Presupuesto del mes repartido por categorías',
-          en: 'Monthly budget split by category',
+          es: 'Presupuesto del mes repartido en sobres de colores',
+          en: 'Monthly budget split into coloured envelopes',
         },
         width: 780,
         height: 1688,
@@ -480,23 +483,27 @@ export const projects: readonly Project[] = [
     ],
     links: [
       {
+        label: { es: 'Descargar APK', en: 'Download APK' },
+        url: '/descargas/zentra-0.2.0.apk',
+      },
+      {
         label: {
           es: 'Ver código',
           en: 'View code',
         },
-        url: 'https://github.com/corredor29/Zentra',
+        url: 'https://github.com/corredor29/zentra',
       },
     ],
     seo: {
       es: {
         title: 'Zentra',
         description:
-          'Cada peso con un trabajo: finanzas personales en pesos colombianos.',
+          'Tu plata en sobres: una app Android que funciona sin internet.',
       },
       en: {
         title: 'Zentra',
         description:
-          'Every peso has a job: personal finance in Colombian pesos.',
+          'Your money in envelopes: an Android app that works offline.',
       },
     },
   },

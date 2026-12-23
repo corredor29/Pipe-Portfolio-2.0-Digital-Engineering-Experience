@@ -1,4 +1,5 @@
 import {
+  siCapacitor,
   siCss,
   siDocker,
   siDotnet,
@@ -7,6 +8,7 @@ import {
   siGit,
   siHtml5,
   siJavascript,
+  siKotlin,
   siLangchain,
   siLanggraph,
   siMysql,
@@ -15,6 +17,7 @@ import {
   siPostgresql,
   siPython,
   siReact,
+  siSqlite,
   siSupabase,
   siTailwindcss,
   siTypescript,
@@ -61,6 +64,9 @@ export const TECH: readonly Tech[] = [
   icon('Node.js', siNodedotjs),
   icon('Supabase', siSupabase),
   icon('Firebase', siFirebase),
+  icon('Kotlin', siKotlin),
+  icon('SQLite', siSqlite),
+  icon('Capacitor', siCapacitor),
   icon('Git', siGit),
 ];
 export function inkOn(hex: string): string {

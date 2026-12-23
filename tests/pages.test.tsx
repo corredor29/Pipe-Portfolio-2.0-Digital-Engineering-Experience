@@ -45,8 +45,8 @@ describe('Project pages', () => {
     ).toBeInTheDocument();
   });
   it('leaves the architecture out when it is not documented', async () => {
-    open('/proyectos/zentra');
-    await title('Zentra');
+    open('/proyectos/jarvis');
+    await title('Jarvis');
     expect(screen.queryByRole('heading', { name: 'Arquitectura' })).toBeNull();
   });
   it('lists the 24 current addresses in the sitemap', () => {

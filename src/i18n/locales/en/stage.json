@@ -22,7 +22,8 @@
     "mudanza": "I replaced Supabase with a custom API for a distributor.",
     "salas": "An API to book rooms, with Python, FastAPI and MySQL.",
     "nexus": "NexusOdonto, a dental portal with its data in Oracle.",
-    "agendabot": "AgendaBot: a Telegram bot I put together with n8n."
+    "agendabot": "AgendaBot: a Telegram bot I put together with n8n.",
+    "zentra": "Zentra: an Android app that splits your money into envelopes."
   },
   "layers": {
     "interfaz": {

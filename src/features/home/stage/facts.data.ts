@@ -77,6 +77,14 @@ const BUILT: readonly { fact: Fact; with: readonly string[] }[] = [
     with: ['Oracle'],
   },
   { fact: { key: 'agendabot', art: 'bot', tech: ['n8n'] }, with: ['n8n'] },
+  {
+    fact: {
+      key: 'zentra',
+      art: 'sobre',
+      tech: ['Kotlin', 'SQLite', 'Capacitor', 'React', 'TypeScript'],
+    },
+    with: ['Kotlin', 'SQLite', 'Capacitor'],
+  },
   { fact: FACTS[1]!, with: ['PostgreSQL', 'React', 'TypeScript', 'Tailwind'] },
   { fact: FACTS[3]!, with: ['Python', 'LangChain', 'LangGraph'] },
   { fact: ciudad!, with: ['Git'] },

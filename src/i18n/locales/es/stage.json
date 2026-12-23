@@ -22,7 +22,8 @@
     "mudanza": "Cambié Supabase por una API propia en una distribuidora.",
     "salas": "Una API para reservar salas, con Python, FastAPI y MySQL.",
     "nexus": "NexusOdonto, un portal odontológico con datos en Oracle.",
-    "agendabot": "AgendaBot: un bot de Telegram que armé con n8n."
+    "agendabot": "AgendaBot: un bot de Telegram que armé con n8n.",
+    "zentra": "Zentra: una app Android que reparte tu plata en sobres."
   },
   "layers": {
     "interfaz": {

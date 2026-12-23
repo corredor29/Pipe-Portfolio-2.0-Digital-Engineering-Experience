@@ -5,7 +5,6 @@ export const navigationItems = [
   { to: '/', key: 'inicio' },
   { to: '/proyectos', key: 'proyectos' },
   { to: '/sobre-mi', key: 'sobreMi' },
-  { to: '/sobre-mi#experience', key: 'journey' },
   { to: '/contacto', key: 'contacto' },
 ] as const;
 export function NavigationLink({
@@ -18,15 +17,9 @@ export function NavigationLink({
   onSelect?: () => void;
 }) {
   const { t } = useTranslation('navigation');
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const active =
-    item.key === 'journey'
-      ? pathname === '/sobre-mi' && hash === '#experience'
-      : item.key === 'sobreMi'
-        ? pathname === '/sobre-mi' && hash !== '#experience'
-        : item.to === '/'
-          ? pathname === '/'
-          : pathname.startsWith(item.to);
+    item.to === '/' ? pathname === '/' : pathname.startsWith(item.to);
   return (
     <Link
       to={item.to}

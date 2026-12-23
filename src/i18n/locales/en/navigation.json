@@ -8,9 +8,10 @@
   "disponible": "Available",
   "label": "Main navigation",
   "language": "Language",
-  "journey": "Journey",
   "menu": "Open menu",
   "close": "Close menu",
   "resume": "Download CV",
-  "menuShort": "Menu"
+  "menuShort": "Menu",
+  "motionOff": "Reduce motion",
+  "motionOn": "Enable 3D"
 }

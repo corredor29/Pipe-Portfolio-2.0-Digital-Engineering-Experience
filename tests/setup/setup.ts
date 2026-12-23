@@ -41,3 +41,5 @@ class TestResizeObserver implements ResizeObserver {
   disconnect() {}
 }
 window.ResizeObserver = TestResizeObserver;
+// jsdom no dibuja: sin WebGL ni 2D, como un equipo sin aceleración.
+HTMLCanvasElement.prototype.getContext = () => null;

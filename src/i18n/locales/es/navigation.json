@@ -1,16 +1,17 @@
 {
   "inicio": "Inicio",
-  "sobreMi": "Sobre m\u00ed",
+  "sobreMi": "Sobre mí",
   "proyectos": "Proyectos",
   "recomendaciones": "Recomendaciones",
   "habilidades": "Habilidades",
   "contacto": "Contacto",
   "disponible": "Disponible",
-  "label": "Navegaci\u00f3n principal",
+  "label": "Navegación principal",
   "language": "Idioma",
-  "journey": "Trayectoria",
-  "menu": "Abrir men\u00fa",
-  "close": "Cerrar men\u00fa",
+  "menu": "Abrir menú",
+  "close": "Cerrar menú",
   "resume": "Descargar CV",
-  "menuShort": "Men\u00fa"
+  "menuShort": "Menú",
+  "motionOff": "Sin movimiento",
+  "motionOn": "Activar 3D"
 }

@@ -2,13 +2,13 @@
 
 La suite `tests/e2e/exhibition.spec.ts` recorre home y directorio en español e inglés en las doce resoluciones de fase 3.1:
 
-| Grupo | Resoluciones |
-| --- | --- |
-| Móviles | 320×568, 375×667, 390×844, 430×932 |
-| Horizontal | 844×390 |
-| Tablet | 768×1024, 1024×768 |
-| Laptop y escritorio | 1280×720, 1440×900, 1920×1080 |
-| Ultrawide | 2560×1440, 3440×1440 |
+| Grupo               | Resoluciones                       |
+| ------------------- | ---------------------------------- |
+| Móviles             | 320×568, 375×667, 390×844, 430×932 |
+| Horizontal          | 844×390                            |
+| Tablet              | 768×1024, 1024×768                 |
+| Laptop y escritorio | 1280×720, 1440×900, 1920×1080      |
+| Ultrawide           | 2560×1440, 3440×1440               |
 
 Por combinación se verifica orden de cinco productos, un H1, jerarquía, destinos, imágenes decodificables, seis históricos, `html.lang`, ausencia de errores y overflow. Se generan siete PNG: hero, cada uno de los cinco productos y directorio. Total previsto de la matriz: 168 capturas, sin contar revisiones y regresión.
 

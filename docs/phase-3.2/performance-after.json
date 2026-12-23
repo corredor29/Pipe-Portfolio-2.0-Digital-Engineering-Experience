@@ -549,10 +549,7 @@
       "run": 1,
       "lcp": 2092,
       "cls": 0,
-      "longTasks": [
-        254,
-        96
-      ],
+      "longTasks": [254, 96],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -705,11 +702,7 @@
       "run": 2,
       "lcp": 2232,
       "cls": 0,
-      "longTasks": [
-        303,
-        87,
-        75
-      ],
+      "longTasks": [303, 87, 75],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -862,11 +855,7 @@
       "run": 3,
       "lcp": 2260,
       "cls": 0,
-      "longTasks": [
-        245,
-        81,
-        50
-      ],
+      "longTasks": [245, 81, 50],
       "lcpElement": {
         "tag": "IMG",
         "className": "",

@@ -9,9 +9,7 @@
       "run": 1,
       "lcp": 308,
       "cls": 0,
-      "longTasks": [
-        74
-      ],
+      "longTasks": [74],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -199,9 +197,7 @@
       "run": 2,
       "lcp": 276,
       "cls": 0,
-      "longTasks": [
-        74
-      ],
+      "longTasks": [74],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -389,9 +385,7 @@
       "run": 3,
       "lcp": 332,
       "cls": 0,
-      "longTasks": [
-        90
-      ],
+      "longTasks": [90],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -579,11 +573,7 @@
       "run": 1,
       "lcp": 2656,
       "cls": 0,
-      "longTasks": [
-        288,
-        93,
-        69
-      ],
+      "longTasks": [288, 93, 69],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -739,11 +729,7 @@
       "run": 2,
       "lcp": 2596,
       "cls": 0,
-      "longTasks": [
-        184,
-        52,
-        69
-      ],
+      "longTasks": [184, 52, 69],
       "lcpElement": {
         "tag": "IMG",
         "className": "",
@@ -899,11 +885,7 @@
       "run": 3,
       "lcp": 2756,
       "cls": 0,
-      "longTasks": [
-        233,
-        59,
-        107
-      ],
+      "longTasks": [233, 59, 107],
       "lcpElement": {
         "tag": "IMG",
         "className": "",

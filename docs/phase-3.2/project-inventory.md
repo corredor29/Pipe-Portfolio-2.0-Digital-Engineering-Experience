@@ -1,12 +1,12 @@
 # Inventario
 
-| Orden | Proyecto | Recursos publicados en Selected Work | Participación mostrada |
-| --- | --- | --- | --- |
-| 01 | Kodetto.Ai | Capturas originales desktop/móvil de fase 3.1 y Ketto del repositorio oficial | Full Stack Developer y CTO, confirmado por el propietario |
-| 02 | AutoTallerManager | Captura original de acceso y diagrama textual de ProjectReference | Desarrollo de software empresarial; alcance personal detallado pendiente |
-| 03 | NexusOdonto | Portal público original y crédito colaborativo | Liderazgo del proyecto, confirmado por el propietario |
-| 04 | SmartInventory | Captura original del storefront; código LangGraph y endpoint reales; foto del catálogo en disclosure | Desarrollo de software; alcance personal detallado pendiente |
-| 05 | Gestor de vuelos | Fragmento de contrato C# y organización real del módulo | Desarrollo colaborativo académico |
+| Orden | Proyecto          | Recursos publicados en Selected Work                                                                 | Participación mostrada                                                   |
+| ----- | ----------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 01    | Kodetto.Ai        | Capturas originales desktop/móvil de fase 3.1 y Ketto del repositorio oficial                        | Full Stack Developer y CTO, confirmado por el propietario                |
+| 02    | AutoTallerManager | Captura original de acceso y diagrama textual de ProjectReference                                    | Desarrollo de software empresarial; alcance personal detallado pendiente |
+| 03    | NexusOdonto       | Portal público original y crédito colaborativo                                                       | Liderazgo del proyecto, confirmado por el propietario                    |
+| 04    | SmartInventory    | Captura original del storefront; código LangGraph y endpoint reales; foto del catálogo en disclosure | Desarrollo de software; alcance personal detallado pendiente             |
+| 05    | Gestor de vuelos  | Fragmento de contrato C# y organización real del módulo                                              | Desarrollo colaborativo académico                                        |
 
 Archivo conservado: Hotel El Rincón del Carmen, Task Manager API, LuxTime, Liga Betplay, Collection Manager y Chat N8N AgendaBot. Categorías derivadas de tecnologías existentes: Web (2), APIs (1), Automatización (1), Software (2). No se inventaron clientes, fechas, porcentajes ni resultados.
 

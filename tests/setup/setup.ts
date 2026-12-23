@@ -22,3 +22,16 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 window.scrollTo = vi.fn();
+class TestIntersectionObserver implements IntersectionObserver {
+  readonly root = null;
+  readonly rootMargin = '';
+  readonly scrollMargin = '';
+  readonly thresholds = [];
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+window.IntersectionObserver = TestIntersectionObserver;

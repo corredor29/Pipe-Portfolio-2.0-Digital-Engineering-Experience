@@ -1,754 +1,1427 @@
 import type { Project } from '../types/project.types';
+// Textos de la auditoría del código y del historial de git (diciembre de 2026).
 export const projects: readonly Project[] = [
   {
-    id: 'kodetto-ai',
+    id: 'kodetto',
     slug: 'kodetto-ai',
-    name: 'Kodetto.Ai',
-    summary: {
+    name: {
+      es: 'Kodetto.Ai',
+      en: 'Kodetto.Ai',
+    },
+    title: 'Kodetto|.Ai',
+    tier: 'lead',
+    view: 'screens',
+    what: {
       es: 'Software empresarial e inteligencia artificial, con una identidad de producto propia.',
       en: 'Business software and artificial intelligence, with a distinct product identity.',
     },
-    description: {
-      es: 'Software empresarial e inteligencia artificial, con una identidad de producto propia.',
-      en: 'Business software and artificial intelligence, with a distinct product identity.',
-    },
+    fact: null,
     role: {
       es: 'Desarrollador Full Stack y CTO',
       en: 'Full Stack Developer & CTO',
     },
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: [
-      'C#',
-      '.NET',
-      'React',
-      'TypeScript',
-      'PostgreSQL',
-      'Tailwind CSS',
-    ],
     architecture: {
       es: 'Frontend React y TypeScript; backend C# y .NET con PostgreSQL.',
       en: 'React and TypeScript frontend; C# and .NET backend with PostgreSQL.',
     },
-    features: {
-      es: [],
-      en: [],
-    },
-    gallery: [],
-    repositories: [],
-    demo: null,
-    status: 'pending-documentation',
-    date: null,
-    featured: true,
-    historical: false,
-    results: [],
+    technologies: ['C#', '.NET', 'PostgreSQL', 'React', 'TypeScript'],
+    shots: [
+      {
+        src: 'kodetto-web',
+        label: {
+          es: 'Web pública',
+          en: 'Public site',
+        },
+        alt: {
+          es: 'Portada de Kodetto con el lema Tu idea, convertida en software',
+          en: 'Kodetto home page with the slogan Tu idea, convertida en software',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'kodetto-academia',
+        label: {
+          es: 'Academia',
+          en: 'Academy',
+        },
+        alt: {
+          es: 'Academia de Kodetto con cursos y webinars',
+          en: 'Kodetto academy with courses and webinars',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'kodetto-web-movil',
+        label: null,
+        alt: {
+          es: 'La web de Kodetto en el teléfono',
+          en: 'The Kodetto website on a phone',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Visitar kodetto.com',
+          en: 'Visit kodetto.com',
+        },
+        url: 'https://kodetto.com',
+      },
+    ],
     seo: {
       es: {
         title: 'Kodetto.Ai',
-        description: 'Caso de estudio pendiente de documentación.',
+        description:
+          'Software empresarial e inteligencia artificial, con una identidad de producto propia.',
       },
       en: {
         title: 'Kodetto.Ai',
-        description: 'Case study awaiting documentation.',
+        description:
+          'Business software and artificial intelligence, with a distinct product identity.',
       },
     },
-    source:
-      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
-    id: '7',
-    slug: 'smartinventory',
-    name: 'SmartInventory',
-    summary: {
-      es: 'Comercio de portátiles que conecta un frontend React, una API .NET y un agente en Python.',
-      en: 'Laptop commerce connecting a React frontend, a .NET API and a Python agent.',
+    id: 'jarvis',
+    slug: 'jarvis',
+    name: {
+      es: 'Jarvis',
+      en: 'Jarvis',
     },
-    description: {
-      es: 'Comercio de portátiles que conecta un frontend React, una API .NET y un agente en Python.',
-      en: 'Laptop commerce connecting a React frontend, a .NET API and a Python agent.',
+    title: 'Jarvis',
+    tier: 'world',
+    view: 'terminal',
+    what: {
+      es: 'Un asistente de consola que edita código C#.',
+      en: 'A console assistant that edits C# code.',
+    },
+    fact: {
+      es: 'Compila cada cambio y pregunta antes de aplicarlo. Si no compila, intenta repararlo hasta dos veces.',
+      en: 'It compiles every change and asks before applying it. If the build fails, it tries to repair it up to twice.',
     },
     role: {
-      es: 'Desarrollo de software',
-      en: 'Software development',
+      es: 'Proyecto individual.',
+      en: 'Solo project.',
     },
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: [
-      'React',
-      '.NET',
-      'Python',
-      'LangChain',
-      'LangGraph',
-      'PostgreSQL',
+    architecture: null,
+    technologies: ['C#', '.NET'],
+    shots: [],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Jarvis',
+      },
     ],
+    seo: {
+      es: {
+        title: 'Jarvis',
+        description: 'Un asistente de consola que edita código C#.',
+      },
+      en: {
+        title: 'Jarvis',
+        description: 'A console assistant that edits C# code.',
+      },
+    },
+  },
+  {
+    id: 'smart',
+    slug: 'smartinventory',
+    name: {
+      es: 'SmartInventory',
+      en: 'SmartInventory',
+    },
+    title: 'Smart|//|Inventory',
+    tier: 'world',
+    view: 'screens',
+    what: {
+      es: 'Inventario, tienda y un chat que también vende.',
+      en: 'Inventory, storefront and a chat that also sells.',
+    },
+    fact: {
+      es: 'Cada venta revisa el stock, lo descuenta y factura en una sola transacción.',
+      en: 'Every sale checks stock, deducts it and issues the invoice in a single transaction.',
+    },
+    role: {
+      es: 'En equipo. Hice casi todo el backend y el bot de Python.',
+      en: 'Team project. I built almost all of the backend and the Python bot.',
+    },
     architecture: {
       es: 'El frontend consume la API .NET; la API se comunica con el agente FastAPI/Python. El agente usa LangGraph y herramientas HTTP hacia el backend.',
       en: 'The frontend consumes the .NET API; the API communicates with the FastAPI/Python agent. The agent uses LangGraph and HTTP tools that call the backend.',
     },
-    features: {
-      es: [
-        'Catálogo táctico con filtros',
-        'API REST de inventario y stock',
-        'Chatbot de soporte integrado',
-      ],
-      en: [
-        'Tactical catalog with filters',
-        'Inventory and stock REST API',
-        'Built-in support chatbot',
-      ],
-    },
-    gallery: [
-      {
-        src: 'smartinventory.png',
-        alt: 'Smart Inventory',
-        width: 1854,
-        height: 933,
-      },
-    ],
-    repositories: [
-      {
-        label: 'Frontend',
-        url: 'https://github.com/corredor29/smartinventory-frontend',
-      },
-      {
-        label: 'API',
-        url: 'https://github.com/corredor29/SmartInventoryAPI',
-      },
-      {
-        label: 'Chatbot',
-        url: 'https://github.com/corredor29/smartinventory-chatbot',
-      },
-    ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: false,
-    results: [],
-    seo: {
-      es: {
-        title: 'Smart Inventory',
-        description:
-          'Inventario / e-commerce táctico con catálogo, API y chatbot. Front + SmartInventoryAPI + chatbot para gestionar equipos, stock y soporte.',
-      },
-      en: {
-        title: 'Smart Inventory',
-        description:
-          'Tactical inventory / e-commerce with catalog, API and chatbot. Frontend + SmartInventoryAPI + chatbot to manage gear, stock and support.',
-      },
-    },
-    source:
-      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
-  },
-  {
-    id: '8',
-    slug: 'autotaller-manager',
-    name: 'AutoTallerManager',
-    summary: {
-      es: 'Software empresarial para conectar clientes, vehículos, órdenes de servicio y facturación.',
-      en: 'Business software connecting customers, vehicles, service orders and invoicing.',
-    },
-    description: {
-      es: 'Software empresarial para conectar clientes, vehículos, órdenes de servicio y facturación.',
-      en: 'Business software connecting customers, vehicles, service orders and invoicing.',
-    },
-    role: {
-      es: 'Desarrollo de software empresarial',
-      en: 'Business software development',
-    },
-    context: null,
-    problem: null,
-    solution: null,
     technologies: [
       'C#',
       '.NET',
       'PostgreSQL',
-      'EF Core',
-      'JavaScript',
-      'Docker',
+      'React',
+      'Python',
+      'LangGraph',
+      'n8n',
     ],
-    architecture: {
-      es: 'API, Application, Domain e Infrastructure. API depende de Application e Infrastructure; Application depende de Domain e Infrastructure implementa los contratos de persistencia.',
-      en: 'API, Application, Domain and Infrastructure. API depends on Application and Infrastructure; Application depends on Domain and Infrastructure implements persistence contracts.',
-    },
-    features: {
-      es: [
-        'Clientes y vehículos',
-        'Órdenes de servicio',
-        'Inventario y facturación',
-      ],
-      en: ['Customers and vehicles', 'Service orders', 'Inventory and billing'],
-    },
-    gallery: [
+    shots: [
       {
-        src: 'autotaller.png',
-        alt: 'AutoTaller Management System',
-        width: 1904,
-        height: 914,
-      },
-    ],
-    repositories: [
-      {
-        label: 'Backend',
-        url: 'https://github.com/corredor29/AutoTallerManager_ProyectNET',
+        src: 'smart-tienda',
+        label: {
+          es: 'Tienda',
+          en: 'Store',
+        },
+        alt: {
+          es: 'Portada de la tienda de SmartInventory con el lema Equipa tu base',
+          en: 'SmartInventory store front page with the slogan Equipa tu base',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
       },
       {
-        label: 'Front',
-        url: 'https://github.com/corredor29/Proyect.net-Front',
+        src: 'smart-catalogo',
+        label: {
+          es: 'Catálogo',
+          en: 'Catalogue',
+        },
+        alt: {
+          es: 'Catálogo de portátiles, teclados y monitores con su stock',
+          en: 'Catalogue of laptops, keyboards and monitors with their stock',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'smart-panel',
+        label: {
+          es: 'Panel',
+          en: 'Dashboard',
+        },
+        alt: {
+          es: 'Panel con ventas semanales y ventas por categoría',
+          en: 'Dashboard with weekly sales and sales by category',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'smart-chat',
+        label: {
+          es: 'Asesor en vivo',
+          en: 'Live agent',
+        },
+        alt: {
+          es: 'Conversación entre una clienta, el bot y un asesor',
+          en: 'Conversation between a customer, the bot and an agent',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'smart-movil',
+        label: null,
+        alt: {
+          es: 'La tienda en el teléfono',
+          en: 'The store on a phone',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
       },
     ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: false,
-    results: [],
+    links: [
+      {
+        label: {
+          es: 'Backend',
+          en: 'Backend',
+        },
+        url: 'https://github.com/corredor29/SmartInventoryAPI',
+      },
+      {
+        label: {
+          es: 'Frontend',
+          en: 'Frontend',
+        },
+        url: 'https://github.com/corredor29/smartinventory-frontend',
+      },
+      {
+        label: {
+          es: 'Bot',
+          en: 'Bot',
+        },
+        url: 'https://github.com/corredor29/smartinventory-chatbot',
+      },
+    ],
     seo: {
       es: {
-        title: 'AutoTaller Management System',
-        description:
-          'Sistema de gestión de taller (.NET + front): clientes, vehículos, órdenes de servicio, inventario y facturación en un solo lugar.',
+        title: 'SmartInventory',
+        description: 'Inventario, tienda y un chat que también vende.',
       },
       en: {
-        title: 'AutoTaller Management System',
-        description:
-          'Workshop management system (.NET + frontend): customers, vehicles, service orders, inventory and billing in one place.',
+        title: 'SmartInventory',
+        description: 'Inventory, storefront and a chat that also sells.',
       },
     },
-    source:
-      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
-    id: '9',
+    id: 'nexus',
     slug: 'nexusodonto',
-    name: 'NexusOdonto',
-    summary: {
-      es: 'Una experiencia odontológica digital: interfaz pública, portal clínico y desarrollo colaborativo.',
-      en: 'A digital dental experience: public interface, clinical portal and collaborative development.',
+    name: {
+      es: 'NexusOdonto',
+      en: 'NexusOdonto',
     },
-    description: {
-      es: 'Una experiencia odontológica digital: interfaz pública, portal clínico y desarrollo colaborativo.',
-      en: 'A digital dental experience: public interface, clinical portal and collaborative development.',
+    title: 'NexusOdonto',
+    tier: 'world',
+    view: 'screens',
+    what: {
+      es: 'Una clínica dental con citas, historias clínicas y un bot de WhatsApp.',
+      en: 'A dental clinic with appointments, medical records and a WhatsApp bot.',
+    },
+    fact: {
+      es: 'Si tu odontólogo no está libre, la agenda asigna a otro que sí lo esté.',
+      en: 'If your dentist is not free, the schedule assigns another one who is.',
     },
     role: {
-      es: 'Liderazgo del proyecto · desarrollo colaborativo',
-      en: 'Project leadership · collaborative development',
+      es: 'En equipo. Hice las citas, el odontograma y gran parte del bot.',
+      en: 'Team project. I built the appointments, the dental chart and much of the bot.',
     },
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['React', '.NET', 'EF Core', 'Oracle'],
     architecture: {
       es: 'Frontend React y backend .NET con EF Core y proveedor Oracle.',
       en: 'React frontend and .NET backend with EF Core and the Oracle provider.',
     },
-    features: {
-      es: ['Gestión de citas', 'Ficha del paciente', 'Seguimiento clínico'],
-      en: ['Appointment management', 'Patient records', 'Clinical follow-up'],
-    },
-    gallery: [
+    technologies: ['C#', '.NET', 'Oracle', 'React', 'Python', 'LangGraph'],
+    shots: [
       {
-        src: 'nexusodonto.png',
-        alt: 'NexusOdonto',
-        width: 1858,
-        height: 926,
+        src: 'nexus-odontograma',
+        label: {
+          es: 'Odontograma',
+          en: 'Dental chart',
+        },
+        alt: {
+          es: 'Odontograma interactivo con piezas marcadas por diagnóstico',
+          en: 'Interactive dental chart with teeth marked by diagnosis',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'nexus-agenda',
+        label: {
+          es: 'Agenda',
+          en: 'Schedule',
+        },
+        alt: {
+          es: 'Agenda del día dividida por odontólogo',
+          en: "The day's schedule split by dentist",
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'nexus-chat',
+        label: {
+          es: 'WhatsApp',
+          en: 'WhatsApp',
+        },
+        alt: {
+          es: 'Atención de WhatsApp donde el bot agenda una limpieza',
+          en: 'WhatsApp conversation where the bot books a cleaning',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'nexus-panel',
+        label: {
+          es: 'Panel',
+          en: 'Dashboard',
+        },
+        alt: {
+          es: 'Panel clínico con las citas de hoy',
+          en: "Clinic dashboard with today's appointments",
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'nexus-movil',
+        label: null,
+        alt: {
+          es: 'La portada de NexusOdonto en el teléfono',
+          en: 'The NexusOdonto home page on a phone',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
       },
     ],
-    repositories: [
+    links: [
       {
-        label: 'GitHub',
-        url: 'https://github.com/NexusOdonto',
+        label: {
+          es: 'Backend',
+          en: 'Backend',
+        },
+        url: 'https://github.com/NexusOdonto/NexusOdontoBackend_Api',
+      },
+      {
+        label: {
+          es: 'Frontend',
+          en: 'Frontend',
+        },
+        url: 'https://github.com/NexusOdonto/NexusOdontoFrontend',
+      },
+      {
+        label: {
+          es: 'Bot',
+          en: 'Bot',
+        },
+        url: 'https://github.com/NexusOdonto/NexusOdonto_ChatBot_AI',
       },
     ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: false,
-    results: [],
     seo: {
       es: {
         title: 'NexusOdonto',
         description:
-          'Portal clínico odontológico: citas, información del paciente y seguimiento desde una experiencia frontend cuidada (org NexusOdonto).',
+          'Una clínica dental con citas, historias clínicas y un bot de WhatsApp.',
       },
       en: {
         title: 'NexusOdonto',
         description:
-          'Dental clinic portal: appointments, patient information and follow-up through a carefully crafted frontend experience (NexusOdonto org).',
+          'A dental clinic with appointments, medical records and a WhatsApp bot.',
       },
     },
-    source:
-      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
-    id: 'gestor-de-vuelos',
-    slug: 'gestor-de-vuelos',
-    name: 'Gestor de vuelos',
-    summary: {
-      es: 'Una aplicación de consola para gestionar vuelos, reservas, tiquetes y reglas operativas.',
-      en: 'A console application for flights, reservations, tickets and operational rules.',
+    id: 'zentra',
+    slug: 'zentra',
+    name: {
+      es: 'Zentra',
+      en: 'Zentra',
     },
-    description: {
-      es: 'Una aplicación de consola para gestionar vuelos, reservas, tiquetes y reglas operativas.',
-      en: 'A console application for flights, reservations, tickets and operational rules.',
+    title: 'Ze|n|tra',
+    tier: 'world',
+    view: 'phones',
+    what: {
+      es: 'Cada peso con un trabajo: finanzas personales en pesos colombianos.',
+      en: 'Every peso has a job: personal finance in Colombian pesos.',
+    },
+    fact: {
+      es: 'Calcula cuánto puedes gastar hoy, y ese tope no se mueve durante el día.',
+      en: 'It works out how much you can spend today, and that limit stays put all day.',
     },
     role: {
-      es: 'Desarrollo colaborativo · proyecto académico',
-      en: 'Collaborative development · academic project',
+      es: 'Proyecto individual, todavía en desarrollo.',
+      en: 'Solo project, still in development.',
     },
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['C#', '.NET', 'MySQL', 'EF Core', 'Spectre.Console'],
+    architecture: null,
+    technologies: [
+      'C#',
+      '.NET',
+      'EF Core',
+      'PostgreSQL',
+      'React',
+      'TypeScript',
+    ],
+    shots: [
+      {
+        src: 'zentra-presupuesto',
+        label: {
+          es: 'Presupuesto',
+          en: 'Budget',
+        },
+        alt: {
+          es: 'Presupuesto del mes repartido por categorías',
+          en: 'Monthly budget split by category',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+      {
+        src: 'zentra-hoy',
+        label: {
+          es: 'Tope de hoy',
+          en: "Today's limit",
+        },
+        alt: {
+          es: 'Pantalla de inicio con lo que queda para gastar hoy',
+          en: 'Home screen with what is left to spend today',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+      {
+        src: 'zentra-compra',
+        label: {
+          es: 'Contado o cuotas',
+          en: 'Cash or instalments',
+        },
+        alt: {
+          es: 'Simulador que compara pagar de contado o a cuotas',
+          en: 'Simulator comparing paying in full or in instalments',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Zentra',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Zentra',
+        description:
+          'Cada peso con un trabajo: finanzas personales en pesos colombianos.',
+      },
+      en: {
+        title: 'Zentra',
+        description:
+          'Every peso has a job: personal finance in Colombian pesos.',
+      },
+    },
+  },
+  {
+    id: 'auto',
+    slug: 'autotaller-manager',
+    name: {
+      es: 'AutoTaller',
+      en: 'AutoTaller',
+    },
+    title: 'AutoTaller',
+    tier: 'world',
+    view: 'screens',
+    what: {
+      es: 'Un taller mecánico completo: citas, órdenes, repuestos y facturas.',
+      en: 'A complete auto repair shop: appointments, work orders, parts and invoices.',
+    },
+    fact: {
+      es: 'Un vehículo no puede tener dos órdenes activas, ni un mecánico dos trabajos a la misma hora.',
+      en: 'A vehicle cannot have two active orders, nor a mechanic two jobs at the same time.',
+    },
+    role: {
+      es: 'Entre dos. Hice casi todo el dominio y el frontend.',
+      en: 'Built by two. I wrote almost all of the domain and the frontend.',
+    },
+    architecture: {
+      es: 'API, Application, Domain e Infrastructure. API depende de Application e Infrastructure; Application depende de Domain e Infrastructure implementa los contratos de persistencia.',
+      en: 'API, Application, Domain and Infrastructure. API depends on Application and Infrastructure; Application depends on Domain and Infrastructure implements persistence contracts.',
+    },
+    technologies: ['C#', '.NET', 'EF Core', 'PostgreSQL', 'JavaScript'],
+    shots: [
+      {
+        src: 'auto-panel',
+        label: {
+          es: 'Panel',
+          en: 'Dashboard',
+        },
+        alt: {
+          es: 'Panel del taller con órdenes por estado',
+          en: 'Workshop dashboard with orders by status',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'auto-ordenes',
+        label: {
+          es: 'Órdenes',
+          en: 'Orders',
+        },
+        alt: {
+          es: 'Lista de órdenes de servicio con mecánico y estado',
+          en: 'List of work orders with mechanic and status',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'auto-citas',
+        label: {
+          es: 'Citas',
+          en: 'Appointments',
+        },
+        alt: {
+          es: 'Lista de citas del taller',
+          en: 'List of workshop appointments',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Backend',
+          en: 'Backend',
+        },
+        url: 'https://github.com/corredor29/AutoTallerManager_ProyectNET',
+      },
+      {
+        label: {
+          es: 'Frontend',
+          en: 'Frontend',
+        },
+        url: 'https://github.com/corredor29/Proyect.net-Front',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'AutoTaller',
+        description:
+          'Un taller mecánico completo: citas, órdenes, repuestos y facturas.',
+      },
+      en: {
+        title: 'AutoTaller',
+        description:
+          'A complete auto repair shop: appointments, work orders, parts and invoices.',
+      },
+    },
+  },
+  {
+    id: 'pingpong',
+    slug: 'pingpongpage',
+    name: {
+      es: 'PingPongPage',
+      en: 'PingPongPage',
+    },
+    title: 'Ping|Pong|Page',
+    tier: 'world',
+    view: 'screens',
+    what: {
+      es: 'Torneos de tenis de mesa, de la inscripción a la final.',
+      en: 'Table tennis tournaments, from sign-up to the final.',
+    },
+    fact: {
+      es: 'Ya llevó un torneo completo: 18 jugadores y 164 partidos.',
+      en: 'It has already run a full tournament: 18 players and 164 matches.',
+    },
+    role: {
+      es: 'En equipo. Hice la transmisión en vivo con WebRTC, su chat y la administración del torneo.',
+      en: 'Team project. I built the WebRTC live stream, its chat and the tournament administration.',
+    },
+    architecture: null,
+    technologies: ['Vue', 'TypeScript', 'Firebase', 'Tailwind'],
+    shots: [
+      {
+        src: 'pingpong-posiciones',
+        label: {
+          es: 'Posiciones',
+          en: 'Standings',
+        },
+        alt: {
+          es: 'Tabla de posiciones con victorias, sets, mallas y puntos de cada jugador',
+          en: 'Standings with wins, sets, net balls and points for each player',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'pingpong-llaves',
+        label: {
+          es: 'Eliminatorias',
+          en: 'Knockouts',
+        },
+        alt: {
+          es: 'Cuadro de eliminatorias, del play-in a la gran final',
+          en: 'Knockout bracket, from the play-in to the grand final',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'pingpong-final',
+        label: {
+          es: 'Camino a la final',
+          en: 'Road to the final',
+        },
+        alt: {
+          es: 'Resultados recientes y avance de las eliminatorias',
+          en: 'Recent results and knockout progress',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'pingpong-admin',
+        label: {
+          es: 'Administración',
+          en: 'Admin',
+        },
+        alt: {
+          es: 'Panel para crear torneos y activar la transmisión en vivo',
+          en: 'Panel to create tournaments and turn on the live stream',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'pingpong-tabla-movil',
+        label: null,
+        alt: {
+          es: 'La tabla de posiciones en el teléfono',
+          en: 'The standings on a phone',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Abrir SpinApp',
+          en: 'Open SpinApp',
+        },
+        url: 'https://spinapptorneo.web.app',
+      },
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/Juan-Tapias/PingPongPage',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'PingPongPage',
+        description: 'Torneos de tenis de mesa, de la inscripción a la final.',
+      },
+      en: {
+        title: 'PingPongPage',
+        description: 'Table tennis tournaments, from sign-up to the final.',
+      },
+    },
+  },
+  {
+    id: 'hotel',
+    slug: 'hotel-rincon-del-carmen',
+    name: {
+      es: 'El Rincón del Carmen',
+      en: 'El Rincón del Carmen',
+    },
+    title: 'El Rincón del Carmen',
+    tier: 'world',
+    view: 'screens',
+    what: {
+      es: 'La web de un hotel, con reservas y panel de administración.',
+      en: 'A hotel website with bookings and an admin panel.',
+    },
+    fact: {
+      es: 'Eliges fechas y solo ves habitaciones libres: dos reservas no se cruzan.',
+      en: 'Pick your dates and only free rooms appear: two bookings never overlap.',
+    },
+    role: {
+      es: 'Proyecto individual, sin frameworks. Guarda los datos en el navegador.',
+      en: 'Solo project, no frameworks. Data is stored in the browser.',
+    },
+    architecture: null,
+    technologies: ['JavaScript', 'HTML', 'CSS'],
+    shots: [
+      {
+        src: 'hotel-reservas',
+        label: {
+          es: 'Reservas',
+          en: 'Bookings',
+        },
+        alt: {
+          es: 'Habitaciones disponibles para tres noches, con el precio total',
+          en: 'Rooms available for three nights, with the total price',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'hotel-inicio',
+        label: {
+          es: 'Inicio',
+          en: 'Home',
+        },
+        alt: {
+          es: 'Portada del hotel El Rincón del Carmen',
+          en: 'Home page of the hotel El Rincón del Carmen',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'hotel-admin',
+        label: {
+          es: 'Administración',
+          en: 'Admin',
+        },
+        alt: {
+          es: 'Panel con la lista de habitaciones',
+          en: 'Panel with the list of rooms',
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'hotel-contacto',
+        label: {
+          es: 'Contacto',
+          en: 'Contact',
+        },
+        alt: {
+          es: 'Página de contacto del hotel',
+          en: "The hotel's contact page",
+        },
+        width: 1600,
+        height: 1000,
+        phone: false,
+      },
+      {
+        src: 'hotel-movil',
+        label: null,
+        alt: {
+          es: 'La portada del hotel en el teléfono',
+          en: 'The hotel home page on a phone',
+        },
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Ver en vivo',
+          en: 'View live',
+        },
+        url: 'https://hotelrincondelcarmenr.netlify.app',
+      },
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Proyecto-de-js',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'El Rincón del Carmen',
+        description:
+          'La web de un hotel, con reservas y panel de administración.',
+      },
+      en: {
+        title: 'El Rincón del Carmen',
+        description: 'A hotel website with bookings and an admin panel.',
+      },
+    },
+  },
+  {
+    id: 'vuelos',
+    slug: 'gestor-de-vuelos',
+    name: {
+      es: 'Gestor de vuelos',
+      en: 'Gestor de vuelos',
+    },
+    title: 'Gestor de vuelos',
+    tier: 'world',
+    view: 'terminal',
+    what: {
+      es: 'Una aerolínea en la consola: reservas, tiquetes y check-in.',
+      en: 'An airline in the console: bookings, tickets and check-in.',
+    },
+    fact: {
+      es: 'Cuando el administrador cancela una reserva, entra el siguiente de la lista de espera.',
+      en: 'When the administrator cancels a booking, the next person on the waiting list gets in.',
+    },
+    role: {
+      es: 'Entre tres. Hice pagos, facturas, equipaje y la lista de espera.',
+      en: 'Built by three. I wrote payments, invoices, baggage and the waiting list.',
+    },
     architecture: {
       es: 'Arquitectura hexagonal modular: UI de consola, servicios y casos de uso, dominio con puertos y adaptadores de persistencia con EF Core/MySQL.',
       en: 'Modular hexagonal architecture: console UI, services and use cases, domain ports and EF Core/MySQL persistence adapters.',
     },
-    features: {
-      es: [],
-      en: [],
-    },
-    gallery: [],
-    repositories: [
+    technologies: ['C#', '.NET', 'EF Core', 'MySQL'],
+    shots: [],
+    links: [
       {
-        label: 'GitHub',
-        url: 'https://github.com/wen-27/GestorDeVuelosProyectoFinal-1',
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/GestorDeVuelosProyectoFinal-1',
       },
     ],
-    demo: null,
-    status: 'pending-documentation',
-    date: null,
-    featured: false,
-    historical: false,
-    results: [],
     seo: {
       es: {
         title: 'Gestor de vuelos',
-        description: 'Caso de estudio pendiente de documentación.',
+        description:
+          'Una aerolínea en la consola: reservas, tiquetes y check-in.',
       },
       en: {
         title: 'Gestor de vuelos',
-        description: 'Case study awaiting documentation.',
+        description:
+          'An airline in the console: bookings, tickets and check-in.',
       },
     },
-    source:
-      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
-    id: '1',
-    slug: 'hotel-rincon-del-carmen',
-    name: 'Hotel El Rincón del Carmen',
-    summary: {
-      es: 'Sitio web funcional que permite a los clientes explorar el hotel, consultar disponibilidad y gestionar reservas, con un panel administrativo para controlar habitaciones y reservas.',
-      en: 'Functional website that lets clients explore the hotel, check availability, and manage bookings, with an admin panel to control rooms and reservations.',
+    id: 'copiloto',
+    slug: 'copiloto-360',
+    name: {
+      es: 'Copiloto 360',
+      en: 'Copiloto 360',
     },
-    description: {
-      es: 'Sistema completo de gestión hotelera diseñado para agilizar la navegación de clientes y la gestión interna. Incluye un módulo de reservas interactivo con filtrado de disponibilidad en tiempo real y un panel de administración restringido.',
-      en: 'Complete hotel management system designed to streamline customer navigation and internal management. Features an interactive booking module with real-time availability filtering and a restricted admin dashboard.',
+    title: 'Copiloto 360',
+    tier: 'mini',
+    view: 'screens',
+    what: {
+      es: 'Mira el video de un vehículo y avisa si el conductor se duerme. En equipo.',
+      en: 'It watches video from a vehicle and warns if the driver falls asleep. Team project.',
     },
+    fact: null,
     role: null,
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    architecture: {
-      es: 'Diseñado con arquitectura por componentes modulares en JavaScript vainilla y CSS optimizado, integrado con almacenamiento de estado en memoria y persistencia dinámica en cliente.',
-      en: 'Architected using modular component patterns in vanilla JavaScript and optimized CSS, integrated with in-memory state storage and dynamic client-side persistence.',
-    },
-    features: {
-      es: [
-        'Sistema de reservas interactivo con consulta de disponibilidad.',
-        'Panel de administración para gestión de habitaciones y precios.',
-        'Interfaz responsive optimizada para dispositivos móviles.',
-        'Catálogo dinámico de servicios del hotel.',
-      ],
-      en: [
-        'Interactive booking system with real-time availability search.',
-        'Administration panel for managing room catalogs and rates.',
-        'Fully responsive interface optimized for mobile devices.',
-        'Dynamic hotel service catalog.',
-      ],
-    },
-    gallery: [
+    architecture: null,
+    technologies: ['Python', 'YOLO', 'React'],
+    shots: [
       {
-        src: 'RinconCarmen.png',
-        alt: 'Hotel El Rincón del Carmen',
-        width: 1838,
-        height: 925,
+        src: 'mini-copiloto',
+        label: null,
+        alt: {
+          es: 'Panel con las últimas alertas de cada vehículo',
+          en: 'Dashboard with the latest alerts for each vehicle',
+        },
+        width: 1300,
+        height: 739,
+        phone: false,
       },
     ],
-    repositories: [
+    links: [
       {
-        label: 'GitHub',
-        url: 'https://github.com/corredor29/Proyecto-de-js',
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Copiloto_Sally_360',
       },
     ],
-    demo: 'https://hotelrincondelcarmenr.netlify.app',
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: true,
-    results: [],
     seo: {
       es: {
-        title: 'Hotel El Rincón del Carmen',
+        title: 'Copiloto 360',
         description:
-          'Sitio web funcional que permite a los clientes explorar el hotel, consultar disponibilidad y gestionar reservas, con un panel administrativo para controlar habitaciones y reservas.',
+          'Mira el video de un vehículo y avisa si el conductor se duerme. En equipo.',
       },
       en: {
-        title: 'Hotel El Rincón del Carmen',
+        title: 'Copiloto 360',
         description:
-          'Functional website that lets clients explore the hotel, check availability, and manage bookings, with an admin panel to control rooms and reservations.',
+          'It watches video from a vehicle and warns if the driver falls asleep. Team project.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
   },
   {
-    id: '2',
-    slug: 'task-manager-api',
-    name: 'Task Manager API',
-    summary: {
-      es: 'API RESTful para gestión de tareas con autenticación JWT, roles de usuario y Registramiento de habitaciones.',
-      en: 'RESTful API for task management with JWT authentication, user roles, and room registration.',
+    id: 'tictactoe',
+    slug: 'tictactoe',
+    name: {
+      es: 'TicTacToe',
+      en: 'TicTacToe',
     },
-    description: {
-      es: 'API RESTful robusta para la gestión eficiente de tareas y equipos de trabajo. Proporciona autenticación mediante tokens JWT, manejo seguro de sesiones y control de acceso basado en roles (RBAC).',
-      en: 'Robust RESTful API for efficient task and team management. Provides authentication via JWT tokens, secure session management, and role-based access control (RBAC).',
+    title: 'TicTacToe',
+    tier: 'mini',
+    view: 'screens',
+    what: {
+      es: 'Triqui en línea con salas y revancha. Hice el frontend y el inicio con Google.',
+      en: 'Online tic-tac-toe with rooms and rematches. I built the frontend and Google sign-in.',
     },
+    fact: null,
     role: null,
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['Python', 'FastAPI', 'MySQL'],
-    architecture: {
-      es: 'Construida con Python y FastAPI siguiendo los principios de arquitectura limpia, validación estricta de esquemas con Pydantic y base de datos relacional MySQL.',
-      en: 'Built with Python and FastAPI adhering to clean architecture principles, strict schema validation via Pydantic, and relational MySQL database.',
-    },
-    features: {
-      es: [
-        'Autenticación JWT y encriptación de contraseñas.',
-        'Control de acceso basado en roles (Admin/User).',
-        'Documentación interactiva automática con Swagger / OpenAPI.',
-        'Filtrado dinámico y paginación de tareas.',
-      ],
-      en: [
-        'JWT Authentication and password hashing.',
-        'Role-Based Access Control (Admin/User).',
-        'Automatic interactive documentation via Swagger / OpenAPI.',
-        'Dynamic task filtering and pagination.',
-      ],
-    },
-    gallery: [
+    architecture: null,
+    technologies: ['.NET', 'SignalR', 'JavaScript'],
+    shots: [
       {
-        src: 'pythonfastapi.webp',
-        alt: 'Task Manager API',
-        width: 1280,
-        height: 720,
+        src: 'mini-tictactoe',
+        label: null,
+        alt: {
+          es: 'Tablero de triqui con equis rosadas y círculos celestes',
+          en: 'Tic-tac-toe board with pink crosses and light blue circles',
+        },
+        width: 640,
+        height: 640,
+        phone: false,
       },
     ],
-    repositories: [
+    links: [
       {
-        label: 'GitHub',
-        url: 'https://github.com/corredor29/fasapi-python-',
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/-TicTacToe_App_SignalR_frontend-',
       },
     ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: true,
-    results: [],
     seo: {
       es: {
-        title: 'Task Manager API',
+        title: 'TicTacToe',
         description:
-          'API RESTful para gestión de tareas con autenticación JWT, roles de usuario y Registramiento de habitaciones.',
+          'Triqui en línea con salas y revancha. Hice el frontend y el inicio con Google.',
       },
       en: {
-        title: 'Task Manager API',
+        title: 'TicTacToe',
         description:
-          'RESTful API for task management with JWT authentication, user roles, and room registration.',
+          'Online tic-tac-toe with rooms and rematches. I built the frontend and Google sign-in.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
   },
   {
-    id: '3',
+    id: 'luxtime',
     slug: 'luxtime',
-    name: 'LuxTime - Corporate Website',
-    summary: {
-      es: 'El objetivo es representar visualmente todas las páginas y funcionalidades principales de la marca, sin incluir lógica funcional ni backend.',
-      en: 'The goal is to visually represent all the main pages and functionalities of the brand, without functional logic or backend.',
+    name: {
+      es: 'LuxTime',
+      en: 'LuxTime',
     },
-    description: {
-      es: 'Plataforma web corporativa y landing page de alta fidelidad visual para LuxTime. Enfocada en transmitir elegancia, branding de lujo y una experiencia de navegación fluida.',
-      en: 'High-fidelity corporate website and landing page for LuxTime. Designed to convey elegance, luxury branding, and a smooth user experience.',
+    title: 'LuxTime',
+    tier: 'mini',
+    view: 'screens',
+    what: {
+      es: 'La maqueta web de una marca de relojes. Participé en equipo.',
+      en: 'A website mock-up for a watch brand. I took part as a team member.',
     },
+    fact: null,
     role: null,
-    context: null,
-    problem: null,
-    solution: null,
+    architecture: null,
     technologies: ['HTML', 'CSS'],
-    architecture: {
-      es: 'Maquetación semántica estructurada en HTML5 y CSS3 puro con variables CSS personalizadas y diseño responsive sin librerías pesadas.',
-      en: 'Semantic HTML5 layout with custom CSS variables and responsive design without heavy external UI dependencies.',
-    },
-    features: {
-      es: [
-        'Diseño UI/UX de alta calidad orientado a marcas de lujo.',
-        'Secciones interactivas de catálogo y presentación de productos.',
-        'Optimización de tiempos de carga y estructura semántica SEO.',
-      ],
-      en: [
-        'High-quality UI/UX design targeted for luxury brands.',
-        'Interactive catalog and product showcase sections.',
-        'Fast load-time optimization and SEO semantic structure.',
-      ],
-    },
-    gallery: [
+    shots: [
       {
-        src: 'luxtime.png',
-        alt: 'LuxTime - Corporate Website',
-        width: 1842,
-        height: 929,
+        src: 'mini-luxtime',
+        label: null,
+        alt: {
+          es: 'Portada de LuxTime con el lema Elegancia pura',
+          en: 'LuxTime home page with the slogan Elegancia pura',
+        },
+        width: 1200,
+        height: 750,
+        phone: false,
       },
     ],
-    repositories: [
+    links: [
       {
-        label: 'GitHub',
+        label: {
+          es: 'Ver en vivo',
+          en: 'View live',
+        },
+        url: 'https://wen-27.github.io/proyecto-html/',
+      },
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
         url: 'https://github.com/wen-27/proyecto-html',
       },
     ],
-    demo: 'https://wen-27.github.io/proyecto-html/',
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: true,
-    results: [],
     seo: {
       es: {
-        title: 'LuxTime - Corporate Website',
+        title: 'LuxTime',
         description:
-          'El objetivo es representar visualmente todas las páginas y funcionalidades principales de la marca, sin incluir lógica funcional ni backend.',
+          'La maqueta web de una marca de relojes. Participé en equipo.',
       },
       en: {
-        title: 'LuxTime - Corporate Website',
+        title: 'LuxTime',
         description:
-          'The goal is to visually represent all the main pages and functionalities of the brand, without functional logic or backend.',
+          'A website mock-up for a watch brand. I took part as a team member.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
   },
   {
-    id: '4',
-    slug: 'liga-betplay',
-    name: 'Liga Betplay - C#',
-    summary: {
-      es: 'Simulación de la Liga BetPlay en consola usando POO, estructuras en memoria y LINQ. Permite registrar equipos, simular partidos, actualizar estadísticas y consultar métricas del torneo.',
-      en: 'Console simulation of the BetPlay League using OOP, in-memory structures, and LINQ. Register teams, simulate matches, update stats, and query tournament metrics.',
+    id: 'cv',
+    slug: 'analizador-de-cv',
+    name: {
+      es: 'Analizador de CV',
+      en: 'CV Analyser',
     },
-    description: {
-      es: 'Simulador completo de la Liga BetPlay desarrollado en C#. Permite gestionar la tabla de posiciones, simular resultados de partidos, calcular estadísticas avanzadas y administrar plantillas de equipos.',
-      en: 'Complete BetPlay League simulator developed in C#. Allows managing standings, simulating match results, calculating advanced statistics, and managing team rosters.',
+    title: 'Analizador de CV',
+    tier: 'mini',
+    view: 'screens',
+    what: {
+      es: 'Dos modelos de IA puntúan una hoja de vida y la comparan con la oferta.',
+      en: 'Two AI models score a résumé and compare it with the job offer.',
     },
+    fact: null,
     role: null,
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['C#', 'POO', 'LINQ'],
-    architecture: {
-      es: 'Desarrollado con Programación Orientada a Objetos (POO), principios SOLID, uso intensivo de LINQ para consultas eficientes en memoria y patrones de arquitectura de consola.',
-      en: 'Developed with Object-Oriented Programming (OOP), SOLID principles, heavy LINQ usage for efficient in-memory queries, and console architectural patterns.',
-    },
-    features: {
-      es: [
-        'Gestión de equipos, jugadores y cuerpo técnico.',
-        'Simulación de partidos con cálculo dinámico de marcadores.',
-        'Consultas avanzadas de estadísticas de torneo con LINQ.',
-        'Menú de consola interactivo y estructurado.',
-      ],
-      en: [
-        'Team, player, and technical staff management.',
-        'Match simulation with dynamic score calculation.',
-        'Advanced tournament statistics queries using LINQ.',
-        'Structured interactive console menu.',
-      ],
-    },
-    gallery: [
+    architecture: null,
+    technologies: ['Python', 'Streamlit', 'PostgreSQL'],
+    shots: [
       {
-        src: 'bet.jpg',
-        alt: 'Liga Betplay - C#',
-        width: 1200,
-        height: 650,
+        src: 'mini-cv',
+        label: null,
+        alt: {
+          es: 'Resultado del análisis: 82 puntos, con la nota de cada modelo',
+          en: 'Analysis result: 82 points, with the score from each model',
+        },
+        width: 1100,
+        height: 803,
+        phone: false,
       },
     ],
-    repositories: [
+    links: [
       {
-        label: 'GitHub',
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Analizador_Hoja_d_Vd',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Analizador de CV',
+        description:
+          'Dos modelos de IA puntúan una hoja de vida y la comparan con la oferta.',
+      },
+      en: {
+        title: 'CV Analyser',
+        description:
+          'Two AI models score a résumé and compare it with the job offer.',
+      },
+    },
+  },
+  {
+    id: 'hand',
+    slug: 'hand-tracking',
+    name: {
+      es: 'Hand Tracking',
+      en: 'Hand Tracking',
+    },
+    title: 'Hand Tracking',
+    tier: 'mini',
+    view: 'demo',
+    what: {
+      es: 'Abre programas según cuántos dedos le muestres a la cámara. Prueba una seña.',
+      en: 'It opens programs depending on how many fingers you show the camera. Try a sign.',
+    },
+    fact: null,
+    role: null,
+    architecture: null,
+    technologies: ['Python', 'MediaPipe'],
+    shots: [],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Hand-Tracking',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Hand Tracking',
+        description:
+          'Abre programas según cuántos dedos le muestres a la cámara. Prueba una seña.',
+      },
+      en: {
+        title: 'Hand Tracking',
+        description:
+          'It opens programs depending on how many fingers you show the camera. Try a sign.',
+      },
+    },
+  },
+  {
+    id: 'liga',
+    slug: 'liga-betplay',
+    name: {
+      es: 'Liga BetPlay',
+      en: 'Liga BetPlay',
+    },
+    title: 'Liga BetPlay',
+    tier: 'mini',
+    view: 'demo',
+    what: {
+      es: 'Registra equipos, simula partidos y ordena la tabla en la consola. Entre dos.',
+      en: 'It registers teams, simulates matches and sorts the table in the console. Built by two.',
+    },
+    fact: null,
+    role: null,
+    architecture: null,
+    technologies: ['C#'],
+    shots: [],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
         url: 'https://github.com/corredor29/Liga_Betplay_cshap',
       },
     ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: true,
-    results: [],
     seo: {
       es: {
-        title: 'Liga Betplay - C#',
+        title: 'Liga BetPlay',
         description:
-          'Simulación de la Liga BetPlay en consola usando POO, estructuras en memoria y LINQ. Permite registrar equipos, simular partidos, actualizar estadísticas y consultar métricas del torneo.',
+          'Registra equipos, simula partidos y ordena la tabla en la consola. Entre dos.',
       },
       en: {
-        title: 'Liga Betplay - C#',
+        title: 'Liga BetPlay',
         description:
-          'Console simulation of the BetPlay League using OOP, in-memory structures, and LINQ. Register teams, simulate matches, update stats, and query tournament metrics.',
+          'It registers teams, simulates matches and sorts the table in the console. Built by two.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
   },
   {
-    id: '5',
-    slug: 'collection-manager',
-    name: 'Collection Manager',
-    summary: {
-      es: 'Aplicación de consola en Python para gestionar colecciones personales de libros, películas o música, permitiendo organizar títulos, registrar detalles y valorar cada elemento de manera sencilla y estructurada.',
-      en: 'Console app in Python to manage personal collections of books, films, or music, organizing titles, recording details, and rating each item simply and structurally.',
-    },
-    description: {
-      es: 'Herramienta de consola en Python para organizar y catalogar colecciones personales de entretenimiento (libros, películas y música). Permite gestionar inventarios de manera rápida y estructurada.',
-      en: 'Python console utility for organizing and cataloging personal entertainment collections (books, movies, and music). Facilitates fast and structured inventory management.',
-    },
-    role: null,
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['Python', 'POO'],
-    architecture: {
-      es: 'Programado bajo el paradigma de POO con manejo modular de clases, serialización de datos y validaciones de entrada de usuario.',
-      en: 'Programmed using OOP paradigms with modular class design, data serialization, and input validations.',
-    },
-    features: {
-      es: [
-        'Gestión CRUD de colecciones personales.',
-        'Sistema de valoraciones y comentarios por ítem.',
-        'Búsqueda rápida y filtrado por categoría o autor.',
-        'Persistencia de datos en disco.',
-      ],
-      en: [
-        'CRUD management of personal collections.',
-        'Rating and review system per item.',
-        'Fast search and filtering by category or author.',
-        'Data persistence to disk.',
-      ],
-    },
-    gallery: [
-      {
-        src: 'coleccion.jpg',
-        alt: 'Collection Manager',
-        width: 1000,
-        height: 684,
-      },
-    ],
-    repositories: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/wen-27/proyecto-python',
-      },
-    ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: true,
-    results: [],
-    seo: {
-      es: {
-        title: 'Collection Manager',
-        description:
-          'Aplicación de consola en Python para gestionar colecciones personales de libros, películas o música, permitiendo organizar títulos, registrar detalles y valorar cada elemento de manera sencilla y estructurada.',
-      },
-      en: {
-        title: 'Collection Manager',
-        description:
-          'Console app in Python to manage personal collections of books, films, or music, organizing titles, recording details, and rating each item simply and structurally.',
-      },
-    },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
-  },
-  {
-    id: '6',
+    id: 'bot',
     slug: 'agendabot',
-    name: 'Chat N8n AgendaBot',
-    summary: {
-      es: 'AgendaBot es un bot en Telegram que gestiona citas, tareas y recordatorios, usando Google Sheets como base de datos ligera y manteniendo flujos coherentes con estados persistentes.',
-      en: 'AgendaBot is a Telegram bot that manages appointments, tasks, and reminders using Google Sheets as a lightweight database and maintaining coherent flows with persistent states.',
+    name: {
+      es: 'AgendaBot',
+      en: 'AgendaBot',
     },
-    description: {
-      es: 'Bot automatizado de Telegram integrado con n8n y Google Sheets. Actúa como un asistente virtual inteligente para la programación de citas, recordatorios y respuestas automáticas.',
-      en: 'Automated Telegram bot integrated with n8n and Google Sheets. Serves as a smart virtual assistant for scheduling appointments, reminders, and auto-replies.',
+    title: 'AgendaBot',
+    tier: 'mini',
+    view: 'demo',
+    what: {
+      es: 'Un bot de Telegram para citas y tareas, armado con 363 nodos de n8n.',
+      en: 'A Telegram bot for appointments and tasks, built with 363 n8n nodes.',
     },
+    fact: null,
     role: null,
-    context: null,
-    problem: null,
-    solution: null,
-    technologies: ['N8n', 'Telegram API'],
-    architecture: {
-      es: 'Flujo de trabajo orquestado en n8n mediante nodos de automatización, integración con la API de Telegram Bots y Webhooks, usando Google Sheets como base de datos en tiempo real.',
-      en: 'Workflow orchestrated in n8n via automation nodes, integrating with Telegram Bot API Webhooks and utilizing Google Sheets as a live database.',
-    },
-    features: {
-      es: [
-        'Agendamiento automático de citas vía chat.',
-        'Sincronización instantánea con Google Sheets.',
-        'Sistema de notificaciones y recordatorios programados.',
-        'Manejo dinámico de estados de conversación.',
-      ],
-      en: [
-        'Automated chat appointment scheduling.',
-        'Instant synchronization with Google Sheets.',
-        'Scheduled notification and reminder system.',
-        'Dynamic conversation state management.',
-      ],
-    },
-    gallery: [
+    architecture: null,
+    technologies: ['n8n', 'Google Sheets'],
+    shots: [],
+    links: [
       {
-        src: 'n8n.png',
-        alt: 'Chat N8n AgendaBot',
-        width: 1200,
-        height: 625,
-      },
-    ],
-    repositories: [
-      {
-        label: 'GitHub',
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
         url: 'https://github.com/corredor29/proyecto-n8n-pipe',
       },
     ],
-    demo: null,
-    status: 'documented',
-    date: null,
-    featured: false,
-    historical: true,
-    results: [],
     seo: {
       es: {
-        title: 'Chat N8n AgendaBot',
+        title: 'AgendaBot',
         description:
-          'AgendaBot es un bot en Telegram que gestiona citas, tareas y recordatorios, usando Google Sheets como base de datos ligera y manteniendo flujos coherentes con estados persistentes.',
+          'Un bot de Telegram para citas y tareas, armado con 363 nodos de n8n.',
       },
       en: {
-        title: 'Chat N8n AgendaBot',
+        title: 'AgendaBot',
         description:
-          'AgendaBot is a Telegram bot that manages appointments, tasks, and reminders using Google Sheets as a lightweight database and maintaining coherent flows with persistent states.',
+          'A Telegram bot for appointments and tasks, built with 363 n8n nodes.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
   },
-] satisfies Project[];
-export const findProject = (slug: string) =>
+  {
+    id: 'cleanshop',
+    slug: 'cleanshop',
+    name: {
+      es: 'CleanShop',
+      en: 'CleanShop',
+    },
+    title: 'CleanShop',
+    tier: 'mini',
+    view: 'screens',
+    what: {
+      es: 'API de productos por capas, con límite de peticiones por IP.',
+      en: 'A layered products API with rate limiting by IP.',
+    },
+    fact: null,
+    role: null,
+    architecture: null,
+    technologies: ['.NET', 'PostgreSQL'],
+    shots: [
+      {
+        src: 'mini-cleanshop',
+        label: null,
+        alt: {
+          es: 'Rutas de productos en Swagger',
+          en: 'Product routes in Swagger',
+        },
+        width: 1200,
+        height: 640,
+        phone: false,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/CleanShop2026',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'CleanShop',
+        description:
+          'API de productos por capas, con límite de peticiones por IP.',
+      },
+      en: {
+        title: 'CleanShop',
+        description: 'A layered products API with rate limiting by IP.',
+      },
+    },
+  },
+  {
+    id: 'salas',
+    slug: 'reserva-de-salas',
+    name: {
+      es: 'Reserva de salas',
+      en: 'Room Booking',
+    },
+    title: 'Reserva de salas',
+    tier: 'mini',
+    view: 'screens',
+    what: {
+      es: 'Una API para reservar salas, con sesión y permisos de administrador.',
+      en: 'An API to book rooms, with sign-in and administrator permissions.',
+    },
+    fact: null,
+    role: null,
+    architecture: null,
+    technologies: ['Python', 'FastAPI', 'MySQL'],
+    shots: [
+      {
+        src: 'mini-salas',
+        label: null,
+        alt: {
+          es: 'Rutas de reservas y usuarios en la documentación de FastAPI',
+          en: 'Booking and user routes in the FastAPI documentation',
+        },
+        width: 1200,
+        height: 688,
+        phone: false,
+      },
+    ],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/fasapi-python-',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Reserva de salas',
+        description:
+          'Una API para reservar salas, con sesión y permisos de administrador.',
+      },
+      en: {
+        title: 'Room Booking',
+        description:
+          'An API to book rooms, with sign-in and administrator permissions.',
+      },
+    },
+  },
+  {
+    id: 'coleccion',
+    slug: 'collection-manager',
+    name: {
+      es: 'Colección',
+      en: 'Collection',
+    },
+    title: 'Colección',
+    tier: 'mini',
+    view: 'demo',
+    what: {
+      es: 'Libros, películas y música ordenados desde la consola. En equipo.',
+      en: 'Books, films and music organised from the console. Team project.',
+    },
+    fact: null,
+    role: null,
+    architecture: null,
+    technologies: ['Python'],
+    shots: [],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/wen-27/proyecto-python',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Colección',
+        description:
+          'Libros, películas y música ordenados desde la consola. En equipo.',
+      },
+      en: {
+        title: 'Collection',
+        description:
+          'Books, films and music organised from the console. Team project.',
+      },
+    },
+  },
+  {
+    id: 'csharp',
+    slug: 'practica-csharp',
+    name: {
+      es: 'Práctica de C#',
+      en: 'C# Practice',
+    },
+    title: 'Práctica de C#',
+    tier: 'mini',
+    view: 'demo',
+    what: {
+      es: 'Unos treinta ejercicios de consola, de los primeros bucles a LINQ.',
+      en: 'Around thirty console exercises, from first loops to LINQ.',
+    },
+    fact: null,
+    role: null,
+    architecture: null,
+    technologies: ['C#'],
+    shots: [],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29?tab=repositories&q=ejerci',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Práctica de C#',
+        description:
+          'Unos treinta ejercicios de consola, de los primeros bucles a LINQ.',
+      },
+      en: {
+        title: 'C# Practice',
+        description:
+          'Around thirty console exercises, from first loops to LINQ.',
+      },
+    },
+  },
+];
+export const findProject = (slug: string): Project | undefined =>
   projects.find((project) => project.slug === slug);
+export const projectsByTier = (tier: Project['tier']): readonly Project[] =>
+  projects.filter((project) => project.tier === tier);

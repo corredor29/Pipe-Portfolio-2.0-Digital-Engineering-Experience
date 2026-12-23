@@ -1,5 +1,5 @@
 import { imageUrl } from '@/shared/lib/images';
-import type { ProjectImage } from '../types/project.types';
+import type { ProjectImage } from '../types/legacy-project.types';
 export function ProjectGallery({ images }: { images: ProjectImage[] }) {
   return (
     <div className="gallery">

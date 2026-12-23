@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { loadEnv } from 'vite';
 const environment = loadEnv('production', process.cwd(), 'VITE_');
-import { projects } from '../src/features/projects/data/projects.data';
+import { projects } from '../src/features/projects/data/legacy-projects.data';
 const url = new URL(
   environment.VITE_SITE_URL || 'https://portafoliopipecor.netlify.app',
 );

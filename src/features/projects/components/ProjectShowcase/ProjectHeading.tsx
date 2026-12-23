@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Project } from '../../types/project.types';
+import type { Project } from '../../types/legacy-project.types';
 export function ProjectHeading({
   project,
   number,

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { languageOf } from '@/shared/types/content';
 import { PipeArrow } from '@/shared/components/branding/PipeArrow';
 import { Link } from 'react-router';
-import type { Project } from '../../types/project.types';
+import type { Project } from '../../types/legacy-project.types';
 export function ProjectMetadata({ project }: { project: Project }) {
   const { t, i18n } = useTranslation('exhibition');
   const lang = languageOf(i18n.resolvedLanguage || 'es');

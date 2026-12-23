@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { languageOf } from '@/shared/types/content';
-import type { Project } from '../types/project.types';
+import type { Project } from '../types/legacy-project.types';
 import { ProjectGallery } from './ProjectGallery';
 export function ProjectDetail({ project }: { project: Project }) {
   const { t, i18n } = useTranslation('projects');

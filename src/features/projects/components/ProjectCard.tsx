@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { languageOf } from '@/shared/types/content';
-import type { Project } from '../types/project.types';
+import type { Project } from '../types/legacy-project.types';
 export function ProjectCard({ project }: { project: Project }) {
   const { t, i18n } = useTranslation('projects');
   const language = languageOf(i18n.resolvedLanguage || 'es');

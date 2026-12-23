@@ -3,8 +3,8 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { languageOf } from '@/shared/types/content';
 import { PipeArrow } from '@/shared/components/branding/PipeArrow';
-import { projects } from '../../data/projects.data';
-import type { Project } from '../../types/project.types';
+import { projects } from '../../data/legacy-projects.data';
+import type { Project } from '../../types/legacy-project.types';
 const categories = ['all', 'web', 'api', 'automation', 'software'] as const;
 function category(project: Project) {
   if (project.technologies.includes('N8n')) return 'automation';

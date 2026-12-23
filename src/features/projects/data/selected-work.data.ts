@@ -1,4 +1,4 @@
-import { findProject } from './projects.data';
+import { findProject } from './legacy-projects.data';
 import type { ExhibitionSlug } from '../types/exhibition.types';
 export const selectedSlugs = [
   'kodetto-ai',

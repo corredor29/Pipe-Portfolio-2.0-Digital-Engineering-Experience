@@ -144,7 +144,7 @@ export function AuthorNav({
         <div className="bc-nav-tools">
           {languages}
           <a
-            href="/documents/HojaDeVida_FelipeCorreder.pdf"
+            href="/documents/HojaDeVida_FelipeCorredor.pdf"
             download
             className="bc-cv"
             aria-label={copy.resume}
@@ -235,7 +235,7 @@ export function AuthorNav({
         </nav>
         <div className="bc-menu-footer">
           {languages}
-          <a href="/documents/HojaDeVida_FelipeCorreder.pdf" download>
+          <a href="/documents/HojaDeVida_FelipeCorredor.pdf" download>
             {copy.resume}
             <PipeArrow />
           </a>

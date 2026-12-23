@@ -1,3 +1,4 @@
+import { site } from '@/app/config/site.config';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -51,7 +52,7 @@ export function Navbar() {
         <LanguageSwitcher />
         <a
           className="pipe-nav-cv"
-          href="/documents/HojaDeVida_FelipeCorreder.pdf"
+          href={site.resume}
           download
           aria-label={t('resume')}
         >

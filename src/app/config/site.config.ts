@@ -5,4 +5,5 @@ export const site = {
   description:
     'Portafolio profesional de Felipe Corredor, desarrollador fullstack.',
   github: 'https://github.com/corredor29',
+  resume: '/documents/HojaDeVida_FelipeCorredor.pdf',
 };

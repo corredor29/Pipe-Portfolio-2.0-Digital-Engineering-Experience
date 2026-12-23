@@ -1,3 +1,4 @@
+import { site } from '@/app/config/site.config';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PipeLogo } from '../branding/PipeLogo';
@@ -101,7 +102,7 @@ export function MobileNavigation() {
         </nav>
         <div className="pipe-menu-footer">
           <LanguageSwitcher />
-          <a href="/documents/HojaDeVida_FelipeCorreder.pdf" download>
+          <a href={site.resume} download>
             {t('resume')}
             <PipeArrow />
           </a>

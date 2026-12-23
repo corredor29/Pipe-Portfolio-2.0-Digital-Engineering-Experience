@@ -244,6 +244,6 @@ test('Final / exact gallery order, actual case routes and source assets', async 
     );
   }
   expect(
-    (await request.get('/documents/HojaDeVida_FelipeCorreder.pdf')).status(),
+    (await request.get('/documents/HojaDeVida_FelipeCorredor.pdf')).status(),
   ).toBe(200);
 });

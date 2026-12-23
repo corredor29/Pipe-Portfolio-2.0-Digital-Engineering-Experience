@@ -90,7 +90,7 @@ export function BeyondCodeLab({ variant }: { variant: Variant }) {
             </ul>
             <a
               className="bc-about-cv"
-              href="/documents/HojaDeVida_FelipeCorreder.pdf"
+              href="/documents/HojaDeVida_FelipeCorredor.pdf"
               download
             >
               {copy.resume}

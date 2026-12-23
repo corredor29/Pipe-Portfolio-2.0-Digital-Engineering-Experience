@@ -117,7 +117,7 @@ export function FinalHero({
           </MagneticLink>
           <a
             className="fs-resume"
-            href="/documents/HojaDeVida_FelipeCorreder.pdf"
+            href="/documents/HojaDeVida_FelipeCorredor.pdf"
             download
           >
             {copy.cvShort}

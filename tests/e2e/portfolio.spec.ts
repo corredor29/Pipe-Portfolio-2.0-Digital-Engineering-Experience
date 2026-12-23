@@ -102,7 +102,7 @@ test('serves direct internal routes, metadata, CV and missing project handling',
     'href',
     /\/proyectos\/nexusodonto$/,
   );
-  const cv = await request.get('/documents/HojaDeVida_FelipeCorreder.pdf');
+  const cv = await request.get('/documents/HojaDeVida_FelipeCorredor.pdf');
   expect(cv.ok()).toBe(true);
   expect(cv.headers()['content-type']).toContain('application/pdf');
   await page.goto('/proyectos/missing');

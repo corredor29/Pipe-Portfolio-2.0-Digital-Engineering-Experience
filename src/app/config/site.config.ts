@@ -1,3 +1,4 @@
+import { resumePath } from '@/shared/config/resume';
 import { env } from './env.config';
 export const site = {
   name: 'Felipe Corredor',
@@ -5,5 +6,5 @@ export const site = {
   description:
     'Portafolio profesional de Felipe Corredor, desarrollador fullstack.',
   github: 'https://github.com/corredor29',
-  resume: '/documents/HojaDeVida_FelipeCorredor.pdf',
+  resume: resumePath,
 };

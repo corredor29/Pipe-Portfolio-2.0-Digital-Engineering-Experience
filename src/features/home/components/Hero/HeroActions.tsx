@@ -1,4 +1,4 @@
-import { site } from '@/app/config/site.config';
+import { resumePath } from '@/shared/config/resume';
 import { useTranslation } from 'react-i18next';
 import { PipeArrow } from '@/shared/components/branding/PipeArrow';
 export function HeroActions({ essential }: { essential: boolean }) {
@@ -41,7 +41,7 @@ export function HeroActions({ essential }: { essential: boolean }) {
           <span>{t('heroLink')}</span>
           <PipeArrow />
         </a>
-        <a className="fs-resume" href={site.resume} download>
+        <a className="fs-resume" href={resumePath} download>
           {t('cvShort')}
           <PipeArrow direction="up" />
         </a>

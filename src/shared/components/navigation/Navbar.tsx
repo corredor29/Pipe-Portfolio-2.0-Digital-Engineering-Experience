@@ -1,4 +1,4 @@
-import { site } from '@/app/config/site.config';
+import { resumePath } from '@/shared/config/resume';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -52,7 +52,7 @@ export function Navbar() {
         <LanguageSwitcher />
         <a
           className="pipe-nav-cv"
-          href={site.resume}
+          href={resumePath}
           download
           aria-label={t('resume')}
         >

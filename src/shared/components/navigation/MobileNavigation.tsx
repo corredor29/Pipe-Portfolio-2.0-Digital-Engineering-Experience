@@ -1,4 +1,4 @@
-import { site } from '@/app/config/site.config';
+import { resumePath } from '@/shared/config/resume';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PipeLogo } from '../branding/PipeLogo';
@@ -102,7 +102,7 @@ export function MobileNavigation() {
         </nav>
         <div className="pipe-menu-footer">
           <LanguageSwitcher />
-          <a href={site.resume} download>
+          <a href={resumePath} download>
             {t('resume')}
             <PipeArrow />
           </a>

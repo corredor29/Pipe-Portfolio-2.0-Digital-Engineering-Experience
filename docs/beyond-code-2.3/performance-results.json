@@ -1,0 +1,295 @@
+{
+  "measuredAt": "2026-12-07T15:45:19.452Z",
+  "browser": "Chromium / Playwright",
+  "limitation": "Local synthetic laboratory, not Lighthouse or field data. CLS is cumulative over the observed window; no INP claim.",
+  "runs": [
+    {
+      "profile": "desktop-unthrottled",
+      "run": 1,
+      "lcp": 828,
+      "cls": 0.005816268004115226,
+      "longTasks": [83, 107, 156],
+      "fcp": 828,
+      "ttfb": 227,
+      "resources": [
+        {
+          "name": "/assets/design-lab-benchmark-BoKBlKvH.js",
+          "bytes": 147821,
+          "duration": 142
+        },
+        {
+          "name": "/assets/design-lab-benchmark-VcnqpMZW.css",
+          "bytes": 12150,
+          "duration": 64.1000000089407
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 9
+        },
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 7.399999991059303
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 8.5
+        },
+        {
+          "name": "/assets/kodetto-desktop-1100-Bh6sUwix.webp",
+          "bytes": 23530,
+          "duration": 7.299999997019768
+        },
+        {
+          "name": "/assets/kodetto-mobile-360-D4EXM_R9.webp",
+          "bytes": 24790,
+          "duration": 7.0999999940395355
+        },
+        {
+          "name": "/assets/autotaller-800-CIZ9ca8n.webp",
+          "bytes": 11842,
+          "duration": 11.399999991059303
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true
+    },
+    {
+      "profile": "desktop-unthrottled",
+      "run": 2,
+      "lcp": 344,
+      "cls": 0.005816268004115226,
+      "longTasks": [51, 107],
+      "fcp": 344,
+      "ttfb": 14.799999997019768,
+      "resources": [
+        {
+          "name": "/assets/design-lab-benchmark-BoKBlKvH.js",
+          "bytes": 147821,
+          "duration": 63.79999999701977
+        },
+        {
+          "name": "/assets/design-lab-benchmark-VcnqpMZW.css",
+          "bytes": 12150,
+          "duration": 11.099999994039536
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 6.5
+        },
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 7.100000008940697
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 4.700000002980232
+        },
+        {
+          "name": "/assets/kodetto-desktop-1100-Bh6sUwix.webp",
+          "bytes": 23530,
+          "duration": 15
+        },
+        {
+          "name": "/assets/kodetto-mobile-360-D4EXM_R9.webp",
+          "bytes": 24790,
+          "duration": 15
+        },
+        {
+          "name": "/assets/autotaller-800-CIZ9ca8n.webp",
+          "bytes": 11842,
+          "duration": 18.299999997019768
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true
+    },
+    {
+      "profile": "desktop-unthrottled",
+      "run": 3,
+      "lcp": 344,
+      "cls": 0.005816268004115226,
+      "longTasks": [112],
+      "fcp": 344,
+      "ttfb": 7.699999988079071,
+      "resources": [
+        {
+          "name": "/assets/design-lab-benchmark-BoKBlKvH.js",
+          "bytes": 147821,
+          "duration": 73.70000000298023
+        },
+        {
+          "name": "/assets/design-lab-benchmark-VcnqpMZW.css",
+          "bytes": 12150,
+          "duration": 10.099999994039536
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 5.4000000059604645
+        },
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 4.5
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 5
+        },
+        {
+          "name": "/assets/kodetto-desktop-1100-Bh6sUwix.webp",
+          "bytes": 23530,
+          "duration": 7.5999999940395355
+        },
+        {
+          "name": "/assets/kodetto-mobile-360-D4EXM_R9.webp",
+          "bytes": 24790,
+          "duration": 10.900000005960464
+        },
+        {
+          "name": "/assets/autotaller-800-CIZ9ca8n.webp",
+          "bytes": 11842,
+          "duration": 12.799999997019768
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true
+    },
+    {
+      "profile": "mobile-4x-1.6Mbps-150ms",
+      "run": 1,
+      "lcp": 2856,
+      "cls": 0.03261250800409155,
+      "longTasks": [234, 335, 545, 96],
+      "fcp": 2328,
+      "ttfb": 153.6000000089407,
+      "resources": [
+        {
+          "name": "/assets/design-lab-benchmark-BoKBlKvH.js",
+          "bytes": 147821,
+          "duration": 968.2999999970198
+        },
+        {
+          "name": "/assets/design-lab-benchmark-VcnqpMZW.css",
+          "bytes": 12150,
+          "duration": 287
+        },
+        {
+          "name": "/assets/portrait-480-TN2Pjr2b.webp",
+          "bytes": 38206,
+          "duration": 626.0999999940395
+        },
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 499.59999999403954
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 857.8999999910593
+        },
+        {
+          "name": "/assets/kodetto-mobile-520-_LC0J3_R.webp",
+          "bytes": 31768,
+          "duration": 402.40000000596046
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true
+    },
+    {
+      "profile": "mobile-4x-1.6Mbps-150ms",
+      "run": 2,
+      "lcp": 2748,
+      "cls": 0.03261250800409155,
+      "longTasks": [252, 250, 505, 96],
+      "fcp": 2240,
+      "ttfb": 154.5,
+      "resources": [
+        {
+          "name": "/assets/design-lab-benchmark-BoKBlKvH.js",
+          "bytes": 147821,
+          "duration": 1003.1000000089407
+        },
+        {
+          "name": "/assets/design-lab-benchmark-VcnqpMZW.css",
+          "bytes": 12150,
+          "duration": 306.5
+        },
+        {
+          "name": "/assets/portrait-480-TN2Pjr2b.webp",
+          "bytes": 38206,
+          "duration": 645.7000000029802
+        },
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 491.5
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 923.2999999970198
+        },
+        {
+          "name": "/assets/kodetto-mobile-520-_LC0J3_R.webp",
+          "bytes": 31768,
+          "duration": 461.70000000298023
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true
+    },
+    {
+      "profile": "mobile-4x-1.6Mbps-150ms",
+      "run": 3,
+      "lcp": 2980,
+      "cls": 0.03261250800409155,
+      "longTasks": [310, 311, 618, 50],
+      "fcp": 2484,
+      "ttfb": 152.29999999701977,
+      "resources": [
+        {
+          "name": "/assets/design-lab-benchmark-BoKBlKvH.js",
+          "bytes": 147821,
+          "duration": 1006
+        },
+        {
+          "name": "/assets/design-lab-benchmark-VcnqpMZW.css",
+          "bytes": 12150,
+          "duration": 303.19999998807907
+        },
+        {
+          "name": "/assets/portrait-480-TN2Pjr2b.webp",
+          "bytes": 38206,
+          "duration": 645.2000000029802
+        },
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 511
+        },
+        {
+          "name": "/assets/portrait-800-D1S3ewnj.webp",
+          "bytes": 72742,
+          "duration": 830.6000000089407
+        },
+        {
+          "name": "/assets/kodetto-mobile-520-_LC0J3_R.webp",
+          "bytes": 31768,
+          "duration": 349.70000000298023
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true
+    }
+  ]
+}

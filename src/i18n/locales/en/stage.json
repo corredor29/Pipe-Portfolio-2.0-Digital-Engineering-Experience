@@ -1,0 +1,99 @@
+{
+  "title": "Felipe Corredor. Beyond Code",
+  "portrait": "Felipe Corredor with the Kodetto mascot on his shoulder",
+  "work": "See my work",
+  "resume": "Download CV",
+  "available": "I'm available",
+  "another": "Show another fact about me",
+  "anotherShort": "Another fact about me",
+  "idle": "All switched off: time to play.",
+  "techList": "Technologies I work with: {{list}}.",
+  "facts": {
+    "sistema": "I build backends in C# and .NET, and the screens that use them too.",
+    "kodetto": "I'm building Kodetto.Ai. The hedgehog on my shoulder is its mascot.",
+    "idiomas": "I speak Spanish and English. With databases, SQL.",
+    "inventario": "I gave an inventory an AI assistant: SmartInventory.",
+    "ciudad": "I live in Bucaramanga, Colombia, and work remotely.",
+    "juego": "Attacking ping pong, RPGs and cumbia. None of this is needed there.",
+    "taller": "I built AutoTaller Manager with it, for auto repair shops.",
+    "torneo": "PingPongPage: table tennis tournaments with live video.",
+    "distribuidora": "A distributor's API: sales, cash register and inventory.",
+    "carmen": "El Rincón del Carmen: a hotel website with bookings.",
+    "mudanza": "I replaced Supabase with a custom API for a distributor.",
+    "salas": "An API to book rooms, with Python, FastAPI and MySQL.",
+    "nexus": "NexusOdonto, a dental portal with its data in Oracle.",
+    "agendabot": "AgendaBot: a Telegram bot I put together with n8n."
+  },
+  "layers": {
+    "interfaz": {
+      "name": "Interface",
+      "title": "What the client sees",
+      "text": "A clear way in: what Kodetto does, who it is for and what comes next."
+    },
+    "api": {
+      "name": "API",
+      "title": "What happens on click",
+      "text": "The click travels as a request. The server receives it and hands it to whoever decides.",
+      "lines": [
+        "The request arrives",
+        "The proposal is found",
+        "The rules are checked"
+      ]
+    },
+    "reglas": {
+      "name": "Rules",
+      "title": "What the business decides",
+      "text": "If the client accepts twice, the second time changes nothing.",
+      "lines": [
+        "Has it expired?",
+        "Was it already accepted?",
+        "If all is well, it is accepted"
+      ]
+    },
+    "datos": {
+      "name": "Data",
+      "title": "What gets saved",
+      "text": "The answer is saved only once.",
+      "lines": ["Proposal accepted", "Date recorded", "No duplicates"]
+    }
+  },
+  "layerLabel": "{{name}} layer of Kodetto.Ai",
+  "inside": "Inside Kodetto.Ai",
+  "scene": "Felipe Corredor in front of the layers of Kodetto.Ai: interface, API, rules and data",
+  "introText": "A platform to sell, contract and deliver software. I am its full stack developer and CTO.",
+  "openTitle": "Accept the quote.",
+  "openText": "Watch where your click goes.",
+  "demo": {
+    "accept": "Accept the quote",
+    "again": "Accept again",
+    "expired": "Try an expired one",
+    "note": "This is a simulation: it does not connect to Kodetto.",
+    "runs": {
+      "first": {
+        "log": [
+          "The client taps “Accept”",
+          "The request arrives",
+          "It has not expired",
+          "It is saved only once"
+        ],
+        "end": "Proposal accepted. The contract comes next."
+      },
+      "again": {
+        "log": [
+          "The client taps “Accept” again",
+          "The request arrives",
+          "It was already accepted"
+        ],
+        "end": "No changes. Nothing is duplicated."
+      },
+      "expired": {
+        "log": [
+          "The client opens an old link",
+          "The request arrives",
+          "The proposal has expired"
+        ],
+        "end": "Not accepted. They can ask for an update."
+      }
+    }
+  }
+}

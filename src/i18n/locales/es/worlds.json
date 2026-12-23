@@ -1,0 +1,26 @@
+{
+  "screensOf": "Pantallas de {{name}}",
+  "github": "{{label}} de {{name}} en GitHub",
+  "madeWith": "Hecho con {{list}}.",
+  "open": "Ver el proyecto",
+  "openLabel": "Ver el proyecto {{name}}",
+  "more": "Más proyectos",
+  "note": "Las pantallas son reales. Los nombres y datos de personas son de ejemplo.",
+  "jarvis": {
+    "group": "Órdenes de Jarvis",
+    "find": "Buscar un símbolo",
+    "all": "Todas las órdenes"
+  },
+  "hand": {
+    "group": "Elige una seña",
+    "sign0": "Mano cerrada",
+    "sign2": "2 dedos",
+    "sign3": "3 dedos",
+    "sign4": "4 dedos",
+    "sign5": "Mano abierta"
+  },
+  "architecture": "Arquitectura",
+  "others": "Otros proyectos",
+  "previous": "Proyecto anterior",
+  "next": "Proyecto siguiente"
+}

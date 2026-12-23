@@ -1,0 +1,57 @@
+[
+  {
+    "source": "D:\\Documentos\\AutoTallerManager_ProyectNET\\Api\\Api.csproj",
+    "exists": true,
+    "sha256": "6726785ee2b016b3045e3a324e569249ef36c2d2cb79062b641124de3e3a8476"
+  },
+  {
+    "source": "D:\\Documentos\\AutoTallerManager_ProyectNET\\Application\\Application.csproj",
+    "exists": true,
+    "sha256": "cbda937b2ac53fbd1bfec509df73c5c5ac6a028481a192411efc10378b7498c2"
+  },
+  {
+    "source": "D:\\Documentos\\AutoTallerManager_ProyectNET\\Infrastructure\\Infrastructure.csproj",
+    "exists": true,
+    "sha256": "61c4e5fceef99bcd466a027e69cc8df4af32e25a474a33c681e987c30813180a"
+  },
+  {
+    "source": "D:\\Documentos\\Proyect.net-Front\\README.md",
+    "exists": true,
+    "sha256": "b7917bf401594023ca6c9d19d08a12180e39c453ab153b3e3aacbdcbc011f949"
+  },
+  {
+    "source": "D:\\Documentos\\NexusOdontoBackend_Api\\Infrastructure\\Infrastructure.csproj",
+    "exists": true,
+    "sha256": "629de09d6cf8f80f1d3300f754fe0f22f1f3ca78abb24041931900edae97570d"
+  },
+  {
+    "source": "D:\\Documentos\\NexusOdontoFrontend\\package.json",
+    "exists": true,
+    "sha256": "bd346ce8f11ae5affc995b03814330204f9cc0d4883b7ebe36b77daa691547da"
+  },
+  {
+    "source": "D:\\Documentos\\smartinventory-frontend\\src\\api\\chatApi.ts",
+    "exists": true,
+    "sha256": "e89ce99a93cb793deb50f6922de9fc98f21a06a902c98f8936d45553d46ee7da"
+  },
+  {
+    "source": "D:\\Documentos\\SmartInventoryAPI\\Api\\Controllers\\ChatController.cs",
+    "exists": true,
+    "sha256": "a97c54a78021935177ae30bdc28ff9a6d9caf5d0a3185302ed8432e47fae62f5"
+  },
+  {
+    "source": "D:\\Documentos\\smartinventory-chatbot\\app\\graph\\builder.py",
+    "exists": true,
+    "sha256": "5f726d420e7fbbc8db6a7d11f129724da21cecbc58cffab2d344c8df44788a96"
+  },
+  {
+    "source": "D:\\Documentos\\smartinventory-chatbot\\requirements.txt",
+    "exists": true,
+    "sha256": "9cc68f41bf10cb5a801132e37d5daceb812371b41f5e5514d2b812c2760f5336"
+  },
+  {
+    "source": "D:\\Documentos\\GestorDeVuelosProyectoFinal-1\\src\\Moduls\\Flights\\Application\\Interfaces\\IFlightsOperationalService.cs",
+    "exists": true,
+    "sha256": "a055952465d993b5ad6f209159fabb11edcf9039d51bcb742538f618709c23b0"
+  }
+]

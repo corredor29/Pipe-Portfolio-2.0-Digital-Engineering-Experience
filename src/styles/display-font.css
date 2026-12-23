@@ -1,0 +1,8 @@
+@import '@fontsource/league-gothic/latin-400.css';
+
+/* Mismo ancho que League Gothic, para que el título no salte al cargarla. */
+@font-face {
+  font-family: 'League Gothic Fallback';
+  src: local('Impact');
+  size-adjust: 133%;
+}

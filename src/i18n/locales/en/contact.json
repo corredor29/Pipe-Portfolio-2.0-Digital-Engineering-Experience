@@ -1,0 +1,21 @@
+{
+  "subheading": "Have a project, an idea, or just want to connect? Write to me and I'll get back to you as soon as possible.",
+  "title": "Contact",
+  "name": "Name",
+  "email": "Email address",
+  "subject": "Subject",
+  "message": "Message",
+  "send": "Send message",
+  "sending": "Sending…",
+  "success": "Message sent. Thank you for writing.",
+  "error": "Unable to send. Try again or use the direct email address.",
+  "invalid": "Check the fields: name, valid email, subject and message of at least 10 characters.",
+  "unconfigured": "The form is not configured yet. Please use the direct email address.",
+  "required": "All fields are required.",
+  "heading": "Shall we build something?",
+  "hello": "Hi Felipe. I’m",
+  "about": "and I’m writing about",
+  "reply": "Reply to me at",
+  "copy": "Copy email",
+  "copied": "Email copied"
+}

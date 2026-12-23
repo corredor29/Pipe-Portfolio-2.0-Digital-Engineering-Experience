@@ -1,0 +1,51 @@
+:root {
+  --gutter: clamp(1.25rem, 4vw, 6rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Base de la portada y de los proyectos: no afecta a las demás páginas. */
+.pf {
+  font-family: 'Pipe Grotesk', system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  --ice: #bcdffe;
+  --ink: #0b0d10;
+  --night: #0e1318;
+  --paper: #eff2f5;
+  --violet: #7c5cf0;
+}
+:where(.pf) :where(h1, h2, h3, p, ol, ul, figure) {
+  margin: 0;
+}
+:where(.pf) :where(ol, ul) {
+  list-style: none;
+  padding: 0;
+}
+:where(.pf) a {
+  color: inherit;
+}
+:where(.pf) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.pf) :where(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.pf :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.pf .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

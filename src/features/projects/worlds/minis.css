@@ -1,0 +1,426 @@
+@import '../../../styles/pf.css';
+/* Más proyectos: la lista a un lado y un solo proyecto en grande. La sección toma los colores del elegido. */
+.minis {
+  position: relative;
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-rows: auto repeat(11, auto) 1fr;
+  column-gap: clamp(3rem, 7vw, 8rem);
+  align-items: start;
+  min-height: 100vh;
+  padding: clamp(6rem, 13vh, 9rem) var(--gutter) clamp(4rem, 9vh, 7rem);
+  background: var(--m-bg);
+  color: var(--m-fg);
+  transition:
+    background-color 0.45s var(--ease),
+    color 0.3s;
+}
+.minis h2 {
+  grid-column: 1;
+  font:
+    700 1.125rem/1.3 'Pipe Grotesk',
+    sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 1.25rem;
+}
+.m-pick {
+  grid-column: 1;
+  justify-self: start;
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.3rem 0;
+  font:
+    500 1.375rem/1.3 'Pipe Grotesk',
+    sans-serif;
+  color: inherit;
+  text-align: left;
+  transition: transform 0.35s var(--ease);
+}
+.m-pick::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+  width: 1rem;
+  height: 3px;
+  background: var(--m-main);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.m-pick:hover {
+  transform: translateX(0.4rem);
+}
+.m-pick[aria-expanded='true'] {
+  font-weight: 700;
+  transform: translateX(1.5rem);
+}
+.m-pick[aria-expanded='true']::before {
+  transform: none;
+}
+.m-pick:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.mini {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  min-width: 0;
+  color: var(--m-fg);
+  font-family: var(--m-font, 'Pipe Grotesk', sans-serif);
+  animation: m-in 0.5s var(--ease);
+}
+.mini[hidden] {
+  display: none;
+}
+@keyframes m-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+.mini .m-title {
+  font: 700 clamp(2.5rem, 5vw, 5rem)/1
+    var(--m-title, var(--m-font, 'Pipe Grotesk', sans-serif));
+  letter-spacing: -0.035em;
+}
+.m-view {
+  height: clamp(22rem, 54vh, 38rem);
+  margin: 2.25rem 0;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+.m-view > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(22rem, 54vh, 38rem);
+  border-radius: var(--m-radius, 8px);
+  box-shadow:
+    0 1.5rem 3rem -1.25rem #0007,
+    0 0 0 1px var(--m-line, #ffffff24);
+}
+.m-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 1rem clamp(1.5rem, 3vw, 3.5rem);
+  align-items: baseline;
+}
+.m-text p {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  max-width: 40ch;
+}
+.m-text .m-tech {
+  font-size: 1rem;
+}
+.m-text a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--m-main);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+  padding: 0.55rem 0;
+}
+.m-text a:hover {
+  text-decoration-thickness: 6px;
+}
+
+.m-copiloto {
+  --m-bg: #09090b;
+  --m-fg: #fafafa;
+  --m-main: #7c6cff;
+  --m-font: 'Segoe UI', system-ui, sans-serif;
+  --m-radius: 16px;
+}
+.m-tictactoe {
+  --m-bg: #05070f;
+  --m-fg: #dbe7ff;
+  --m-main: #ff0066;
+  --m-font: 'Share Tech Mono', 'Cascadia Mono', Consolas, monospace;
+  --m-title: 'Press Start 2P', monospace;
+  --m-radius: 0;
+  --m-line: transparent;
+}
+.mini.m-tictactoe .m-title {
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.m-luxtime {
+  --m-bg: #1e3a5f;
+  --m-fg: #fff;
+  --m-main: #d4af37;
+  --m-font: 'Segoe UI', system-ui, sans-serif;
+  --m-title: 'Cinzel', serif;
+  --m-radius: 2px;
+}
+.mini.m-luxtime .m-title {
+  color: #e6c65c;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.m-cv {
+  --m-bg: #f0f2f6;
+  --m-fg: #31333f;
+  --m-main: #2ecc71;
+  --m-font: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --m-line: #31333f22;
+}
+.m-hand {
+  --m-bg: #242424;
+  --m-fg: #dce4ee;
+  --m-main: #00bfff;
+  --m-font: Arial, sans-serif;
+}
+.m-liga {
+  --m-bg: #0c0c0c;
+  --m-fg: #e6e6e6;
+  --m-main: #f2c230;
+  --m-font:
+    'Cascadia Code', 'Cascadia Mono', Consolas, 'Geist Mono Variable', monospace;
+}
+.mini.m-liga .m-title {
+  color: #f2c230;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+.m-bot {
+  --m-bg: #0e1621;
+  --m-fg: #f5f5f5;
+  --m-main: #5eb5f7;
+  --m-font: 'Segoe UI', system-ui, sans-serif;
+}
+.m-cleanshop {
+  --m-bg: #512bd4;
+  --m-fg: #fff;
+  --m-main: #fff;
+  --m-font: 'Segoe UI', system-ui, sans-serif;
+  --m-radius: 6px;
+}
+.m-salas {
+  --m-bg: #009688;
+  --m-fg: #04201d;
+  --m-main: #04201d;
+  --m-font: 'Segoe UI', system-ui, sans-serif;
+  --m-radius: 6px;
+}
+.m-coleccion {
+  --m-bg: #1e2a38;
+  --m-fg: #ffe9a8;
+  --m-main: #ffd43b;
+  --m-font:
+    'Cascadia Code', 'Cascadia Mono', Consolas, 'Geist Mono Variable', monospace;
+}
+.mini.m-coleccion .m-title {
+  font-weight: 400;
+  color: #ffd43b;
+}
+.m-csharp {
+  --m-bg: #dcebf8;
+  --m-fg: #0b0d10;
+  --m-main: #512bd4;
+}
+.mini.m-csharp .m-title {
+  font:
+    400 clamp(3.5rem, 7vw, 7rem)/0.88 'League Gothic',
+    'League Gothic Fallback',
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.hand {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+.hand svg {
+  grid-row: 1 / 3;
+  height: clamp(18rem, 46vh, 30rem);
+  overflow: visible;
+}
+.hand rect {
+  fill: #1f6aa5;
+}
+.finger {
+  transform: rotate(var(--r)) scaleY(0.3);
+  transition: transform 0.35s var(--ease);
+}
+.finger[data-up='true'] {
+  transform: rotate(var(--r));
+}
+.hand-app {
+  align-self: end;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  font-weight: 700;
+  color: #00bfff;
+}
+.hand-keys {
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.hand-keys button {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 6px;
+  background: #343638;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.hand-keys button[aria-pressed='true'] {
+  background: #1f6aa5;
+  color: #fff;
+}
+.liga {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.75rem, 1.35vw, 1.25rem);
+  font-variant-numeric: tabular-nums;
+}
+.liga :is(th, td) {
+  padding: 1rem 0.2rem;
+  text-align: right;
+  font-weight: 400;
+}
+.liga :is(th, td):first-child {
+  text-align: left;
+}
+.liga thead th {
+  border-bottom: 1px dashed #6a6a6a;
+}
+.liga tbody tr:first-child {
+  color: #f2c230;
+}
+.chat {
+  width: min(100%, 36rem);
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  font-size: 1.125rem;
+}
+.chat p {
+  white-space: pre-line;
+  background: #182533;
+  padding: 0.8rem 1.1rem;
+  border-radius: 14px 14px 14px 4px;
+  line-height: 1.5;
+  max-width: 88%;
+}
+.chat .me {
+  justify-self: end;
+  background: #2b5278;
+  border-radius: 14px 14px 4px 14px;
+}
+.cole {
+  font: inherit;
+  font-size: clamp(0.75rem, 1.4vw, 1.3rem);
+  line-height: 1.7;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ejer {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  font-size: clamp(1.3rem, 2.3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #512bd4;
+}
+
+:root[data-still='true'] .minis,
+:root[data-still='true'] .minis * {
+  transition: none;
+  animation: none;
+}
+
+@media (max-width: 1150px) {
+  .minis {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  .m-pick {
+    font-size: 1.1875rem;
+  }
+  .m-text {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .m-text p:first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* Teléfono: la misma lista, y el proyecto se abre debajo de su nombre. */
+@media (max-width: 860px) {
+  .minis {
+    display: block;
+    min-height: 0;
+    padding: 5rem 0 0;
+    background: #0e1318;
+    color: #dcebf8;
+  }
+  .minis h2 {
+    padding: 0 var(--gutter);
+  }
+  .m-pick {
+    display: block;
+    width: 100%;
+    min-height: 3.75rem;
+    padding: 0.9rem var(--gutter);
+    font-size: 1.375rem;
+    border-top: 1px solid #dcebf826;
+  }
+  .m-pick::before {
+    display: none;
+  }
+  .m-pick:hover,
+  .m-pick[aria-expanded='true'] {
+    transform: none;
+  }
+  .m-pick:focus-visible {
+    outline-offset: -4px;
+  }
+  .mini {
+    padding: 2.5rem var(--gutter) 3rem;
+    background: var(--m-bg);
+  }
+  .m-view {
+    height: auto;
+    margin: 1.75rem 0;
+  }
+  .m-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .m-text a {
+    justify-self: start;
+  }
+  .hand {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .hand svg {
+    grid-row: auto;
+    height: 14rem;
+  }
+}
+
+.m-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+/* En el inicio no se calcula hasta que se acerca. */
+.minis:not(.m-page) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}

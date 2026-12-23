@@ -1,0 +1,21 @@
+{
+  "footer": {
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top",
+    "builtWith": "Built with React, Tailwind CSS, and Framer Motion",
+    "tagline": "Junior Fullstack Developer focused on creating modern and efficient digital experiences."
+  },
+  "loading": "Loading…",
+  "skip": "Skip to content",
+  "error": "Unable to load this page",
+  "notFound": "Page not found",
+  "backHome": "Back to home",
+  "backTop": "Back to top",
+  "pending": "Information awaiting documentation.",
+  "description": "Professional portfolio of Felipe Corredor, fullstack developer.",
+  "resume": "Download CV",
+  "experience": "Experience",
+  "education": "Education",
+  "testimonials": "Recommendations",
+  "skills": "Skills"
+}

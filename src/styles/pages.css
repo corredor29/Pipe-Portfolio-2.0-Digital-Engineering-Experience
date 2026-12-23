@@ -1,0 +1,114 @@
+@import './display-font.css';
+/* Índice, Sobre mí, contacto y 404: el fondo y la letra de la portada. */
+main:has(.page, .contact-section) {
+  background: #0e1318;
+}
+.page,
+.contact-section {
+  color: #eff2f5;
+  line-height: 1.5;
+}
+.container.page {
+  inline-size: auto;
+  margin: 0;
+  min-height: 75svh;
+  padding: clamp(4rem, 10vh, 7rem) clamp(1.25rem, 4vw, 6rem);
+}
+.page h1,
+.page h2,
+.contact-section :is(h1, h2) {
+  margin: 0;
+  font-family: 'League Gothic', 'League Gothic Fallback', Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+.page h1,
+.contact-section :is(h1, h2) {
+  font-size: clamp(4rem, 11vw, 10rem);
+  margin-bottom: clamp(2rem, 5vh, 4rem);
+}
+.page h2 {
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  margin-bottom: 2rem;
+}
+.page .section {
+  padding-block: clamp(3rem, 8vh, 6rem) 0;
+}
+.about-lead p {
+  max-width: 46ch;
+  margin: 0 0 0.6em;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+}
+.page .skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skills-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.page .ball {
+  position: static;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.testimonials {
+  columns: 2;
+  column-gap: clamp(3rem, 7vw, 8rem);
+}
+.page .testimonial {
+  break-inside: avoid;
+  margin: 0 0 3rem;
+  padding: 0;
+  border: 0;
+}
+.testimonial blockquote {
+  margin: 0 0 0.75rem;
+}
+.testimonial p {
+  margin: 0;
+  max-width: 60ch;
+}
+.testimonial figcaption {
+  color: #a9bccb;
+}
+.testimonial b {
+  color: #eff2f5;
+}
+.contact-section a[href^='mailto:'] {
+  font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+  overflow-wrap: anywhere;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+@media (max-width: 860px) {
+  .testimonials {
+    columns: 1;
+  }
+}
+.site-footer .container {
+  inline-size: auto;
+  margin-inline: clamp(1.25rem, 4vw, 6rem);
+}
+@media (max-width: 480px) {
+  .page .skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+}

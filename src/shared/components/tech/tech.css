@@ -1,0 +1,45 @@
+/* Bolas de tecnología: apagadas en gris; el dato de turno les devuelve su color. */
+.pile {
+  position: relative;
+  width: 100%;
+  height: 33vh;
+  margin-bottom: 1.1rem;
+}
+.ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #202b36;
+  color: color-mix(in srgb, var(--c) 62%, #fff);
+  box-shadow: inset 0 0 0 2px #3a4958;
+  font-family: 'League Gothic', 'League Gothic Fallback', Impact, sans-serif;
+  line-height: 1;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+.ball:active {
+  cursor: grabbing;
+}
+.ball.on {
+  background: var(--c);
+  color: var(--on-c);
+  box-shadow:
+    inset 0 0 0 2px #0b0d10,
+    0 0 0 2px #fff;
+}
+.ball svg {
+  width: 56%;
+  height: 56%;
+  fill: currentColor;
+  pointer-events: none;
+}

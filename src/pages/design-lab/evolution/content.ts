@@ -1,0 +1,140 @@
+export type Language = 'es' | 'en';
+export type Variant = 'signature' | 'cinematic' | 'experimental';
+export const variants: {
+  id: Variant;
+  query: string;
+  label: string;
+  name: string;
+}[] = [
+  { id: 'signature', query: 'a1', label: 'A.1', name: 'Editorial Signature' },
+  { id: 'cinematic', query: 'a2', label: 'A.2', name: 'Cinematic Editorial' },
+  {
+    id: 'experimental',
+    query: 'a3',
+    label: 'A.3',
+    name: 'Experimental Signature',
+  },
+];
+const es = {
+  skip: 'Saltar al contenido',
+  lab: 'Dirección de arte / 2.2',
+  archive: 'Archivo 2.1',
+  work: 'Proyectos',
+  about: 'Sobre mí',
+  contact: 'Contacto',
+  resume: 'Descargar CV',
+  menu: 'Abrir menú',
+  close: 'Cerrar menú',
+  navigation: 'Navegación de autor',
+  language: 'Idioma',
+  role: 'Desarrollador Full Stack',
+  edition: 'Una práctica personal de ingeniería digital.',
+  heroIntro:
+    'Arquitectura de aplicaciones, soluciones empresariales, automatización e inteligencia artificial.',
+  heroLead: 'El código es el medio.\nLa intención va más allá.',
+  heroLink: 'Explorar mi trabajo',
+  heroPhoto: 'Felipe Corredor / Beyond Code',
+  photoAlt:
+    'Retrato monocromático original de Felipe Corredor con gafas y camisa blanca',
+  treatment: 'Contraste del retrato',
+  treatmentSoft: 'Tinta suave',
+  treatmentInk: 'Tinta intensa',
+  pause: 'Pausar movimiento',
+  resumeMotion: 'Activar movimiento',
+  align: 'Alinear composición',
+  free: 'Liberar composición',
+  motionNote: 'Movimiento reducido activo',
+  selected: 'Trabajo seleccionado',
+  bridge: 'De la intención\na lo concreto.',
+  firstWork: '01 / Proyecto principal',
+  projectLead: 'Software a medida.\nInteligencia aplicada.',
+  projectDescription:
+    'Una plataforma que reúne desarrollo de software y una academia de inteligencia artificial. Del sitio público a una experiencia adaptada a escritorio y móvil.',
+  participation: 'Mi participación',
+  projectRole: 'Desarrollador Full Stack y CTO',
+  roleSource: 'Participación confirmada por Felipe.',
+  technologies: 'Tecnologías',
+  productName: 'Kodetto.Ai',
+  publicSite: 'Sitio público / Versión de desarrollo',
+  desktop: 'Escritorio',
+  mobile: 'Móvil',
+  chooseView: 'Vista de la plataforma',
+  captureNote: 'Kodetto.Ai / Sitio público. Experiencia en escritorio y móvil.',
+  desktopAlt:
+    'Captura original de la página pública de Kodetto.Ai en escritorio',
+  mobileAlt: 'Captura original de la página pública de Kodetto.Ai en móvil',
+  projectLink: 'Explorar Kodetto.Ai',
+  caseNote: 'Ficha existente. Caso de estudio en preparación.',
+  aboutLead: 'Felipe Corredor.\nFull Stack Developer.',
+  aboutText:
+    'Trabajo entre la estructura de las aplicaciones y la experiencia de quienes las usan. Desarrollo software, conecto procesos y exploro las posibilidades de la inteligencia artificial.',
+  discipline1: 'Arquitectura de aplicaciones',
+  discipline2: 'Desarrollo web y soluciones empresariales',
+  discipline3: 'Automatización e inteligencia artificial',
+  contactLead: 'Una conversación.\nLa siguiente idea.',
+  contactLink: 'Hablemos',
+  footer:
+    'Pipe / Beyond Code. Tres evoluciones, una dirección aprobada. Ninguna variante está en producción.',
+};
+const en: typeof es = {
+  skip: 'Skip to content',
+  lab: 'Art direction / 2.2',
+  archive: 'Archive 2.1',
+  work: 'Projects',
+  about: 'About me',
+  contact: 'Contact',
+  resume: 'Download CV',
+  menu: 'Open menu',
+  close: 'Close menu',
+  navigation: 'Author navigation',
+  language: 'Language',
+  role: 'Full Stack Developer',
+  edition: 'A personal practice in digital engineering.',
+  heroIntro:
+    'Application architecture, business software, automation and artificial intelligence.',
+  heroLead: 'Code is the medium.\nIntent goes beyond.',
+  heroLink: 'Explore my work',
+  heroPhoto: 'Felipe Corredor / Beyond Code',
+  photoAlt:
+    'Original monochrome portrait of Felipe Corredor wearing glasses and a white shirt',
+  treatment: 'Portrait contrast',
+  treatmentSoft: 'Soft ink',
+  treatmentInk: 'Deep ink',
+  pause: 'Pause motion',
+  resumeMotion: 'Enable motion',
+  align: 'Align composition',
+  free: 'Release composition',
+  motionNote: 'Reduced motion enabled',
+  selected: 'Selected work',
+  bridge: 'From intention\nto something real.',
+  firstWork: '01 / Flagship project',
+  projectLead: 'Custom software.\nApplied intelligence.',
+  projectDescription:
+    'A platform bringing software development and an artificial intelligence academy together. From its public website to an experience adapted for desktop and mobile.',
+  participation: 'My contribution',
+  projectRole: 'Full Stack Developer & CTO',
+  roleSource: 'Contribution confirmed by Felipe.',
+  technologies: 'Technologies',
+  productName: 'Kodetto.Ai',
+  publicSite: 'Public website / Development version',
+  desktop: 'Desktop',
+  mobile: 'Mobile',
+  chooseView: 'Platform view',
+  captureNote: 'Kodetto.Ai / Public website. Desktop and mobile experience.',
+  desktopAlt: 'Original desktop capture of the Kodetto.Ai public homepage',
+  mobileAlt: 'Original mobile capture of the Kodetto.Ai public homepage',
+  projectLink: 'Explore Kodetto.Ai',
+  caseNote: 'Existing project page. Full case study in preparation.',
+  aboutLead: 'Felipe Corredor.\nFull Stack Developer.',
+  aboutText:
+    'I work between application structure and the experience of the people using it. I develop software, connect processes and explore the possibilities of artificial intelligence.',
+  discipline1: 'Application architecture',
+  discipline2: 'Web development and business software',
+  discipline3: 'Automation and artificial intelligence',
+  contactLead: 'A conversation.\nThe next idea.',
+  contactLink: 'Let’s talk',
+  footer:
+    'Pipe / Beyond Code. Three evolutions, one approved direction. No variant is in production.',
+};
+export const content = { es, en };
+export type Copy = typeof es;

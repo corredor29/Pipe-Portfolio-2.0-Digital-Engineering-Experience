@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "titles": 1,
+    "descriptions": 1
+  },
+  "labToHome": {
+    "font": "\"Pipe Grotesk\", sans-serif",
+    "background": "rgb(188, 223, 254)"
+  }
+}

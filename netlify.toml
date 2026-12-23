@@ -1,0 +1,22 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+[build.environment]
+  NODE_VERSION = "24"
+[[redirects]]
+  from = "/documents/HojaDeVida_FelipeCorreder.pdf"
+  to = "/documents/HojaDeVida_FelipeCorredor.pdf"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/proyectos/task-manager-api"
+  to = "/proyectos/reserva-de-salas"
+  status = 301
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

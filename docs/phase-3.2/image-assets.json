@@ -1,0 +1,82 @@
+[
+  {
+    "file": "src/assets/projects/exhibition/nexus-480.webp",
+    "width": 480,
+    "height": 239,
+    "bytes": 13194,
+    "source": "src/assets/projects/nexusodonto.png",
+    "sourceSha256": "6dc500144a8db4d0a0bc846b672e4159ce30bc37f22a9a403621bad56a640792"
+  },
+  {
+    "file": "src/assets/projects/exhibition/nexus-900.webp",
+    "width": 900,
+    "height": 449,
+    "bytes": 32940,
+    "source": "src/assets/projects/nexusodonto.png",
+    "sourceSha256": "6dc500144a8db4d0a0bc846b672e4159ce30bc37f22a9a403621bad56a640792"
+  },
+  {
+    "file": "src/assets/projects/exhibition/nexus-1500.webp",
+    "width": 1500,
+    "height": 748,
+    "bytes": 64946,
+    "source": "src/assets/projects/nexusodonto.png",
+    "sourceSha256": "6dc500144a8db4d0a0bc846b672e4159ce30bc37f22a9a403621bad56a640792"
+  },
+  {
+    "file": "src/assets/projects/exhibition/smart-480.webp",
+    "width": 480,
+    "height": 242,
+    "bytes": 4890,
+    "source": "src/assets/projects/smartinventory.png",
+    "sourceSha256": "e41005c39747059a7404cdc7b2a0a04b524d513142bb323bf167b0a1832e22bb"
+  },
+  {
+    "file": "src/assets/projects/exhibition/smart-900.webp",
+    "width": 900,
+    "height": 453,
+    "bytes": 12856,
+    "source": "src/assets/projects/smartinventory.png",
+    "sourceSha256": "e41005c39747059a7404cdc7b2a0a04b524d513142bb323bf167b0a1832e22bb"
+  },
+  {
+    "file": "src/assets/projects/exhibition/smart-1400.webp",
+    "width": 1400,
+    "height": 705,
+    "bytes": 25950,
+    "source": "src/assets/projects/smartinventory.png",
+    "sourceSha256": "e41005c39747059a7404cdc7b2a0a04b524d513142bb323bf167b0a1832e22bb"
+  },
+  {
+    "file": "src/assets/projects/exhibition/laptop-480.webp",
+    "width": 480,
+    "height": 295,
+    "bytes": 27998,
+    "source": "src/assets/projects/exhibition/originals/catalog-laptop.avif",
+    "sourceSha256": "e3c744ab01e1fcf7d2eb190df1db5ef8c2e94e8e8ffdfd17f5b3f5c9551e9ae2"
+  },
+  {
+    "file": "src/assets/projects/exhibition/laptop-900.webp",
+    "width": 900,
+    "height": 553,
+    "bytes": 71026,
+    "source": "src/assets/projects/exhibition/originals/catalog-laptop.avif",
+    "sourceSha256": "e3c744ab01e1fcf7d2eb190df1db5ef8c2e94e8e8ffdfd17f5b3f5c9551e9ae2"
+  },
+  {
+    "file": "src/assets/projects/exhibition/ketto-160.webp",
+    "width": 160,
+    "height": 160,
+    "bytes": 2324,
+    "source": "src/assets/projects/exhibition/originals/ketto.png",
+    "sourceSha256": "4d14540b8acdecd2bef63cd083eb5374bf53c73cb996395416b41b04bd0d3b8f"
+  },
+  {
+    "file": "src/assets/projects/exhibition/ketto-320.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 4364,
+    "source": "src/assets/projects/exhibition/originals/ketto.png",
+    "sourceSha256": "4d14540b8acdecd2bef63cd083eb5374bf53c73cb996395416b41b04bd0d3b8f"
+  }
+]

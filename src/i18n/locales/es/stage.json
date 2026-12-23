@@ -1,0 +1,99 @@
+{
+  "title": "Felipe Corredor. Beyond Code",
+  "portrait": "Felipe Corredor con la mascota de Kodetto en el hombro",
+  "work": "Ver mi trabajo",
+  "resume": "Descargar CV",
+  "available": "Estoy disponible",
+  "another": "Ver otro dato sobre mí",
+  "anotherShort": "Otro dato sobre mí",
+  "idle": "Todo apagado: es hora de jugar.",
+  "techList": "Tecnologías con las que trabajo: {{list}}.",
+  "facts": {
+    "sistema": "Desarrollo backends en C# y .NET, y también la pantalla que los usa.",
+    "kodetto": "Construyo Kodetto.Ai. El erizo de mi hombro es su mascota.",
+    "idiomas": "Hablo español e inglés. Con las bases de datos, SQL.",
+    "inventario": "Le puse un asistente con IA a un inventario: SmartInventory.",
+    "ciudad": "Vivo en Bucaramanga y trabajo en remoto.",
+    "juego": "Ping pong al ataque, RPG y cumbia. Ahí no uso nada de esto.",
+    "taller": "Con esto hice AutoTaller Manager, para talleres mecánicos.",
+    "torneo": "PingPongPage: torneos de tenis de mesa con video en vivo.",
+    "distribuidora": "La API de una distribuidora: ventas, caja e inventario.",
+    "carmen": "El Rincón del Carmen: la página de un hotel, con reservas.",
+    "mudanza": "Cambié Supabase por una API propia en una distribuidora.",
+    "salas": "Una API para reservar salas, con Python, FastAPI y MySQL.",
+    "nexus": "NexusOdonto, un portal odontológico con datos en Oracle.",
+    "agendabot": "AgendaBot: un bot de Telegram que armé con n8n."
+  },
+  "layers": {
+    "interfaz": {
+      "name": "Interfaz",
+      "title": "Lo que ve el cliente",
+      "text": "Una entrada clara: qué hace Kodetto, para quién y cuál es el siguiente paso."
+    },
+    "api": {
+      "name": "API",
+      "title": "Lo que pasa al hacer clic",
+      "text": "El clic viaja como una solicitud. El servidor la recibe y se la pasa a quien decide.",
+      "lines": [
+        "Llega la solicitud",
+        "Se busca la propuesta",
+        "Se consultan las reglas"
+      ]
+    },
+    "reglas": {
+      "name": "Reglas",
+      "title": "Lo que decide el negocio",
+      "text": "Si el cliente acepta dos veces, la segunda no cambia nada.",
+      "lines": [
+        "¿Ya venció?",
+        "¿Ya estaba aceptada?",
+        "Si todo está bien, se acepta"
+      ]
+    },
+    "datos": {
+      "name": "Datos",
+      "title": "Lo que queda guardado",
+      "text": "La respuesta se guarda una sola vez.",
+      "lines": ["Propuesta aceptada", "Fecha registrada", "Sin duplicados"]
+    }
+  },
+  "layerLabel": "Capa {{name}} de Kodetto.Ai",
+  "inside": "Kodetto.Ai, por dentro",
+  "scene": "Felipe Corredor delante de las capas de Kodetto.Ai: interfaz, API, reglas y datos",
+  "introText": "Una plataforma para vender, contratar y entregar software. Soy desarrollador full stack y CTO.",
+  "openTitle": "Acepta la cotización.",
+  "openText": "Mira por dónde pasa tu clic.",
+  "demo": {
+    "accept": "Aceptar cotización",
+    "again": "Aceptar otra vez",
+    "expired": "Probar una vencida",
+    "note": "Es una simulación: no se conecta con Kodetto.",
+    "runs": {
+      "first": {
+        "log": [
+          "El cliente toca «Aceptar»",
+          "La solicitud llega",
+          "No venció",
+          "Se guarda una sola vez"
+        ],
+        "end": "Propuesta aceptada. Sigue el contrato."
+      },
+      "again": {
+        "log": [
+          "El cliente toca «Aceptar» otra vez",
+          "La solicitud llega",
+          "Ya estaba aceptada"
+        ],
+        "end": "Sin cambios. No se duplica nada."
+      },
+      "expired": {
+        "log": [
+          "El cliente abre un enlace viejo",
+          "La solicitud llega",
+          "La propuesta venció"
+        ],
+        "end": "No se acepta. Puede pedir una actualización."
+      }
+    }
+  }
+}

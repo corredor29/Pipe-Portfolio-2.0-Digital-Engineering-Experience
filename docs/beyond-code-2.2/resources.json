@@ -1,0 +1,20 @@
+[
+  {
+    "source": "Recurso oficial de la marca Kodetto",
+    "file": "src/pages/design-lab/evolution/assets/kodetto-desktop.webp",
+    "sha256": "104a9f3071797664e319d0d78ceb665568491e48e6fb568a89fe9f3188fc97d2",
+    "usage": "Captura original; encuadre CSS del inicio público, sin cifras de demostración."
+  },
+  {
+    "source": "Recurso oficial de la marca Kodetto",
+    "file": "src/pages/design-lab/evolution/assets/kodetto-mobile.webp",
+    "sha256": "eae284071ce0a53e42cc6e6d2f8399ba04a303e80271c84571755cf749c2ef80",
+    "usage": "Captura original; encuadre CSS del inicio público, sin cifras de demostración."
+  },
+  {
+    "file": "src/assets/images/felipe-glasses-cutout-hero.png",
+    "source": "archive/local-v1/src/assets/felipe-glasses-cutout-hero.png",
+    "sha256": "9c633e6b9d8fac265528861dd16027004fa414abc36c7617ae7e10dd59e00a4c",
+    "usage": "Mismo archivo original, sin modificación; composición, máscaras y monocromo mediante CSS."
+  }
+]

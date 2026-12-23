@@ -1,0 +1,21 @@
+{
+  "subheading": "¿Tienes un proyecto, una idea o simplemente quieres conectar? Escríbeme y responderé lo antes posible.",
+  "title": "Contacto",
+  "name": "Nombre",
+  "email": "Correo electrónico",
+  "subject": "Asunto",
+  "message": "Mensaje",
+  "send": "Enviar mensaje",
+  "sending": "Enviando…",
+  "success": "Mensaje enviado. Gracias por escribir.",
+  "error": "No se pudo enviar. Inténtalo de nuevo o utiliza el correo directo.",
+  "invalid": "Revisa los campos: nombre, correo válido, asunto y mensaje de al menos 10 caracteres.",
+  "unconfigured": "El formulario aún no está configurado. Puedes usar el correo directo.",
+  "required": "Todos los campos son obligatorios.",
+  "heading": "¿Construimos algo?",
+  "hello": "Hola, Felipe. Soy",
+  "about": "y te escribo por",
+  "reply": "Respóndeme a",
+  "copy": "Copiar correo",
+  "copied": "Correo copiado"
+}

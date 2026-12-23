@@ -1,0 +1,17 @@
+{
+  "inicio": "Home",
+  "sobreMi": "About me",
+  "proyectos": "Projects",
+  "recomendaciones": "Recommendations",
+  "habilidades": "Skills",
+  "contacto": "Contact",
+  "disponible": "Available",
+  "label": "Main navigation",
+  "language": "Language",
+  "menu": "Open menu",
+  "close": "Close menu",
+  "resume": "Download CV",
+  "menuShort": "Menu",
+  "motionOff": "Reduce motion",
+  "motionOn": "Enable 3D"
+}

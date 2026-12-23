@@ -52,9 +52,8 @@ export function preloadHome(): Plugin {
           ...styles,
         ];
         const css =
-          '#early-portrait{position:absolute;z-index:0;left:58vw;bottom:0;height:min(86vh,54vw);width:auto;transform:translateX(-58.7%);pointer-events:none}@media(max-width:760px),(max-aspect-ratio:1/1){#early-portrait{left:79.4vw;height:min(52vh,116vw);bottom:24vh}}@media(min-width:600px) and (max-aspect-ratio:1/1){#early-portrait{left:74.3vw}}';
+          '#early-portrait{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}#early-portrait img{position:absolute;max-width:none;left:58vw;bottom:0;height:min(86vh,54vw);width:auto;transform:translateX(-58.7%)}@media(max-width:760px),(max-aspect-ratio:1/1){#early-portrait img{left:79.4vw;height:min(52vh,116vw);bottom:24vh}}@media(min-width:600px) and (max-aspect-ratio:1/1){#early-portrait img{left:74.3vw}}';
         const portrait = {
-          id: 'early-portrait',
           alt: '',
           width: '1820',
           height: '1945',
@@ -73,7 +72,7 @@ export function preloadHome(): Plugin {
             // La foto se ve ya; Portrait.tsx la retira al pintar la definitiva.
             tag: 'script',
             injectTo: 'body-prepend',
-            children: `if(location.pathname==='/'&&!location.hash&&scrollY===0){const i=new Image(),a=${JSON.stringify(portrait)};for(const k in a)i.setAttribute(k,a[k]);document.body.append(i)}`,
+            children: `if(location.pathname==='/'&&!location.hash&&scrollY===0){const d=document.createElement('div'),i=new Image(),a=${JSON.stringify(portrait)};for(const k in a)i.setAttribute(k,a[k]);d.id='early-portrait';d.append(i);document.body.append(d)}`,
           },
         ];
       },

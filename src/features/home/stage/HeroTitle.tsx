@@ -49,8 +49,10 @@ export function HeroTitle() {
       const a = box(first);
       const b = box(second);
       const stacked = b.top > a.top + a.height / 2;
-      const x = stacked ? (b.right + innerWidth) / 2 : (a.right + b.left) / 2;
-      hero.gap = x / innerWidth;
+      // Sin innerWidth: en el teléfono crece si algo se sale de la pantalla.
+      const width = document.documentElement.clientWidth;
+      const x = stacked ? (b.right + width) / 2 : (a.right + b.left) / 2;
+      hero.gap = x / width;
       document.documentElement.style.setProperty('--gap', `${x}px`);
     };
     measure();

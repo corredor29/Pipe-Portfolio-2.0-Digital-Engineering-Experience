@@ -4,26 +4,39 @@ import {
   ScrollRestoration,
   useLocation,
   useNavigation,
+  useNavigationType,
 } from 'react-router';
 import { Navbar } from '@/shared/components/navigation/Navbar';
 import { SkipLink } from '@/shared/components/navigation/SkipLink';
 import { Footer } from '@/shared/components/layout/Footer';
 import { Spinner } from '@/shared/components/feedback/Spinner';
+function hashTarget(hash: string) {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
 export function MainLayout() {
   const { pathname, hash } = useLocation();
   const navigation = useNavigation();
+  const type = useNavigationType();
   const previousPath = useRef(pathname);
+  const landed = useRef(false);
   useEffect(() => {
     if (navigation.state === 'idle') {
+      // Al volver atrás manda la posición guardada, no el enlace antiguo.
+      const returning = landed.current && type === 'POP';
+      landed.current = true;
       if (previousPath.current === pathname && !hash) return;
       previousPath.current = pathname;
       const target = hash
-        ? document.getElementById(decodeURIComponent(hash.slice(1)))
+        ? hashTarget(hash)
         : document.querySelector<HTMLElement>('main h1');
       target?.focus({ preventScroll: true });
-      if (hash) target?.scrollIntoView();
+      if (hash && !returning) target?.scrollIntoView();
     }
-  }, [pathname, hash, navigation.state]);
+  }, [pathname, hash, navigation.state, type]);
   return (
     <>
       <SkipLink />

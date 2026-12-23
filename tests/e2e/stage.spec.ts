@@ -73,7 +73,7 @@ test('shows the portrait before the code arrives, only on the cover', async ({
 }) => {
   await page.route(/assets\/index-.*\.js/, () => {});
   await page.goto('/', { waitUntil: 'commit' });
-  const early = page.locator('#early-portrait');
+  const early = page.locator('#early-portrait img');
   await expect(early).toBeVisible();
   await expect
     .poll(() => early.evaluate((el: HTMLImageElement) => el.naturalWidth))
@@ -93,7 +93,7 @@ test('replaces the early portrait in the same place', async ({ page }) => {
       await route.continue();
     });
     await page.goto('/', { waitUntil: 'commit' });
-    const early = page.locator('#early-portrait');
+    const early = page.locator('#early-portrait img');
     await expect
       .poll(() => early.evaluate((el: HTMLImageElement) => el.naturalWidth))
       .toBeGreaterThan(0);
@@ -107,4 +107,38 @@ test('replaces the early portrait in the same place', async ({ page }) => {
     expect(Math.abs(before.height - after.height)).toBeLessThan(2);
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   }
+});
+
+test.describe('on a phone', () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    contextOptions: { reducedMotion: 'reduce' },
+  });
+  test('centres the portrait beside CODE', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.portrait')).toBeVisible();
+    await expect(page.locator('#early-portrait')).toHaveCount(0);
+    await page.evaluate(() => document.fonts.ready);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const code = document.querySelectorAll('.word')[1]!;
+          const gap = parseFloat(
+            document.documentElement.style.getPropertyValue('--gap'),
+          );
+          const { right } = code.getBoundingClientRect();
+          return Math.abs(gap - (right + 390) / 2);
+        }),
+      )
+      .toBeLessThan(6);
+  });
+  test('shows work, resume and contact on the cover', async ({ page }) => {
+    await page.goto('/');
+    for (const href of ['#kodetto', '.pdf', '#contacto'])
+      await expect(
+        page.locator(`.hero-foot a[href$="${href}"]`),
+      ).toBeInViewport({ ratio: 1 });
+  });
 });

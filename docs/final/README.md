@@ -39,10 +39,10 @@ pasa de 170 KB sin contar la escena 3D.
 
 Medición local del 23 de diciembre de 2026, en Chromium sin tarjeta gráfica:
 
-| Perfil                                | Imagen principal | Saltos | JavaScript |
-| ------------------------------------- | ---------------- | ------ | ---------- |
-| Computador, sin límite                | 688 ms           | 0,0037 | 163 KB     |
-| Teléfono, CPU 4× más lenta y 1,6 Mb/s | 1880 ms          | 0,0016 | 163 KB     |
+| Perfil                                | Imagen principal                           | Saltos | JavaScript |
+| ------------------------------------- | ------------------------------------------ | ------ | ---------- |
+| Computador, sin límite                | 688–1988 ms (la primera carga es la lenta) | 0,0037 | 163 KB     |
+| Teléfono, CPU 4× más lenta y 1,6 Mb/s | 1916 ms                                    | 0,0016 | 163 KB     |
 
 ## Sin comprobar
 

@@ -663,15 +663,25 @@
     display: contents;
   }
   .hero-foot {
-    flex-direction: column;
+    flex-flow: row wrap;
     align-items: flex-start;
-    gap: 0.35rem;
+    justify-content: flex-start;
+    gap: 0.35rem 1rem;
   }
   .big {
+    width: 100%;
     font-size: 2.6rem;
   }
   .side .actions {
-    display: none;
+    order: 5;
+    margin-top: 0.6rem;
+  }
+  .hero-foot .actions {
+    gap: 1rem;
+  }
+  .hero-foot .go {
+    font-size: min(1.6rem, 5.4vw);
+    white-space: nowrap;
   }
   .hello .line,
   .flow-pipe {
@@ -683,6 +693,7 @@
   }
   .still-hero .flow-pipe {
     width: auto;
+    margin-right: 50%;
   }
   .pile {
     order: 3;
@@ -722,6 +733,12 @@
   .portrait {
     height: min(52vh, 116vw);
     bottom: 24vh;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+  .pile {
+    height: 5.5rem;
   }
 }
 

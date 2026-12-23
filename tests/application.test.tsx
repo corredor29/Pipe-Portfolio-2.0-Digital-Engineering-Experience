@@ -74,8 +74,8 @@ describe('Application routes and language', () => {
   );
   it.each([
     ['/sobre-mi', 'Sobre mí'],
-    ['/contacto', 'Contacto'],
-    ['/proyectos/autotaller-manager', 'AutoTallerManager'],
+    ['/contacto', '¿Construimos algo?'],
+    ['/proyectos/autotaller-manager', 'AutoTaller'],
   ])('loads an internal route directly: %s', async (path, title) => {
     renderRoute(path);
     expect(

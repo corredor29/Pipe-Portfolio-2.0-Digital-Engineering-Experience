@@ -1,0 +1,105 @@
+/* Índice sobrio: el nombre toma el color de su proyecto al señalarlo. */
+.project-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.project-index li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
+  align-items: baseline;
+  padding: 1.4rem 0;
+}
+.project-index a {
+  font:
+    400 clamp(2.5rem, 5vw, 4.5rem) / 1 'League Gothic',
+    'League Gothic Fallback',
+    Impact,
+    sans-serif;
+  color: #eff2f5;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+/* Toda la fila se puede pulsar. */
+.project-index a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.project-index p {
+  margin: 0;
+  max-width: 40ch;
+  color: #c3d0dc;
+}
+.project-index li:hover a,
+.project-index a:focus-visible {
+  color: var(--name);
+}
+[data-project='kodetto'] {
+  --name: #c9a7ff;
+}
+[data-project='jarvis'] {
+  --name: #3ad7e6;
+}
+[data-project='smart'] {
+  --name: #ff6371;
+}
+[data-project='nexus'] {
+  --name: #2fd0bc;
+}
+[data-project='zentra'] {
+  --name: #7cffb2;
+}
+[data-project='auto'] {
+  --name: #9a93ff;
+}
+[data-project='pingpong'] {
+  --name: #ff8a33;
+}
+[data-project='hotel'] {
+  --name: #e09a6c;
+}
+[data-project='vuelos'] {
+  --name: #00ff00;
+}
+[data-project='copiloto'] {
+  --name: #a196ff;
+}
+[data-project='tictactoe'] {
+  --name: #ff5c9d;
+}
+[data-project='luxtime'] {
+  --name: #e6c65c;
+}
+[data-project='cv'] {
+  --name: #3fdc82;
+}
+[data-project='hand'] {
+  --name: #38cbff;
+}
+[data-project='liga'] {
+  --name: #f2c230;
+}
+[data-project='bot'] {
+  --name: #5eb5f7;
+}
+[data-project='cleanshop'] {
+  --name: #a893ff;
+}
+[data-project='salas'] {
+  --name: #2fcfbc;
+}
+[data-project='coleccion'] {
+  --name: #ffd43b;
+}
+[data-project='csharp'] {
+  --name: #b3a0ff;
+}
+@media (max-width: 860px) {
+  .project-index li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+}

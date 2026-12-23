@@ -1,5 +1,5 @@
 import { Spinner } from '@/shared/components/feedback/Spinner';
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, redirect, type RouteObject } from 'react-router';
 import { MainLayout } from '@/layouts/MainLayout';
 import { RouteErrorBoundary } from './RouteErrorBoundary';
 export const routeObjects: RouteObject[] = [
@@ -32,6 +32,11 @@ export const routeObjects: RouteObject[] = [
         lazy: async () => ({
           Component: (await import('@/pages/ProjectsPage')).default,
         }),
+      },
+      {
+        // Dirección anterior de la API de reserva de salas.
+        path: 'proyectos/task-manager-api',
+        loader: () => redirect('/proyectos/reserva-de-salas'),
       },
       {
         path: 'proyectos/:slug',

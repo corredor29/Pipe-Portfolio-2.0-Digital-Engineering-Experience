@@ -32,5 +32,6 @@
   "error": "Unable to send. Try again or use the direct email address.",
   "invalid": "Check the fields: name, valid email, subject and message of at least 10 characters.",
   "unconfigured": "The form is not configured yet. Please use the direct email address.",
-  "required": "All fields are required."
+  "required": "All fields are required.",
+  "heading": "Shall we build something?"
 }

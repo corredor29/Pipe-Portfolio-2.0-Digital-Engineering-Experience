@@ -1,0 +1,67 @@
+@import '../../../styles/display-font.css';
+.project-page {
+  background: #0e1318;
+  color: #eff2f5;
+}
+.minis.m-page {
+  display: block;
+  min-height: 90svh;
+  background: var(--m-bg);
+}
+.p-architecture {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 60ch);
+  gap: 1.5rem clamp(3rem, 7vw, 8rem);
+  padding: clamp(4rem, 9vh, 7rem) var(--gutter) 0;
+}
+.p-architecture h2 {
+  font-size: 1.75rem;
+}
+.p-architecture p {
+  font-size: 1.1875rem;
+}
+.p-around {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(4rem, 9vh, 7rem) var(--gutter);
+}
+.p-around a {
+  font:
+    400 clamp(2.25rem, 5vw, 4.5rem) / 1 'League Gothic',
+    'League Gothic Fallback',
+    Impact,
+    sans-serif;
+  text-decoration: none;
+}
+.p-around a:last-child:not(:first-child) {
+  text-align: right;
+}
+.p-around a:hover {
+  color: #bcdffe;
+}
+.p-around span {
+  display: block;
+  margin-bottom: 0.6rem;
+  font:
+    500 1rem/1.4 'Pipe Grotesk',
+    system-ui,
+    sans-serif;
+  color: #a9bccb;
+}
+@media (max-width: 860px) {
+  .minis.m-page {
+    min-height: 0;
+    padding: 2rem 0;
+  }
+  .p-around {
+    display: grid;
+  }
+  .p-around a:last-child:not(:first-child) {
+    text-align: left;
+  }
+  .p-architecture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

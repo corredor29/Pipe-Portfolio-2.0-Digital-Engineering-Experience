@@ -1,9 +1,9 @@
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { HomeStage, HomeIntroduction } from '@/features/home';
+import { HomeStage } from '@/features/home';
 import { Minis, Worlds } from '@/features/projects';
-import { ResumeLink } from '@/features/resume';
+import { ContactSection } from '@/features/contact';
 import { SEO } from '@/shared/components/seo/SEO';
+import { env } from '@/app/config/env.config';
 import { site } from '@/app/config/site.config';
 export default function HomePage() {
   const { t, i18n } = useTranslation('signature');
@@ -18,18 +18,7 @@ export default function HomePage() {
       <HomeStage />
       <Worlds />
       <Minis />
-      <section
-        className="home-existing"
-        data-nav-surface="ink"
-        aria-labelledby="professional-continuity"
-      >
-        <h2 id="professional-continuity">{t('profileHeading')}</h2>
-        <HomeIntroduction />
-        <Link className="text-link" to="/sobre-mi">
-          {t('profileLink')}
-        </Link>
-        <ResumeLink />
-      </section>
+      <ContactSection heading="h2" accessKey={env.web3formsAccessKey} />
       <script type="application/ld+json">
         {JSON.stringify({
           '@context': 'https://schema.org',

@@ -17,14 +17,16 @@ export function TestimonialsList() {
   const { i18n } = useTranslation();
   const language = languageOf(i18n.resolvedLanguage || 'es');
   return (
-    <div>
+    <div className="testimonials">
       {testimonials.map((person) => (
         <figure key={person.id} className="testimonial">
           <blockquote>
             <p>{person.quote[language]}</p>
           </blockquote>
           <figcaption>
-            {person.name} — {person.role[language]}
+            <b>{person.name}</b>
+            <br />
+            {person.role[language]}
           </figcaption>
         </figure>
       ))}

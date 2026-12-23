@@ -18,5 +18,9 @@
     "sign3": "3 dedos",
     "sign4": "4 dedos",
     "sign5": "Mano abierta"
-  }
+  },
+  "architecture": "Arquitectura",
+  "others": "Otros proyectos",
+  "previous": "Proyecto anterior",
+  "next": "Proyecto siguiente"
 }

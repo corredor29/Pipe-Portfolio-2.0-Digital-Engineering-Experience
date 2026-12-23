@@ -1,16 +1,15 @@
-import data from './data/skills.json';
-export interface Skill {
-  id: string;
-  name: string;
-  category: string;
-  source: string;
-}
-export const skills: readonly Skill[] = data;
+import { Ball } from '@/shared/components/tech/Ball';
+import { TECH } from '@/shared/components/tech/tech.data';
 export function SkillsList() {
   return (
     <ul className="skills-list">
-      {skills.map((skill) => (
-        <li key={skill.id}>{skill.name}</li>
+      {TECH.map(({ name }) => (
+        <li key={name}>
+          <span aria-hidden="true">
+            <Ball name={name} />
+          </span>
+          {name}
+        </li>
       ))}
     </ul>
   );

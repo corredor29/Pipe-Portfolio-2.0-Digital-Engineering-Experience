@@ -32,5 +32,6 @@
   "error": "No se pudo enviar. Inténtalo de nuevo o utiliza el correo directo.",
   "invalid": "Revisa los campos: nombre, correo válido, asunto y mensaje de al menos 10 caracteres.",
   "unconfigured": "El formulario aún no está configurado. Puedes usar el correo directo.",
-  "required": "Todos los campos son obligatorios."
+  "required": "Todos los campos son obligatorios.",
+  "heading": "¿Construimos algo?"
 }

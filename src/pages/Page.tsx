@@ -5,16 +5,20 @@ import { Container } from '@/shared/components/layout/Container';
 import { SEO } from '@/shared/components/seo/SEO';
 import { PageTransition } from '@/shared/animations/components/PageTransition';
 import { site } from '@/app/config/site.config';
+import '@/styles/pages.css';
 export function Page({
   title,
   description,
   children,
   noindex = false,
+  bare = false,
 }: {
   title: string;
   description?: string;
   children: ReactNode;
   noindex?: boolean;
+  /** Solo SEO y transición: el contenido pone su propio título. */
+  bare?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
@@ -27,10 +31,14 @@ export function Page({
         language={i18n.resolvedLanguage || 'es'}
         noindex={noindex}
       />
-      <Container className="page">
-        <h1 tabIndex={-1}>{title}</h1>
-        {children}
-      </Container>
+      {bare ? (
+        children
+      ) : (
+        <Container className="page">
+          <h1 tabIndex={-1}>{title}</h1>
+          {children}
+        </Container>
+      )}
     </PageTransition>
   );
 }

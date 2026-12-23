@@ -1,6 +1,4 @@
 export { ContactForm } from './components/ContactForm';
-export const contact = {
-  email: 'corredorsilvafelipe8@gmail.com',
-  linkedin: 'https://linkedin.com/in/felipe-corredor-95664434b',
-};
+export { ContactSection } from './components/ContactSection';
+export { contact } from './contact.data';
 export type { ContactMessage } from './types/contact.types';

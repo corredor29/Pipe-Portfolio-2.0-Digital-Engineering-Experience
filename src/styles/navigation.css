@@ -67,6 +67,7 @@
   }
 }
 .pipe-motion {
+  white-space: nowrap;
   min-height: 44px;
   padding: 0;
   border: 0;

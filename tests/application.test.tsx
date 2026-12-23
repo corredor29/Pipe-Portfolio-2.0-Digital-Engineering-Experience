@@ -23,10 +23,12 @@ describe('Application routes and language', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Felipe Corredor.*Beyond Code/,
+        name: 'Felipe Corredor. Beyond Code',
       }),
     ).toBeVisible();
-    await userEvent.click(screen.getByRole('link', { name: 'Ver proyectos' }));
+    await userEvent.click(
+      screen.getAllByRole('link', { name: 'Proyectos' })[0]!,
+    );
     const heading = await screen.findByRole('heading', {
       level: 1,
       name: 'Proyectos',
@@ -46,7 +48,7 @@ describe('Application routes and language', () => {
       screen.getAllByRole('button', { name: 'English' })[0]!,
     );
     expect(
-      await screen.findByRole('link', { name: 'View projects' }),
+      await screen.findByRole('link', { name: 'See my work' }),
     ).toBeVisible();
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('portfolio-language')).toBe('en');

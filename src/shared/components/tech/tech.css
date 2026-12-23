@@ -15,7 +15,7 @@
   background: #202b36;
   color: color-mix(in srgb, var(--c) 62%, #fff);
   box-shadow: inset 0 0 0 2px #3a4958;
-  font-family: 'League Gothic', Impact, sans-serif;
+  font-family: 'League Gothic', 'League Gothic Fallback', Impact, sans-serif;
   line-height: 1;
   pointer-events: auto;
   cursor: grab;

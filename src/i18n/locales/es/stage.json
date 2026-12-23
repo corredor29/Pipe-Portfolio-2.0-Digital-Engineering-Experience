@@ -1,0 +1,27 @@
+{
+  "title": "Felipe Corredor. Beyond Code",
+  "portrait": "Felipe Corredor con la mascota de Kodetto en el hombro",
+  "work": "Ver mi trabajo",
+  "resume": "Descargar CV",
+  "available": "Estoy disponible",
+  "another": "Ver otro dato sobre mí",
+  "anotherShort": "Otro dato sobre mí",
+  "idle": "Todo apagado: es hora de jugar.",
+  "techList": "Tecnologías con las que trabajo: {{list}}.",
+  "facts": {
+    "sistema": "Desarrollo backends en C# y .NET, y también la pantalla que los usa.",
+    "kodetto": "Construyo Kodetto.Ai. El erizo de mi hombro es su mascota.",
+    "idiomas": "Hablo español e inglés. Con las bases de datos, SQL.",
+    "inventario": "Le puse un asistente con IA a un inventario: SmartInventory.",
+    "ciudad": "Vivo en Bucaramanga y trabajo en remoto.",
+    "juego": "Ping pong al ataque, RPG y cumbia. Ahí no uso nada de esto.",
+    "taller": "Con esto hice AutoTaller Manager, para talleres mecánicos.",
+    "torneo": "PingPongPage: torneos de tenis de mesa con video en vivo.",
+    "distribuidora": "La API de una distribuidora: ventas, caja e inventario.",
+    "carmen": "El Rincón del Carmen: la página de un hotel, con reservas.",
+    "mudanza": "Cambié Supabase por una API propia en una distribuidora.",
+    "salas": "Una API para reservar salas, con Python, FastAPI y MySQL.",
+    "nexus": "NexusOdonto, un portal odontológico con datos en Oracle.",
+    "agendabot": "AgendaBot: un bot de Telegram que armé con n8n."
+  }
+}

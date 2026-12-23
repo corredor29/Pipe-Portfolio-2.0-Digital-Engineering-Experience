@@ -13,3 +13,4 @@ export function HomeIntroduction() {
 }
 
 export { HomeSignature } from './components/HomeSignature';
+export { StillStage } from './stage/StillStage';

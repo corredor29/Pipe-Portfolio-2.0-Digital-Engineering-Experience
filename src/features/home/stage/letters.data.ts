@@ -1,0 +1,20 @@
+// Código de Jarvis, público en GitHub: src/Application/Common/Tools/CompilerSelfHealing.cs
+export const LETTER_CODE: readonly string[] = [
+  'public static bool TryDeterministicRepair(',
+  'string workspaceRoot,',
+  'CodeEditProposal proposal,',
+  'string shadowErrorMessage,',
+  'out CodeEditProposal repairedProposal)',
+  '{',
+  'repairedProposal = proposal;',
+  'if (string.IsNullOrWhiteSpace(workspaceRoot) ||',
+  'string.IsNullOrWhiteSpace(shadowErrorMessage) ||',
+  '!Directory.Exists(workspaceRoot))',
+  '{',
+  'return false;',
+  '}',
+  'var missingTypes = ExtractMissingTypeNames(shadowErrorMessage);',
+  'if (missingTypes.Count == 0)',
+  '{',
+  'return false;',
+];

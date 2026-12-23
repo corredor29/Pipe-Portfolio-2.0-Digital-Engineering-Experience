@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { HomeSignature, HomeIntroduction } from '@/features/home';
+import { StillStage, HomeIntroduction } from '@/features/home';
 import { SelectedWork } from '@/features/projects/exhibition';
 import { ResumeLink } from '@/features/resume';
 import { SEO } from '@/shared/components/seo/SEO';
@@ -15,9 +15,8 @@ export default function HomePage() {
         canonical={site.url + '/'}
         language={i18n.resolvedLanguage || 'es'}
       />
-      <HomeSignature>
-        <SelectedWork />
-      </HomeSignature>
+      <StillStage />
+      <SelectedWork />
       <section
         className="home-existing"
         data-nav-surface="ink"

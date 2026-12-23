@@ -9,6 +9,7 @@ for (const width of widths) {
       '/',
       '/proyectos',
       '/proyectos/autotaller-manager',
+      '/proyectos/hand-tracking',
       '/sobre-mi',
       '/contacto',
       '/unknown',
@@ -35,7 +36,10 @@ for (const width of widths) {
 }
 test('navigates with links and restores focus', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Ver proyectos' }).click();
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Proyectos', exact: true })
+    .click();
   await expect(page).toHaveURL('/proyectos');
   await expect(page).toHaveTitle('Proyectos | Felipe Corredor');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
@@ -56,7 +60,10 @@ test('supports keyboard skip link and navigation', async ({ page }) => {
   ).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  await page.getByRole('link', { name: 'Ver proyectos' }).focus();
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Proyectos', exact: true })
+    .focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/proyectos');
 });
@@ -65,13 +72,16 @@ test('persists language across reloads and internal navigation', async ({
 }) => {
   await page.goto('/');
   await page
-    .getByRole('button', { name: 'English', exact: true })
+    .getByRole('button', { name: 'EN, English', exact: true })
     .first()
     .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.reload();
-  await expect(page.getByRole('link', { name: 'View projects' })).toBeVisible();
-  await page.getByRole('link', { name: 'View projects' }).click();
+  await expect(page.getByRole('link', { name: 'See my work' })).toBeVisible();
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Projects', exact: true })
+    .click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
 });
 test('respects reduced motion and keeps content in normal flow', async ({
@@ -121,4 +131,82 @@ test('keeps the creative lab out of production routes', async ({ page }) => {
     'P\u00e1gina no encontrada',
   );
   await expect(page.locator('.lab-toolbar')).toHaveCount(0);
+});
+
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+])
+  test(`menu keeps focus and scroll position at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/proyectos');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    // La letra de los títulos, al llegar, puede mover un poco la página.
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => window.scrollTo(0, 300));
+    const trigger = page.getByRole('button', { name: 'Abrir menú' });
+    await trigger.focus();
+    const position = await page.evaluate(() => scrollY);
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expect(
+      dialog.getByRole('button', { name: 'Cerrar menú' }),
+    ).toBeFocused();
+    await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
+    const controls = dialog.locator('a[href],button:not([disabled])');
+    await controls.last().focus();
+    await page.keyboard.press('Tab');
+    await expect(controls.first()).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(controls.last()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(position);
+    await trigger.click();
+    await dialog
+      .getByRole('button', { name: 'EN, English', exact: true })
+      .click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await dialog.getByRole('link', { name: 'Contact', exact: true }).click();
+    await expect(dialog).not.toBeVisible();
+    await expect(page).toHaveURL('/contacto');
+  });
+test('downloads the CV from the cover', async ({ page }) => {
+  await page.goto('/');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Descargar CV' }).first().click(),
+  ]);
+  expect(download.suggestedFilename()).toContain('Felipe');
+});
+test('keeps everything inside the page with enlarged text', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 640, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/proyectos', '/sobre-mi', '/contacto']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.addStyleTag({ content: 'html{font-size:200%}' });
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      )
+      .toBeLessThanOrEqual(0);
+  }
+});
+test('opens a small project with the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'CleanShop' });
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(button).toBeInViewport();
+  await expect(page.locator('.mini:not([hidden])')).toHaveCount(1);
 });

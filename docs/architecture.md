@@ -1,4 +1,6 @@
-# Arquitectura de fase 1
+# Arquitectura
+
+La base es de la fase 1. Lo que cambió con el diseño final está en [docs/final](final/README.md): la portada y el recorrido 3D viven en `features/home/stage`, los apartados de proyecto en `features/projects/worlds`, y `projects.data.ts` es la única fuente del inicio, el índice, las páginas y el sitemap. Donde este documento difiera, manda ese.
 
 ## Decisiones
 

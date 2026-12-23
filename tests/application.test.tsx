@@ -45,7 +45,7 @@ describe('Application routes and language', () => {
     renderRoute();
     await screen.findByRole('heading', { level: 1 });
     await userEvent.click(
-      screen.getAllByRole('button', { name: 'English' })[0]!,
+      screen.getAllByRole('button', { name: 'EN, English' })[0]!,
     );
     expect(
       await screen.findByRole('link', { name: 'See my work' }),

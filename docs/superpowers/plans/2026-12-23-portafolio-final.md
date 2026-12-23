@@ -52,9 +52,9 @@
 
 **Necesita un sí explícito de Felipe. Sin él no se sigue.**
 
-- [ ] **Step 1:** Ejecutar `git status --short` y comprobar que no hay `.env*` ni otros archivos con secretos entre lo que se va a guardar.
-- [ ] **Step 2:** `git add -A && git commit -m "chore: preserve phase 3.1 and 3.2 work before the final redesign"`
-- [ ] **Step 3:** `git status --short` no muestra nada. Ejecutar `npm run check`, `npm run test:e2e` y `npm run test:design-lab` y anotar el resultado: es la referencia. Un fallo que ya exista se le cuenta a Felipe antes de seguir.
+- [x] **Step 1:** Ejecutar `git status --short` y comprobar que no hay `.env*` ni otros archivos con secretos entre lo que se va a guardar.
+- [x] **Step 2:** `git add -A && git commit -m "chore: preserve phase 3.1 and 3.2 work before the final redesign"`
+- [x] **Step 3:** `git status --short` no muestra nada. Ejecutar `npm run check`, `npm run test:e2e` y `npm run test:design-lab` y anotar el resultado: es la referencia. Un fallo que ya exista se le cuenta a Felipe antes de seguir.
 
 ### Task 1: Modelo y datos de los 20 proyectos
 
@@ -121,7 +121,7 @@ export function findProject(slug: string): Project | undefined;
 export function projectsByTier(tier: Project['tier']): readonly Project[];
 ```
 
-- [ ] **Step 1: Escribir las pruebas que fallan**
+- [x] **Step 1: Escribir las pruebas que fallan**
 
 ```ts
 const slugs = [
@@ -183,16 +183,16 @@ it('describes Kodetto with public facts only', () => {
 });
 ```
 
-- [ ] **Step 2:** `npx vitest run src/features/projects` falla.
-- [ ] **Step 3: Escribir los datos.** Fuente: `P/projects.js`, con estas diferencias:
+- [x] **Step 2:** `npx vitest run src/features/projects` falla.
+- [x] **Step 3: Escribir los datos.** Fuente: `P/projects.js`, con estas diferencias:
   - Nombres, frases, papeles y datos: los del prototipo. El papel de cada proyecto de equipo es el de la tabla de la sección 7 del documento de diseño; en los mini va dentro de `what`, como en el prototipo.
   - `architecture`: se copia de los datos anteriores solo en `kodetto`, `smart`, `auto`, `nexus` y `vuelos`. En el resto, `null`: los textos anteriores no se comprobaron en la auditoría.
   - Kodetto, `what`: es "Software empresarial e inteligencia artificial, con una identidad de producto propia."; en "Business software and artificial intelligence, with a distinct product identity."
   - Kodetto, `shots`: `kodetto-web` ("Web pública"), `kodetto-academia` ("Academia") y `kodetto-web-movil` (teléfono).
   - Enlace adicional "Ver en vivo" / "View live": hotel → `https://hotelrincondelcarmenr.netlify.app`; LuxTime → `https://wen-27.github.io/proyecto-html/`.
   - `view`: jarvis y vuelos `terminal`; zentra `phones`; hand, liga, bot, coleccion y csharp `demo`; el resto `screens`.
-- [ ] **Step 4:** `npx vitest run` y `npm run typecheck` pasan; el sitio actual se ve igual.
-- [ ] **Step 5:** `git commit -m "feat(projects): add the 20-project bilingual catalogue"`
+- [x] **Step 4:** `npx vitest run` y `npm run typecheck` pasan; el sitio actual se ve igual.
+- [x] **Step 5:** `git commit -m "feat(projects): add the 20-project bilingual catalogue"`
 
 ### Task 2: Imágenes, CV y barrera de contenido
 
@@ -204,7 +204,7 @@ it('describes Kodetto with public facts only', () => {
 
 **Interfaces — Produces:** `site.resume: string` = `/documents/HojaDeVida_FelipeCorredor.pdf`; `shotUrl(src: string): string`, que lanza un error si la imagen no existe.
 
-- [ ] **Step 1: Escribir las pruebas que fallan**
+- [x] **Step 1: Escribir las pruebas que fallan**
 
 ```ts
 const files = globSync('{src,public}/**/*.{ts,tsx,css,json,html,svg}');
@@ -236,13 +236,13 @@ it('keeps the resume reachable', () =>
   expect(existsSync(`public${site.resume}`)).toBe(true));
 ```
 
-- [ ] **Step 2:** Comprobar que fallan.
-- [ ] **Step 3: Copiar las imágenes** de `P/assets/shots` que nombra el catálogo. No copiar `dyms-*`, `pingpong-entrada`, `pingpong-registro`, `pingpong-movil` ni ninguna `kodetto-*` salvo `kodetto-web` y `kodetto-academia`.
+- [x] **Step 2:** Comprobar que fallan.
+- [x] **Step 3: Copiar las imágenes** de `P/assets/shots` que nombra el catálogo. No copiar `dyms-*`, `pingpong-entrada`, `pingpong-registro`, `pingpong-movil` ni ninguna `kodetto-*` salvo `kodetto-web` y `kodetto-academia`.
   - `kodetto-web-movil.webp` (780×1688): de la captura pública `caps-kodetto\m0.png` de la carpeta temporal de la sesión; si ya no existe, se repite sobre kodetto.com a 390×844 con escala 2, rechazando las cookies no esenciales.
   - `kodetto-capa.webp` (1100×688): recorte superior de `P/assets/kodetto.webp`.
   - `pipe-640` (≤ 70 KB), `pipe-1100` (≤ 130 KB) y `pipe-1820`: de `P/assets/pipe.webp`, con transparencia.
-- [ ] **Step 4:** Renombrar el CV, usar `site.resume` en los cuatro componentes y añadir en `netlify.toml`, antes de la regla `/*`, redirecciones 301 del PDF antiguo al nuevo y de `/proyectos/task-manager-api` a `/proyectos/reserva-de-salas`.
-- [ ] **Step 5:** `npm run check` pasa. Commit: `feat: add project captures and guard public content`
+- [x] **Step 4:** Renombrar el CV, usar `site.resume` en los cuatro componentes y añadir en `netlify.toml`, antes de la regla `/*`, redirecciones 301 del PDF antiguo al nuevo y de `/proyectos/task-manager-api` a `/proyectos/reserva-de-salas`.
+- [x] **Step 5:** `npm run check` pasa. Commit: `feat: add project captures and guard public content`
 
 ### Task 3: Tecnologías: bola y pila con física
 
@@ -254,10 +254,10 @@ it('keeps the resume reachable', () =>
 
 **Interfaces — Produces:** `TECH: readonly { name: string; path: string; color: string }[]`; `Ball({ name }: { name: string })`; `Pile({ lit, active, still, onPick }: { lit: string[]; active: boolean; still: boolean; onPick(name: string | null, pointer?: string): void })`.
 
-- [ ] **Step 1: Pruebas que fallan:** `TECH` tiene 24 entradas sin repetir y ninguna es `PHP`; cada tecnología de los proyectos `lead` y `world` está en `TECH`; con `still`, `Pile` muestra las 24 bolas en su sitio y no llama a `requestAnimationFrame`; pasar el cursor por "Oracle" llama a `onPick('Oracle', 'mouse')`.
-- [ ] **Step 2:** Portar `P/Pile.jsx` partiéndolo en datos, `Ball` y `Pile`. Los iconos se importan por nombre para que el empaquetador descarte el resto. La simulación se detiene cuando `active` es falso o la pestaña está oculta.
-- [ ] **Step 3: Táctil:** `touch-action: pan-y` en la pila. Prueba: el estilo calculado lo confirma; la prueba en un teléfono real queda para Felipe en la tarea 12.
-- [ ] **Step 4:** `npx vitest run src/shared` pasa. Commit: `feat(tech): add technology pile`
+- [x] **Step 1: Pruebas que fallan:** `TECH` tiene 24 entradas sin repetir y ninguna es `PHP`; cada tecnología de los proyectos `lead` y `world` está en `TECH`; con `still`, `Pile` muestra las 24 bolas en su sitio y no llama a `requestAnimationFrame`; pasar el cursor por "Oracle" llama a `onPick('Oracle', 'mouse')`.
+- [x] **Step 2:** Portar `P/Pile.jsx` partiéndolo en datos, `Ball` y `Pile`. Los iconos se importan por nombre para que el empaquetador descarte el resto. La simulación se detiene cuando `active` es falso o la pestaña está oculta.
+- [x] **Step 3: Táctil:** `touch-action: pan-y` en la pila. Prueba: el estilo calculado lo confirma; la prueba en un teléfono real queda para Felipe en la tarea 12.
+- [x] **Step 4:** `npx vitest run src/shared` pasa. Commit: `feat(tech): add technology pile`
 
 ### Task 4: Modo sin movimiento y barra de navegación
 
@@ -268,10 +268,10 @@ it('keeps the resume reachable', () =>
 
 **Interfaces — Produces:** `MotionModeProvider`; `useMotionMode(): { still: boolean; locked: boolean; setStill(v: boolean): void; lock(): void }`. `locked` es verdadero sin WebGL2, con `navigator.connection.saveData` o tras llamar a `lock()`; con `locked`, `still` siempre es verdadero.
 
-- [ ] **Step 1: Pruebas que fallan:** `still` sigue a `prefers-reduced-motion`; la elección de la persona manda sobre el sistema y se guarda en `localStorage['portfolio-motion']`; con `saveData` queda `locked`; si `localStorage` lanza un error, el modo sigue funcionando; `<html>` recibe `data-still="true"` o `"false"`.
-- [ ] **Step 2:** Implementar el proveedor y un botón en la barra: "Sin movimiento" / "Activar 3D" ("Reduce motion" / "Enable 3D"), con `aria-pressed`, oculto si `locked`. Solo aparece en `/`.
-- [ ] **Step 3: Barra:** aspecto del prototipo (`header`, `Logo.jsx` y estados `data-nav` `clear`, `solid` y `hidden` de `P/style.css`). Se conservan idioma, CV y menú móvil. Nunca se oculta mientras contiene el foco.
-- [ ] **Step 4:** Pruebas de navegación existentes y `npm run check` pasan. Commit: `feat(motion): add motion preference and new navbar`
+- [x] **Step 1: Pruebas que fallan:** `still` sigue a `prefers-reduced-motion`; la elección de la persona manda sobre el sistema y se guarda en `localStorage['portfolio-motion']`; con `saveData` queda `locked`; si `localStorage` lanza un error, el modo sigue funcionando; `<html>` recibe `data-still="true"` o `"false"`.
+- [x] **Step 2:** Implementar el proveedor y un botón en la barra: "Sin movimiento" / "Activar 3D" ("Reduce motion" / "Enable 3D"), con `aria-pressed`, oculto si `locked`. Solo aparece en `/`.
+- [x] **Step 3: Barra:** aspecto del prototipo (`header`, `Logo.jsx` y estados `data-nav` `clear`, `solid` y `hidden` de `P/style.css`). Se conservan idioma, CV y menú móvil. Nunca se oculta mientras contiene el foco.
+- [x] **Step 4:** Pruebas de navegación existentes y `npm run check` pasan. Commit: `feat(motion): add motion preference and new navbar`
 
 ### Task 5: Portada
 
@@ -286,7 +286,7 @@ it('keeps the resume reachable', () =>
 - Consumes: `Pile`, `TECH`, `useMotionMode`, `site.resume`.
 - Produces: `HeroTitle()`, `HeroFoot({ active, still, onStart })`, `StillStage({ children }: { children: ReactNode })`; de `timeline.ts`: `STEPS`, `MOOD`, `stageAt(s: number): Stage` y `hero`, con los valores de `P/timeline.js`.
 
-- [ ] **Step 1: Pruebas que fallan**
+- [x] **Step 1: Pruebas que fallan**
 
 ```tsx
 renderRoute('/');
@@ -312,11 +312,11 @@ expect(screen.getByRole('link', { name: 'Estoy disponible' })).toHaveAttribute(
 
 En `HeroFoot.test.tsx`: el botón "Ver otro dato sobre mí" recorre los seis datos y vuelve al primero; elegir "Oracle" muestra el dato de NexusOdonto; en inglés no queda ningún texto en español.
 
-- [ ] **Step 2:** Portar `HeroTitle`, `HeroFoot`, `Thing` y la portada de `P/style.css`. Las reglas van bajo `.stage` o `.still`, sin selectores globales de etiqueta.
-- [ ] **Step 3: Código dentro de las letras:** `LETTER_CODE: readonly string[]` con el método `TryDeterministicRepair` de Jarvis, desde su firma hasta `return false;` del segundo `if`, tomado de `https://github.com/corredor29/Jarvis/blob/main/src/Application/Common/Tools/CompilerSelfHealing.cs`.
-- [ ] **Step 4: Datos de Felipe:** los de `P/HeroFoot.jsx`. El dato de "salas" dice "Una API para reservar salas, con Python, FastAPI y MySQL." Se elimina el texto genérico de "caja de herramientas": sin PHP, todas las tecnologías tienen su dato.
-- [ ] **Step 5: Imagen:** `<img>` con `srcset` 640, 1100 y 1820, `fetchpriority="high"`, ancho y alto fijos, y la misma imagen precargada en `index.html` con `imagesrcset`. La fuente League Gothic usa `font-display: swap` con una alternativa ajustada para no mover el título.
-- [ ] **Step 6:** `HomePage` muestra la portada nueva y debajo los proyectos anteriores. `npm run check` pasa. Capturas a 390, 1024 y 1440 px. Commit: `feat(home): add the Beyond Code cover`
+- [x] **Step 2:** Portar `HeroTitle`, `HeroFoot`, `Thing` y la portada de `P/style.css`. Las reglas van bajo `.stage` o `.still`, sin selectores globales de etiqueta.
+- [x] **Step 3: Código dentro de las letras:** `LETTER_CODE: readonly string[]` con el método `TryDeterministicRepair` de Jarvis, desde su firma hasta `return false;` del segundo `if`, tomado de `https://github.com/corredor29/Jarvis/blob/main/src/Application/Common/Tools/CompilerSelfHealing.cs`.
+- [x] **Step 4: Datos de Felipe:** los de `P/HeroFoot.jsx`. El dato de "salas" dice "Una API para reservar salas, con Python, FastAPI y MySQL." Se elimina el texto genérico de "caja de herramientas": sin PHP, todas las tecnologías tienen su dato.
+- [x] **Step 5: Imagen:** `<img>` con `srcset` 640, 1100 y 1820, `fetchpriority="high"`, ancho y alto fijos, y la misma imagen precargada en `index.html` con `imagesrcset`. La fuente League Gothic usa `font-display: swap` con una alternativa ajustada para no mover el título.
+- [x] **Step 6:** `HomePage` muestra la portada nueva y debajo los proyectos anteriores. `npm run check` pasa. Capturas a 390, 1024 y 1440 px. Commit: `feat(home): add the Beyond Code cover`
 
 ### Task 6: Recorrido 3D y demo
 
@@ -347,15 +347,15 @@ En `HeroFoot.test.tsx`: el botón "Ver otro dato sobre mí" recorre los seis dat
 
 Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 
-- [ ] **Step 1: Pruebas que fallan** (`Demo.test.tsx`, con temporizadores simulados): cada caso termina en su texto final; tras aceptar, el botón pasa de "Aceptar cotización" a "Aceptar otra vez"; cambiar el idioma a mitad vacía la lista y deja el botón inicial.
-- [ ] **Step 2: Pruebas e2e que fallan** (`stage.spec.ts`):
+- [x] **Step 1: Pruebas que fallan** (`Demo.test.tsx`, con temporizadores simulados): cada caso termina en su texto final; tras aceptar, el botón pasa de "Aceptar cotización" a "Aceptar otra vez"; cambiar el idioma a mitad vacía la lista y deja el botón inicial.
+- [x] **Step 2: Pruebas e2e que fallan** (`stage.spec.ts`):
   - con `reducedMotion: 'reduce'` no se pide ningún archivo `Scene-*.js` y se ven las cuatro capas;
   - bloqueando `Scene-*.js`, al bajar 3 pantallas sigue visible el texto de la etapa y no hay errores sin capturar;
   - al disparar `webglcontextlost` en el `canvas`, `<html>` pasa a `data-still="true"` y se ven las capas en 2D;
   - "Ver mi trabajo" lleva a la presentación de Kodetto.
-- [ ] **Step 3:** Portar `Scene.jsx`, `painters.js` y el recorrido de `P/main.jsx`. `painters` recibe los textos por parámetro y dibuja las líneas de la tabla.
-- [ ] **Step 4: Orden de carga:** la portada es HTML. `Scene` se pide tras el evento `load`, en un momento libre. La imagen se queda hasta que `onReady` avisa del primer fotograma. `onLost` y los errores de la escena llaman a `lock()`.
-- [ ] **Step 5:** El bucle 3D se detiene cuando el recorrido sale de pantalla. `npm run check` y `npx playwright test stage` pasan. Commit: `feat(home): add the 3D layer journey`
+- [x] **Step 3:** Portar `Scene.jsx`, `painters.js` y el recorrido de `P/main.jsx`. `painters` recibe los textos por parámetro y dibuja las líneas de la tabla.
+- [x] **Step 4: Orden de carga:** la portada es HTML. `Scene` se pide tras el evento `load`, en un momento libre. La imagen se queda hasta que `onReady` avisa del primer fotograma. `onLost` y los errores de la escena llaman a `lock()`.
+- [x] **Step 5:** El bucle 3D se detiene cuando el recorrido sale de pantalla. `npm run check` y `npx playwright test stage` pasan. Commit: `feat(home): add the 3D layer journey`
 
 ### Task 7: Kodetto y los ocho proyectos grandes
 
@@ -370,11 +370,11 @@ Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 - Consumes: `Project`, `shotUrl`, `Ball`.
 - Produces: `World({ project, heading }: { project: Project; heading: 'h1' | 'h2' })`, con `id` igual a `project.id`; `Worlds()`, que pinta el apartado `lead` y los ocho `world`.
 
-- [ ] **Step 1: Pruebas que fallan** (`World.test.tsx`): las pestañas cambian la captura visible y `aria-pressed`; las capturas ocultas llevan `aria-hidden`; sin `fact` no queda un hueco vacío; cada enlace a GitHub se llama "Backend de SmartInventory en GitHub" o equivalente en inglés.
-- [ ] **Step 2: Pruebas e2e que fallan** (`worlds.spec.ts`): el inicio muestra los nueve apartados en orden; abrir `/#pingpong` deja ese apartado a menos de 120 px del borde superior; entrar a un proyecto y volver atrás conserva la posición; al recorrer la página, todas las capturas visibles tienen `naturalWidth > 0`.
-- [ ] **Step 3:** Portar `Projects.jsx`, `Terminal.jsx` y `worlds.css`. Cada paleta son variables dentro de `.w-<id>`. Kodetto conserva su tamaño y su título con las capturas públicas. No se porta la sección `.case`.
-- [ ] **Step 4:** `content-visibility: auto` con `contain-intrinsic-size` en cada apartado, para que fuentes e imágenes se pidan al acercarse.
-- [ ] **Step 5:** `HomePage` sustituye los proyectos anteriores por `Worlds`. Cada apartado enlaza a su página: "Ver el proyecto". `npm run check` pasa. Capturas de los nueve a 390 y 1440 px. Commit: `feat(projects): add project worlds`
+- [x] **Step 1: Pruebas que fallan** (`World.test.tsx`): las pestañas cambian la captura visible y `aria-pressed`; las capturas ocultas llevan `aria-hidden`; sin `fact` no queda un hueco vacío; cada enlace a GitHub se llama "Backend de SmartInventory en GitHub" o equivalente en inglés.
+- [x] **Step 2: Pruebas e2e que fallan** (`worlds.spec.ts`): el inicio muestra los nueve apartados en orden; abrir `/#pingpong` deja ese apartado a menos de 120 px del borde superior; entrar a un proyecto y volver atrás conserva la posición; al recorrer la página, todas las capturas visibles tienen `naturalWidth > 0`.
+- [x] **Step 3:** Portar `Projects.jsx`, `Terminal.jsx` y `worlds.css`. Cada paleta son variables dentro de `.w-<id>`. Kodetto conserva su tamaño y su título con las capturas públicas. No se porta la sección `.case`.
+- [x] **Step 4:** `content-visibility: auto` con `contain-intrinsic-size` en cada apartado, para que fuentes e imágenes se pidan al acercarse.
+- [x] **Step 5:** `HomePage` sustituye los proyectos anteriores por `Worlds`. Cada apartado enlaza a su página: "Ver el proyecto". `npm run check` pasa. Capturas de los nueve a 390 y 1440 px. Commit: `feat(projects): add project worlds`
 
 ### Task 8: Los once proyectos pequeños
 
@@ -386,9 +386,9 @@ Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 
 **Interfaces — Produces:** `Minis()`; `MiniProject({ project, heading }: { project: Project; heading: 'h1' | 'h3' })`.
 
-- [ ] **Step 1: Pruebas que fallan:** solo un proyecto visible a la vez; elegir "CleanShop" muestra su frase y su enlace; por debajo de 860 px se comporta como acordeón, con `aria-expanded`; en Hand Tracking, elegir una seña muestra el programa que abre.
-- [ ] **Step 2:** Portar `Minis.jsx` y `minis.css`; `MiniDemo` reúne las cinco demos (hand, liga, bot, coleccion y csharp).
-- [ ] **Step 3:** `npm run check` pasa. Capturas de los once a 390 y 1440 px. Commit: `feat(projects): add one-at-a-time small projects`
+- [x] **Step 1: Pruebas que fallan:** solo un proyecto visible a la vez; elegir "CleanShop" muestra su frase y su enlace; por debajo de 860 px se comporta como acordeón, con `aria-expanded`; en Hand Tracking, elegir una seña muestra el programa que abre.
+- [x] **Step 2:** Portar `Minis.jsx` y `minis.css`; `MiniDemo` reúne las cinco demos (hand, liga, bot, coleccion y csharp).
+- [x] **Step 3:** `npm run check` pasa. Capturas de los once a 390 y 1440 px. Commit: `feat(projects): add one-at-a-time small projects`
 
 ### Task 9: Página de cada proyecto
 
@@ -399,9 +399,9 @@ Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 
 **Interfaces — Produces:** `Page` acepta `bare?: boolean`: conserva SEO y transición, pero no pinta contenedor ni `h1`.
 
-- [ ] **Step 1: Pruebas que fallan:** los 20 slugs cargan con un solo `h1` igual a `project.name`; `/proyectos/task-manager-api` termina en `/proyectos/reserva-de-salas`; "Arquitectura" aparece en `smartinventory` y no en `zentra`; el sitemap tiene 24 direcciones y no incluye `task-manager-api`.
-- [ ] **Step 2:** La página usa `World` o `MiniProject` según `tier`, con `heading="h1"`; debajo, la arquitectura si existe, y al final los enlaces al proyecto anterior y al siguiente. La redirección usa `loader` con `redirect`.
-- [ ] **Step 3:** `scripts/sitemap.ts` lee el catálogo nuevo. `npm run check` pasa. Commit: `feat(projects): add project pages`
+- [x] **Step 1: Pruebas que fallan:** los 20 slugs cargan con un solo `h1` igual a `project.name`; `/proyectos/task-manager-api` termina en `/proyectos/reserva-de-salas`; "Arquitectura" aparece en `smartinventory` y no en `zentra`; el sitemap tiene 24 direcciones y no incluye `task-manager-api`.
+- [x] **Step 2:** La página usa `World` o `MiniProject` según `tier`, con `heading="h1"`; debajo, la arquitectura si existe, y al final los enlaces al proyecto anterior y al siguiente. La redirección usa `loader` con `redirect`.
+- [x] **Step 3:** `scripts/sitemap.ts` lee el catálogo nuevo. `npm run check` pasa. Commit: `feat(projects): add project pages`
 
 ### Task 10: Índice de proyectos
 
@@ -411,8 +411,8 @@ Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 - Modify: `src/pages/ProjectsPage.tsx`
 - Test: `tests/application.test.tsx`
 
-- [ ] **Step 1: Pruebas que fallan:** el `h1` es "Proyectos"; hay 20 enlaces, uno por proyecto, cuyo nombre accesible es el del proyecto; cada fila muestra su frase y sus tecnologías.
-- [ ] **Step 2:** Lista de una columna sobre fondo oscuro, con el nombre grande y sin capturas ni tarjetas. Al enfocar o pasar el cursor, el nombre toma el color del proyecto. `npm run check` pasa. Commit: `feat(projects): add project index`
+- [x] **Step 1: Pruebas que fallan:** el `h1` es "Proyectos"; hay 20 enlaces, uno por proyecto, cuyo nombre accesible es el del proyecto; cada fila muestra su frase y sus tecnologías.
+- [x] **Step 2:** Lista de una columna sobre fondo oscuro, con el nombre grande y sin capturas ni tarjetas. Al enfocar o pasar el cursor, el nombre toma el color del proyecto. `npm run check` pasa. Commit: `feat(projects): add project index`
 
 ### Task 11: Sobre mí, contacto, 404 y cierre del inicio
 
@@ -424,9 +424,9 @@ Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 
 **Interfaces — Produces:** `ContactSection({ heading }: { heading: 'h1' | 'h2' })`, con `id="contacto"`, correo, formulario, CV y GitHub.
 
-- [ ] **Step 1: Pruebas que fallan:** "Información pendiente" no aparece en ninguna página; Experiencia y Formación no se pintan con sus listas vacías; las siete recomendaciones muestran nombre y texto, sin foto; el inicio termina en `ContactSection`; las pruebas actuales del formulario pasan sin cambios.
-- [ ] **Step 2:** Aplicar el estilo nuevo: fondo `#0e1318`, títulos en League Gothic y texto con contraste AA. Las tecnologías de "Sobre mí" usan `Ball` y `TECH`. El título del contacto es "¿Construimos algo?" / "Shall we build something?".
-- [ ] **Step 3:** `npm run check` pasa. Capturas de las cuatro páginas a 390 y 1440 px. Commit: `feat(pages): apply the final visual language`
+- [x] **Step 1: Pruebas que fallan:** "Información pendiente" no aparece en ninguna página; Experiencia y Formación no se pintan con sus listas vacías; las siete recomendaciones muestran nombre y texto, sin foto; el inicio termina en `ContactSection`; las pruebas actuales del formulario pasan sin cambios.
+- [x] **Step 2:** Aplicar el estilo nuevo: fondo `#0e1318`, títulos en League Gothic y texto con contraste AA. Las tecnologías de "Sobre mí" usan `Ball` y `TECH`. El título del contacto es "¿Construimos algo?" / "Shall we build something?".
+- [x] **Step 3:** `npm run check` pasa. Capturas de las cuatro páginas a 390 y 1440 px. Commit: `feat(pages): apply the final visual language`
 
 ### Task 12: Retirada del diseño anterior y revisión final
 
@@ -438,10 +438,10 @@ Nota bajo la demo: "Es una simulación: no se conecta con Kodetto."
 - Modify: `README.md`, `docs/architecture.md`, `tests/e2e/portfolio.spec.ts`
 - Replace: `tests/e2e/{signature,exhibition}.spec.ts` por `stage.spec.ts` y `worlds.spec.ts`
 
-- [ ] **Step 1:** Antes de borrar, comprobar que cada comportamiento de `signature.spec.ts` y `exhibition.spec.ts` que siga existiendo (teclado, idioma, sin movimiento, desborde, imágenes) tiene su prueba nueva. Añadir las que falten.
-- [ ] **Step 2:** Mover, borrar y confirmar con `npm run check` y `npm run test:design-lab`.
-- [ ] **Step 3: Accesibilidad:** `accessibility.spec.ts` recorre las cinco páginas en los dos idiomas: un `h1`, ningún `id` repetido, foco visible en cada control y contraste AA. El contraste se mide con `@axe-core/playwright`.
-- [ ] **Step 4: Velocidad:** `final-performance.mjs` usa el método y los dos perfiles de `scripts/exhibition-performance.mjs`, tres pasadas cada uno. Falla si LCP > 2500 ms, CLS > 0,1 tras recorrer toda la página o JavaScript inicial > 170 KB sin contar `Scene-*.js`. Si no cumple, se corrige la causa; no se sube el límite.
-- [ ] **Step 5:** Comprobar que los enlaces externos del catálogo responden.
-- [ ] **Step 6:** `npm run check`, `npm run test:e2e` y `npm run test:design-lab` pasan. Commit: `refactor: retire the previous home and document the final design`
+- [x] **Step 1:** Antes de borrar, comprobar que cada comportamiento de `signature.spec.ts` y `exhibition.spec.ts` que siga existiendo (teclado, idioma, sin movimiento, desborde, imágenes) tiene su prueba nueva. Añadir las que falten.
+- [x] **Step 2:** Mover, borrar y confirmar con `npm run check` y `npm run test:design-lab`.
+- [x] **Step 3: Accesibilidad:** `accessibility.spec.ts` recorre las cinco páginas en los dos idiomas: un `h1`, ningún `id` repetido, foco visible en cada control y contraste AA. El contraste se mide con `@axe-core/playwright`.
+- [x] **Step 4: Velocidad:** `final-performance.mjs` usa el método y los dos perfiles de `scripts/exhibition-performance.mjs`, tres pasadas cada uno. Falla si LCP > 2500 ms, CLS > 0,1 tras recorrer toda la página o JavaScript inicial > 170 KB sin contar `Scene-*.js`. Si no cumple, se corrige la causa; no se sube el límite.
+- [x] **Step 5:** Comprobar que los enlaces externos del catálogo responden.
+- [x] **Step 6:** `npm run check`, `npm run test:e2e` y `npm run test:design-lab` pasan. Commit: `refactor: retire the previous home and document the final design`
 - [ ] **Step 7: Revisión de Felipe:** prueba en su teléfono y en su computador la fluidez, la pila con el dedo y los textos en inglés. Hasta entonces, eso se informa como no comprobado.

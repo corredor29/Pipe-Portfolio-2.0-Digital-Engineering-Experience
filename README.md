@@ -1,8 +1,8 @@
 # Pipe Portfolio 2.0
 
-React, TypeScript estricto, Vite, Tailwind 4 y arquitectura por features. La fase 3.1 integra Beyond Code — Final Signature en la Home real y su navegación compartida. Las demás páginas profesionales permanecen funcionales con su diseño previo.
+React, TypeScript estricto, Vite, Tailwind 4, React Three Fiber y arquitectura por features. El sitio muestra la portada "Beyond Code", un recorrido 3D por capas y veinte proyectos en español e inglés.
 
-Informe actual: [Production Signature — fase 3.1](docs/phase-3.1/README.md). El Design Lab conserva las exploraciones anteriores exclusivamente en desarrollo. No se ha desplegado esta implementación.
+Informe actual: [Diseño final](docs/final/README.md). El Design Lab conserva las exploraciones anteriores exclusivamente en desarrollo. Esta versión no se ha desplegado.
 
 ## Desarrollo
 

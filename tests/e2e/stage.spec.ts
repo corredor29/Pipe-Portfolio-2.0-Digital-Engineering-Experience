@@ -67,3 +67,44 @@ test.describe('with motion', () => {
     ).toHaveText('Kodetto.Ai');
   });
 });
+
+test('shows the portrait before the code arrives, only on the cover', async ({
+  page,
+}) => {
+  await page.route(/assets\/index-.*\.js/, () => {});
+  await page.goto('/', { waitUntil: 'commit' });
+  const early = page.locator('#early-portrait');
+  await expect(early).toBeVisible();
+  await expect
+    .poll(() => early.evaluate((el: HTMLImageElement) => el.naturalWidth))
+    .toBeGreaterThan(0);
+  await page.goto('/contacto', { waitUntil: 'commit' });
+  await expect(page.locator('#root')).toBeAttached();
+  await expect(early).toHaveCount(0);
+});
+test('replaces the early portrait in the same place', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    await page.route(/assets\/index-.*\.js/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/', { waitUntil: 'commit' });
+    const early = page.locator('#early-portrait');
+    await expect
+      .poll(() => early.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+    const before = (await early.boundingBox())!;
+    release();
+    const portrait = page.locator('.portrait');
+    await expect(portrait).toBeVisible();
+    await expect(early).toHaveCount(0);
+    const after = (await portrait.boundingBox())!;
+    expect(Math.abs(before.x - after.x)).toBeLessThan(width * 0.06);
+    expect(Math.abs(before.height - after.height)).toBeLessThan(2);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  }
+});

@@ -1,15 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
-import { transition } from '../transitions';
+/** Fundido de entrada. Es CSS: no hace falta una librería para esto. */
 export function PageTransition({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={reduce ? { duration: 0 } : transition}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-transition">{children}</div>;
 }

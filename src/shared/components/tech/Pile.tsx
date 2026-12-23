@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, type PointerEvent } from 'react';
 import { BallFace, ballStyle } from './Ball';
 import { DT, createWorld } from './pile-physics';
 import { TECH } from './tech.data';
@@ -18,7 +18,8 @@ export function Pile({ lit, active, still, onPick }: PileProps) {
     if (active) wake.current();
   }, [active, still]);
 
-  useEffect(() => {
+  // Antes de pintar: si no, las bolas se ven un instante amontonadas arriba.
+  useLayoutEffect(() => {
     const w = (world.current = createWorld());
     const el = box.current;
     if (!el) return;
@@ -67,6 +68,7 @@ export function Pile({ lit, active, still, onPick }: PileProps) {
       wake.current();
     };
     const seen = new ResizeObserver(fit);
+    fit();
     seen.observe(el);
     return () => {
       seen.disconnect();

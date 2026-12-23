@@ -419,3 +419,8 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
 }
+/* En el inicio no se calcula hasta que se acerca. */
+.minis:not(.m-page) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}

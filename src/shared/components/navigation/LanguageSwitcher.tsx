@@ -8,7 +8,8 @@ export function LanguageSwitcher() {
           key={language}
           type="button"
           lang={language}
-          aria-label={language === 'es' ? 'Español' : 'English'}
+          // Incluye lo que se ve, para poder pedirlo por voz.
+          aria-label={language === 'es' ? 'ES, español' : 'EN, English'}
           aria-pressed={i18n.resolvedLanguage === language}
           onClick={() => void i18n.changeLanguage(language)}
         >

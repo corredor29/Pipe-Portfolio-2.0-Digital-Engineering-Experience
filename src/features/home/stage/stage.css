@@ -77,7 +77,39 @@
   width: min(31vw, 30rem);
   color: #fff;
   translate: 0 -50%;
-  transform: translateY(2.5rem);
+}
+.copy > * {
+  transform: translateY(3rem);
+  transition: transform 0.4s var(--ease);
+}
+.copy[data-past='true'] > * {
+  transform: translateY(-3rem);
+}
+.copy[data-on='true'] > * {
+  transform: none;
+  transition: transform 0.8s var(--ease);
+}
+.copy[data-on='true'] > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+.copy[data-on='true'] > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+.stage[data-stacked='true'] .copy {
+  top: var(--copy-top);
+  right: var(--gutter);
+  width: auto;
+  translate: none;
+}
+.stage[data-stacked='true'] .copy h2 {
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+}
+.stage[data-stacked='true'] .copy p {
+  max-width: 48ch;
+  margin-top: 0.75rem;
+}
+.stage[data-stacked='true'] .demo {
+  margin-top: 1.25rem;
 }
 .copy h2,
 .still-layers > h2 {
@@ -140,9 +172,10 @@
   position: absolute;
   z-index: 3;
   left: var(--gutter);
-  bottom: 2.25rem;
-  display: flex;
-  gap: 1.5rem;
+  bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(31vw, 30rem);
   color: #ffffffd0;
   opacity: 0;
   visibility: hidden;
@@ -150,19 +183,54 @@
     opacity 0.3s,
     visibility 0s 0.3s;
 }
+.stage[data-stacked='true'] .tabs {
+  right: var(--gutter);
+  bottom: 1rem;
+  width: auto;
+}
 .tabs[data-on='true'] {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.4s;
 }
+/* Tubería de avance: se llena hasta la capa que se está leyendo. */
+.tabs::before,
+.tabs::after,
+.tabs i {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 12.5%;
+  height: 0.5rem;
+  border-radius: 1rem;
+}
+.tabs::before {
+  width: 75%;
+  background: #ffffff38;
+}
+.tabs::after {
+  width: calc(var(--layer, 0) * 25%);
+  background: #fff;
+}
+.tabs i {
+  top: 0.125rem;
+  left: calc(12.5% + var(--layer, 0) * 25%);
+  z-index: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: -50%;
+  background: #fff;
+}
 .tabs button {
-  padding: 0.7rem 0;
-  border-bottom: 2px solid #ffffff40;
+  padding: 1.6rem 0 0.6rem;
+  text-align: center;
 }
 .tabs button:hover,
 .tabs button[aria-current] {
   color: #fff;
-  border-color: #fff;
+}
+.tabs button[aria-current] {
+  font-weight: 600;
 }
 .still-layers {
   background: #0e1318;
@@ -207,12 +275,6 @@
     gap: 1rem;
     max-width: none;
   }
-  .copy {
-    top: 50%;
-    translate: none;
-    width: auto;
-    right: var(--gutter);
-  }
   .copy p {
     margin-top: 0.75rem;
     font-size: 1.0625rem;
@@ -234,12 +296,6 @@
   .actions {
     gap: 1.25rem;
     font-size: 1rem;
-  }
-  .tabs {
-    right: var(--gutter);
-    justify-content: space-between;
-    bottom: 1.25rem;
-    gap: 0.5rem;
   }
   .still-layers article {
     grid-template-columns: 1fr;

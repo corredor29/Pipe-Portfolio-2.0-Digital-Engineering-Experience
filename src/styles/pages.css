@@ -82,18 +82,6 @@ main:has(.page, .contact-section) {
 .testimonial b {
   color: #eff2f5;
 }
-.contact-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
-  gap: 3rem clamp(3rem, 7vw, 8rem);
-  align-items: start;
-  padding: clamp(5rem, 13vh, 9rem) clamp(1.25rem, 4vw, 6rem);
-  background: #0e1318;
-}
-.contact-section > div > p {
-  max-width: 44ch;
-  font-size: 1.1875rem;
-}
 .contact-section a[href^='mailto:'] {
   font-size: clamp(1.125rem, 1.7vw, 1.625rem);
   overflow-wrap: anywhere;
@@ -104,21 +92,14 @@ main:has(.page, .contact-section) {
   align-items: center;
   gap: 0.5rem 2rem;
 }
-.contact-links a,
-.contact-section p a {
+.contact-links a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
 }
-.contact-section .contact-form {
-  max-inline-size: none;
-}
 @media (max-width: 860px) {
   .testimonials {
     columns: 1;
-  }
-  .contact-section {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 .site-footer .container {

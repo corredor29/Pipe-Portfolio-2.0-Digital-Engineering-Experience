@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { LAYERS } from './layers.data';
 import { RATIO } from './painters';
-import { MOOD, STEPS, stageAt, hero, type Stage } from './timeline';
+import { MOOD, STEPS, layerBox, stageAt, hero, type Stage } from './timeline';
 import type { DemoRun } from './Demo';
 
 const ss = (a: number, b: number, x: number) => {
@@ -13,6 +13,8 @@ const ss = (a: number, b: number, x: number) => {
 };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const DEPTH = 0.1;
+const LINK = new THREE.Vector3();
+const BACK = new THREE.Vector3(0, 0, -1);
 const PERSON_RATIO = 1820 / 1945;
 // Centro de la cabeza dentro de la ilustración, respecto a su centro.
 const HEAD_X = 0.087;
@@ -35,11 +37,9 @@ const CHIPS: Record<'wide' | 'tall', readonly Chip[]> = {
 };
 // Puntos por donde salen los tubos de una capa a la siguiente.
 const PORTS: readonly (readonly [number, number])[] = [
-  [-0.62, 0.36],
-  [0.05, 0.4],
-  [0.66, 0.3],
-  [0.66, -0.34],
-  [-0.5, -0.38],
+  [0.3, 0.42],
+  [0.7, 0.3],
+  [0.7, -0.34],
 ];
 
 function rounded(w: number, h: number, r: number) {
@@ -125,16 +125,16 @@ function useNetwork(tall: boolean) {
       seed = (seed * 16807) % 2147483647;
       return seed / 2147483647;
     };
-    return Array.from({ length: tall ? 6 : 10 }, (_, i) => {
-      const length = tall ? 6 : 10;
+    return Array.from({ length: tall ? 3 : 5 }, (_, i) => {
+      const length = tall ? 3 : 5;
       const z = -2.4 - rnd() * 4;
       const deep = (12 - z) / 12;
       const up = tall || i % 2 === 0;
       const lane = i / (length - 1);
-      let x = tall ? mix(-1.3, 1.3, lane) : mix(-0.35, 5, lane);
+      let x = tall ? mix(-1.3, 1.3, lane) : mix(0.4, 4.6, lane);
       let y = up ? 4 : -4;
       const pts: [number, number][] = [[x, y]];
-      const low = tall ? 0.15 : -2.3;
+      const low = tall ? 0.95 : -2.3;
       for (let j = 0; j < 3; j++) {
         y = mix(low, tall ? 2.9 : 2.3, rnd());
         pts.push([x, y]);
@@ -305,7 +305,9 @@ function World({
   const invalidate = useThree((s) => s.invalidate);
   const wide = useSlab(RATIO, 1);
   const personTex = useTexture(person);
-  const portrait = useThree((s) => s.size.width < s.size.height);
+  const portrait = useThree(
+    (s) => layerBox(s.size.width, s.size.height).stacked,
+  );
   const net = useNetwork(portrait);
   const tube = useMemo(
     () => new THREE.CylinderGeometry(0.022, 0.022, 1, 14).rotateX(Math.PI / 2),
@@ -378,6 +380,10 @@ function World({
     const { width: vw, height: vh } = state.viewport;
     const tall = vw / vh < 1;
 
+    const box = layerBox(state.size.width, state.size.height);
+    const { stacked } = box;
+    const unit = vh / state.size.height;
+
     const go = ss(0.25, 1.35, s);
     const open = ss(1.9, 2.5, s);
     const read = ss(3.45, 3.9, s);
@@ -409,21 +415,27 @@ function World({
     if (face.current) face.current.material.opacity = seen;
 
     // Sistema de capas.
-    const wideH = (tall ? vw * 0.86 : Math.min(vw * 0.52, vh * 0.98)) / RATIO;
+    const wideH = stacked
+      ? box.height * unit
+      : Math.min(vw * 0.52, vh * 0.98) / RATIO;
+    const middle = stacked ? vh / 2 - (box.top + box.height / 2) * unit : 0;
     const cover = Math.max(vw / RATIO, vh) * 1.03;
-    const h = mix(wideH, cover, fill) * (1 - oblique * (tall ? 0.42 : 0.32));
+    const h = mix(wideH, cover, fill) * (1 - oblique * (stacked ? 0.47 : 0.34));
     const r = rootNow;
     const calm = (1 - fill) * go;
     r.position.set(
-      mix(mix(0, tall ? 0 : vw * 0.185, go), 0, fill) - oblique * h * 0.74,
-      mix(mix(0, tall ? vh * 0.17 : 0, go), 0, fill) - oblique * h * 0.2,
+      mix(mix(0, stacked ? 0 : vw * 0.185, go), 0, fill) - oblique * h * 0.36,
+      mix(mix(0, middle, go), 0, fill) - oblique * h * 0.3,
       0,
     );
     r.rotation.set(
-      (0.1 + oblique * 0.3 + py * 0.07) * calm,
-      (-0.16 - oblique * 0.68 + px * 0.13) * calm,
+      (0.08 + oblique * 0.12 + py * 0.07) * calm,
+      (-0.12 - oblique * 0.3 + px * 0.13) * calm,
       0,
     );
+    // Separadas, las capas suben en escalera: se lee el título de todas.
+    const stepX = spread * mix(0.24, 0.05, read);
+    const stepY = spread * mix(0.27, 0.1, read);
 
     // La demo recorre las capas: q es la capa por la que va la petición.
     const d0 = demo.current;
@@ -436,8 +448,7 @@ function World({
       const d = i - active;
       const passed = Math.max(0, -d);
       const ahead = Math.max(0, d);
-      const gap = mix(0.13, mix(0.72, 0.42, read), spread);
-      const stair = spread * read;
+      const gap = mix(0.13, mix(0.5, 0.42, read), spread);
       const lit = d0 ? Math.max(0, 1 - Math.abs(q - i) * 1.3) : 0;
       const c = chips[i];
       if (!c) return;
@@ -449,22 +460,18 @@ function World({
           (1 + lit * 0.05),
       );
       l.position.set(
-        mix(
-          c[0] * k0 - px * 0.12 * (c[2] + 2),
-          (ahead * (tall ? 0.035 : 0.05) * stair - passed * 1.1) * h,
-          arrive,
-        ),
+        mix(c[0] * k0 - px * 0.12 * (c[2] + 2), ahead * stepX * h, arrive),
         mix(
           c[1] * k0 + bob + py * 0.07 * (c[2] + 2),
-          (ahead * 0.1 * stair - passed * 0.15) * h,
+          (ahead * stepY + passed * 1.15) * h,
           arrive,
         ),
         mix(c[2], (-ahead * gap + passed * 0.5) * h, arrive),
       );
       l.rotation.set(
-        (1 - arrive) * -0.08,
-        mix(c[3], passed * 0.9, arrive) + Math.sin(arrive * Math.PI) * 0.9,
-        passed * 0.12,
+        (1 - arrive) * -0.08 - passed * 0.7,
+        mix(c[3], 0, arrive) + Math.sin(arrive * Math.PI) * 0.9,
+        passed * -0.06,
       );
       const alpha = 1 - ss(0.2, 0.95, passed);
       const [body, front, ports] = l.children as [
@@ -481,8 +488,11 @@ function World({
       ports.visible = spread > 0.02 && passed < 0.02;
       if (ports.visible)
         ports.children.forEach((p) => {
-          p.children[0]!.scale.z = Math.max(0.001, gap - DEPTH);
-          p.children[0]!.position.z = -(gap - DEPTH) / 2;
+          const pipe = p.children[0]!;
+          LINK.set(stepX, stepY, DEPTH - gap);
+          pipe.position.copy(LINK).multiplyScalar(0.5);
+          pipe.scale.z = Math.max(0.001, LINK.length());
+          pipe.quaternion.setFromUnitVectors(BACK, LINK.normalize());
         });
       l.renderOrder = -i;
     });
@@ -492,9 +502,9 @@ function World({
     const lane = d0 ? 1 : Math.floor((m.t * 0.55) / 3) % PORTS.length;
     pulseNow.visible = oblique > 0.05;
     pulseNow.position.set(
-      PORTS[lane]![0] * h,
-      PORTS[lane]![1] * h,
-      -flow * 0.72 * h * spread,
+      (PORTS[lane]![0] + flow * stepX) * h,
+      (PORTS[lane]![1] + flow * stepY) * h,
+      -flow * 0.5 * h * spread,
     );
     pulseNow.scale.setScalar(h * (d0 ? 0.075 : 0.05));
     pulseNow.material.color.set(
@@ -513,7 +523,7 @@ function World({
       drop.visible = drawn > at && fill < 0.95;
       if (drop.visible) {
         drop.position.copy(n.path.getPointAt(at));
-        drop.scale.setScalar(n.radius * 1.75);
+        drop.scale.setScalar(n.radius * 1.3);
         // Nunca encima del menú.
         drop.visible = drop.position.y / n.deep < 2.45;
       }

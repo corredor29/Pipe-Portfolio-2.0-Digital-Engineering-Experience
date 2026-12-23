@@ -16,7 +16,14 @@ import { HeroTitle } from './HeroTitle';
 import { LAYERS } from './layers.data';
 import { Portrait } from './Portrait';
 import { StillStage } from './StillStage';
-import { MOOD, STEPS, stageAt } from './timeline';
+import {
+  MOOD,
+  STEPS,
+  layerAt,
+  layerBox,
+  stageAt,
+  type Stage,
+} from './timeline';
 import { loadImage, useLayers } from './useLayers';
 import './stage.css';
 const Scene = lazy(() => import('./Scene'));
@@ -61,11 +68,13 @@ function useIdleAfterLoad(): boolean {
 const go = (screens: number) =>
   window.scrollTo({ top: screens * window.innerHeight, behavior: 'smooth' });
 const show = (on: boolean) => ({ 'data-on': on, inert: !on });
+const ORDER = Object.keys(MOOD) as Stage[];
 function MovingStage({ onFail }: { onFail(): void }) {
   const { t } = useTranslation('stage');
   const scroll = useRef(window.scrollY / window.innerHeight);
   const demo = useRef<DemoRun | null>(null);
   const portrait = useRef<HTMLImageElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(() => stageAt(scroll.current));
   const [person, setPerson] = useState<HTMLImageElement | null>(null);
   const [ready, setReady] = useState(false);
@@ -100,14 +109,26 @@ function MovingStage({ onFail }: { onFail(): void }) {
             : 'clear';
         last = y;
       }
+      frame.current?.style.setProperty(
+        '--layer',
+        String(layerAt(scroll.current)),
+      );
       setStage(stageAt(scroll.current));
     };
-    update();
+    const measure = () => {
+      const el = frame.current;
+      if (!el) return;
+      const box = layerBox(el.clientWidth, el.clientHeight);
+      el.dataset.stacked = String(box.stacked);
+      el.style.setProperty('--copy-top', `${box.copyTop}px`);
+      update();
+    };
+    measure();
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', measure);
     return () => {
       window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('resize', measure);
       delete dataset.nav;
     };
   }, []);
@@ -116,10 +137,17 @@ function MovingStage({ onFail }: { onFail(): void }) {
     demo.current = run;
   }, []);
   const current = /^l\d$/.test(stage) ? Number(stage[1]) : -1;
+  // Lo que ya pasó sale hacia arriba; lo que falta espera abajo.
+  const copy = (at: Stage) => ({
+    className: 'copy',
+    'data-past': ORDER.indexOf(stage) > ORDER.indexOf(at),
+    ...show(stage === at),
+  });
   return (
     <div className="pf track" style={{ height: `${STEPS.end * 100}vh` }}>
       <div
         className="stage"
+        ref={frame}
         data-stage={stage}
         data-ready={ready}
         style={{ backgroundColor: MOOD[stage][0] }}
@@ -155,22 +183,23 @@ function MovingStage({ onFail }: { onFail(): void }) {
             }}
           />
         </div>
-        <div className="copy" {...show(stage === 'intro')}>
+        <div {...copy('intro')}>
           <h2>Kodetto.Ai</h2>
           <p>{t('introText')}</p>
         </div>
-        <div className="copy" {...show(stage === 'open')}>
+        <div {...copy('open')}>
           <h2>{t('openTitle')}</h2>
           <p>{t('openText')}</p>
           {stage === 'open' && <Demo onRun={follow} />}
         </div>
         {LAYERS.map(({ id }, i) => (
-          <div className="copy" key={id} {...show(current === i)}>
+          <div key={id} {...copy(`l${i}` as Stage)}>
             <h2>{t(`layers.${id}.title`)}</h2>
             <p>{t(`layers.${id}.text`)}</p>
           </div>
         ))}
         <div className="tabs" {...show(current >= 0)}>
+          <i aria-hidden="true" />
           {LAYERS.map(({ id }, i) => (
             <button
               type="button"

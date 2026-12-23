@@ -12,5 +12,10 @@
   "invalid": "Check the fields: name, valid email, subject and message of at least 10 characters.",
   "unconfigured": "The form is not configured yet. Please use the direct email address.",
   "required": "All fields are required.",
-  "heading": "Shall we build something?"
+  "heading": "Shall we build something?",
+  "hello": "Hi Felipe. I’m",
+  "about": "and I’m writing about",
+  "reply": "Reply to me at",
+  "copy": "Copy email",
+  "copied": "Email copied"
 }

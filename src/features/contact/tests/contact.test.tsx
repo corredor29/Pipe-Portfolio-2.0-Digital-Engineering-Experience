@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ContactForm } from '../components/ContactForm';
+import { ContactSection } from '../components/ContactSection';
+import { contact } from '../contact.data';
 import { isValidContact, sendContact } from '../lib/web3forms';
 import i18n from '@/i18n';
 const message = {
@@ -95,5 +97,24 @@ describe('Contact integration', () => {
     expect(screen.getByRole('alert')).toHaveFocus();
     expect(screen.getByLabelText('Nombre')).toHaveValue('Visitor');
     expect(screen.getByRole('button')).toBeEnabled();
+  });
+  it('fills the pipe as each field becomes valid', async () => {
+    const { container } = render(<ContactForm accessKey="public-test-key" />);
+    const pipe = container.querySelector<HTMLElement>('.fill-pipe')!;
+    expect(pipe.style.getPropertyValue('--filled')).toBe('0');
+    await userEvent.type(screen.getByLabelText('Nombre'), message.name);
+    expect(pipe.style.getPropertyValue('--filled')).toBe('1');
+    await userEvent.type(screen.getByLabelText('Correo electrónico'), 'no');
+    expect(pipe.style.getPropertyValue('--filled')).toBe('1');
+    await userEvent.clear(screen.getByLabelText('Correo electrónico'));
+    await fillForm();
+    expect(pipe.style.getPropertyValue('--filled')).toBe('4');
+  });
+  it('copies the address and says so', async () => {
+    const user = userEvent.setup();
+    render(<ContactSection heading="h2" accessKey="" />);
+    await user.click(screen.getByRole('button', { name: 'Copiar correo' }));
+    expect(await navigator.clipboard.readText()).toBe(contact.email);
+    expect(screen.getByText('Correo copiado')).toBeVisible();
   });
 });

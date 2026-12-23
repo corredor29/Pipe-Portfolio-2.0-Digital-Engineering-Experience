@@ -21,16 +21,37 @@ export function stageAt(s: number): Stage {
   return 'fill';
 }
 
+/** Posición en el recorrido de las capas: 0 es la primera y 3 la última. */
+export function layerAt(s: number): number {
+  const { layers } = STEPS;
+  const next = layers.findIndex((step) => s < step);
+  if (next < 0) return layers.length - 1;
+  if (next === 0) return 0;
+  const from = layers[next - 1]!;
+  return next - 1 + (s - from) / (layers[next]! - from);
+}
+
+/**
+ * Sitio de las capas y del texto, en píxeles. La escena y el HTML usan esta
+ * misma medida, para que el texto nunca quede encima de una capa.
+ */
+export function layerBox(width: number, height: number) {
+  const stacked = width / height < 1.2;
+  const top = height < 700 ? 80 : 96;
+  const size = Math.min(width * 0.55, height * 0.52 - top);
+  return { stacked, top, height: size, copyTop: top + size + 28 };
+}
+
 // Fondo de página y color de las tuberías en cada momento.
 export const MOOD: Record<Stage, readonly [string, string]> = {
   hero: ['#0e1318', '#0e1318'],
-  pass: ['#3b6a94', '#5f93c2'],
-  intro: ['#0e1318', '#2b3f52'],
-  open: ['#0e1318', '#2b3f52'],
-  l0: ['#4e27b3', '#6d3fe0'],
-  l1: ['#2b5376', '#3b6a94'],
-  l2: ['#0e1318', '#2b3f52'],
-  l3: ['#3b6a94', '#5f93c2'],
+  pass: ['#3b6a94', '#4878a3'],
+  intro: ['#0e1318', '#1c2833'],
+  open: ['#0e1318', '#1c2833'],
+  l0: ['#4e27b3', '#5b31c8'],
+  l1: ['#2b5376', '#34618a'],
+  l2: ['#0e1318', '#1c2833'],
+  l3: ['#3b6a94', '#4878a3'],
   fill: ['#0e1318', '#0e1318'],
 };
 

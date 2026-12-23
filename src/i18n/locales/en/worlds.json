@@ -1,0 +1,22 @@
+{
+  "screensOf": "{{name}} screens",
+  "github": "{{label}}, {{name}} on GitHub",
+  "madeWith": "Built with {{list}}.",
+  "open": "View project",
+  "openLabel": "View project {{name}}",
+  "more": "More projects",
+  "note": "The screens are real. People's names and data are examples.",
+  "jarvis": {
+    "group": "Jarvis commands",
+    "find": "Find a symbol",
+    "all": "All commands"
+  },
+  "hand": {
+    "group": "Pick a hand sign",
+    "sign0": "Closed hand",
+    "sign2": "2 fingers",
+    "sign3": "3 fingers",
+    "sign4": "4 fingers",
+    "sign5": "Open hand"
+  }
+}

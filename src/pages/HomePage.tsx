@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { HomeStage, HomeIntroduction } from '@/features/home';
-import { SelectedWork } from '@/features/projects/exhibition';
+import { Minis, Worlds } from '@/features/projects';
 import { ResumeLink } from '@/features/resume';
 import { SEO } from '@/shared/components/seo/SEO';
 import { site } from '@/app/config/site.config';
@@ -16,7 +16,8 @@ export default function HomePage() {
         language={i18n.resolvedLanguage || 'es'}
       />
       <HomeStage />
-      <SelectedWork />
+      <Worlds />
+      <Minis />
       <section
         className="home-existing"
         data-nav-surface="ink"

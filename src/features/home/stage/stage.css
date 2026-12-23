@@ -1,5 +1,5 @@
 @import '../../../styles/display-font.css';
-@import './base.css';
+@import '../../../styles/pf.css';
 .stage {
   position: sticky;
   top: 0;
@@ -190,6 +190,10 @@
 .tag {
   color: var(--tint);
   margin-bottom: 0.6rem;
+}
+/* Reserva el sitio del dibujo: la página no salta al pintarlo. */
+.painted {
+  aspect-ratio: 1.6;
 }
 .painted canvas {
   display: block;

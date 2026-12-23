@@ -1,0 +1,662 @@
+@import '../../../styles/pf.css';
+/* Un mundo por proyecto. Colores, letra y formas salen del código de cada uno. */
+.world {
+  --round: 12px;
+  position: relative;
+  overflow: hidden;
+  background: var(--w-bg);
+  color: var(--w-fg);
+  font-family: var(--w-font);
+  padding: clamp(5rem, 11vh, 8rem) var(--gutter) clamp(4rem, 9vh, 7rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 21vw, 22rem);
+  gap: clamp(2rem, 4.5vh, 3.5rem) clamp(2rem, 4vw, 5rem);
+  align-items: end;
+}
+.w-head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+}
+.world .w-title {
+  font: 700 clamp(3.25rem, 9vw, 10rem)/0.95 var(--w-title, var(--w-font));
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.w-what {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.w-info {
+  display: grid;
+  gap: 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.w-fact {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.w-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.w-tech .ball {
+  position: static;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  cursor: default;
+}
+.world .actions {
+  gap: 0.75rem;
+}
+.w-link {
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.7rem 1.1rem;
+  background: var(--w-main);
+  color: var(--w-on);
+  border-radius: var(--w-radius, 8px);
+  transition:
+    transform 0.16s var(--ease),
+    filter 0.2s;
+}
+.w-link:hover {
+  filter: brightness(1.12);
+}
+.w-link:active {
+  transform: scale(0.97);
+}
+
+.w-screens {
+  position: relative;
+  min-width: 0;
+}
+.w-frame {
+  position: relative;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: var(--w-radius, 10px);
+  background: var(--w-panel);
+  box-shadow:
+    0 2.5rem 5rem -1.5rem #0007,
+    0 0 0 1px var(--w-line);
+}
+.w-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.w-frame img[data-on='true'] {
+  opacity: 1;
+}
+.w-phone {
+  border-radius: 2rem;
+  padding: 0.45rem;
+  background: #08090b;
+  box-shadow:
+    0 2rem 3.5rem -1rem #0009,
+    0 0 0 1px var(--w-line);
+}
+.w-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.6rem;
+}
+.w-screens > .w-phone {
+  position: absolute;
+  right: -2.5vw;
+  bottom: -1.5rem;
+  width: 17%;
+}
+.w-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 1.1rem;
+}
+.w-screens[data-phone='true'] .w-tabs {
+  padding-right: 17%;
+}
+.w-tabs button {
+  padding: 0.6rem 0;
+  border-bottom: 3px solid transparent;
+  opacity: 0.72;
+  font-weight: 600;
+}
+.w-tabs button:hover {
+  opacity: 1;
+}
+.w-tabs button[aria-pressed='true'] {
+  opacity: 1;
+  border-color: var(--w-mark, var(--w-main));
+}
+.w-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 17rem));
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  justify-content: center;
+}
+.w-phones figcaption {
+  margin-top: 0.9rem;
+  text-align: center;
+}
+.w-phones figure:nth-child(2) {
+  translate: 0 -2.5rem;
+}
+
+/* Entrada: la pantalla se endereza al llegar. */
+.w-screens,
+.w-phones,
+.w-term {
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.5s;
+}
+.world[data-seen='false'] :is(.w-screens, .w-phones, .w-term) {
+  transform: perspective(1400px) translateY(5rem) rotateX(14deg);
+  opacity: 0;
+}
+
+/* Barra superior sobre cada mundo. */
+:root[data-world][data-nav='solid'] .pipe-navbar[data-home='true'],
+:root[data-world] .pipe-navbar[data-home='false'] {
+  background: var(--w-bg);
+  color: var(--w-fg);
+}
+
+/* Jarvis: consola con el cian y el amarillo de su prompt. */
+.w-jarvis,
+:root[data-world='jarvis'] .pipe-navbar {
+  --w-bg: #0c0c0c;
+  --w-fg: #e6e6e6;
+  --w-main: #3ad7e6;
+  --w-on: #0c0c0c;
+  --w-panel: #161616;
+  --w-line: #303030;
+  --w-font:
+    'Cascadia Code', 'Cascadia Mono', Consolas, 'Geist Mono Variable', monospace;
+  --w-radius: 0;
+}
+.w-jarvis .w-title {
+  font-weight: 400;
+}
+.w-jarvis .w-title::before {
+  content: '>';
+  color: #f9f1a5;
+  margin-right: 0.12em;
+}
+.w-term {
+  min-width: 0;
+  background: var(--w-panel);
+  border: 1px solid var(--w-line);
+  padding: clamp(1rem, 2.2vw, 2.25rem);
+  font-size: clamp(0.8125rem, 1.08vw, 1.1rem);
+  line-height: 1.65;
+}
+.w-term pre {
+  font: inherit;
+  overflow-x: auto;
+}
+.w-term i {
+  font-style: normal;
+  opacity: 0.65;
+}
+.w-jarvis .w-tabs {
+  margin: 0 0 1.25rem;
+}
+.w-jarvis .w-term pre {
+  min-height: 24.5em;
+}
+.w-jarvis .w-term pre span {
+  animation: line 0.01s calc(var(--i) * 55ms) both;
+}
+.w-jarvis .cmd,
+.w-jarvis .w-term b {
+  color: #3ad7e6;
+}
+.w-jarvis .hi {
+  color: #f9f1a5;
+}
+.w-jarvis .dim {
+  opacity: 0.65;
+}
+@keyframes line {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Gestor de vuelos: el verde de Spectre.Console. */
+.w-vuelos,
+:root[data-world='vuelos'] .pipe-navbar {
+  --w-bg: #000;
+  --w-fg: #00ff00;
+  --w-main: #00ff00;
+  --w-on: #000;
+  --w-panel: #050a05;
+  --w-line: #00ff0040;
+  --w-font:
+    'Cascadia Code', 'Cascadia Mono', Consolas, 'Geist Mono Variable', monospace;
+  --w-radius: 0;
+}
+.w-vuelos .w-title {
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7.4vw, 8.5rem);
+}
+.w-vuelos .w-info,
+.w-vuelos .w-what {
+  color: #d6f5d6;
+}
+.w-term .w-banner {
+  font-family: inherit;
+  font-size: clamp(0.4rem, 0.98vw, 1rem);
+  line-height: 1.15;
+}
+.w-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  white-space: nowrap;
+}
+.w-rule::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid;
+}
+.white {
+  color: #fff;
+}
+.w-menu {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(9, auto);
+  justify-content: start;
+  column-gap: 2.5rem;
+}
+.w-menu button {
+  text-align: left;
+  color: #c8d6c8;
+  padding: 0.15rem 0;
+}
+.w-menu button::before {
+  content: '  ';
+  white-space: pre;
+}
+.w-menu button[data-on='true'] {
+  color: #00ff00;
+  font-weight: 700;
+}
+.w-menu button[data-on='true']::before {
+  content: '> ';
+}
+
+/* SmartInventory: táctico, esquinas cortadas, rojo y cian. */
+.w-smart,
+:root[data-world='smart'] .pipe-navbar {
+  --w-bg: #0f1923;
+  --w-fg: #ece8e1;
+  --w-main: #ff4655;
+  --w-on: #0f1923;
+  --w-mark: #00ece0;
+  --w-panel: #0d1117;
+  --w-line: #ff465559;
+  --w-font: 'Segoe UI', system-ui, sans-serif;
+  --w-title: 'Arial Black', Arial, sans-serif;
+  --w-radius: 0;
+}
+.w-smart {
+  background:
+    repeating-linear-gradient(135deg, #ff46550d 0 1px, transparent 1px 44px),
+    var(--w-bg);
+}
+.w-smart .w-title {
+  font-weight: 900;
+  font-size: min(6.4vw, 8.5rem);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+}
+.w-smart .w-title i {
+  font-style: normal;
+  color: #ff4655;
+}
+.w-smart .w-frame,
+.w-smart .w-link {
+  clip-path: polygon(
+    1.1rem 0,
+    100% 0,
+    100% calc(100% - 1.1rem),
+    calc(100% - 1.1rem) 100%,
+    0 100%,
+    0 1.1rem
+  );
+}
+.w-smart .w-link {
+  clip-path: polygon(
+    0.6rem 0,
+    100% 0,
+    100% calc(100% - 0.6rem),
+    calc(100% - 0.6rem) 100%,
+    0 100%,
+    0 0.6rem
+  );
+}
+.w-smart .w-fact {
+  color: #00ece0;
+}
+
+/* NexusOdonto: clínica, serif y verde azulado. */
+.w-nexus,
+:root[data-world='nexus'] .pipe-navbar {
+  --w-bg: #04222d;
+  --w-fg: #f4f0e6;
+  --w-main: #14b8a6;
+  --w-on: #04222d;
+  --w-panel: #06303d;
+  --w-line: #4dd5eb40;
+  --w-font: 'Instrument Sans Variable', sans-serif;
+  --w-title: 'Prata', Georgia, serif;
+  --w-radius: 1.25rem;
+}
+.w-nexus .w-title {
+  font-weight: 400;
+  font-size: clamp(3rem, 9.4vw, 10.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.w-nexus .w-link {
+  border-radius: 99px;
+}
+
+/* Zentra: negro, menta y Geist, siempre en el teléfono. */
+.w-zentra,
+:root[data-world='zentra'] .pipe-navbar {
+  --w-bg: #0a0a0b;
+  --w-fg: #ededed;
+  --w-main: #7cffb2;
+  --w-on: #0a0a0b;
+  --w-panel: #141416;
+  --w-line: #ffffff24;
+  --w-font: 'Geist Variable', sans-serif;
+  --w-radius: 14px;
+}
+.w-zentra .w-title {
+  font-size: clamp(4.5rem, 15vw, 17rem);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+}
+.w-zentra .w-title i {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #8a8a93;
+}
+.w-zentra figcaption {
+  font:
+    500 0.95rem 'Geist Mono Variable',
+    monospace;
+  color: #a5a5ad;
+}
+.w-zentra .w-fact {
+  color: #7cffb2;
+}
+
+/* AutoTaller: claro, índigo a violeta. */
+.w-auto,
+:root[data-world='auto'] .pipe-navbar {
+  --w-bg: #fafafa;
+  --w-fg: #111;
+  --w-main: #4f46e5;
+  --w-on: #fff;
+  --w-panel: #fff;
+  --w-line: #0000001a;
+  --w-font: 'Segoe UI', system-ui, sans-serif;
+  --w-radius: 10px;
+}
+.w-auto .w-title {
+  background: linear-gradient(100deg, #4f46e5, #7c3aed);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
+}
+.w-auto .w-link {
+  background: linear-gradient(100deg, #4f46e5, #7c3aed);
+}
+
+/* PingPongPage: noche, mesa celeste y pelota naranja. */
+.w-pingpong,
+:root[data-world='pingpong'] .pipe-navbar {
+  --w-bg: #070b16;
+  --w-fg: #f1f5f9;
+  --w-main: #f97316;
+  --w-on: #070b16;
+  --w-panel: #0c1222;
+  --w-line: #38bdf840;
+  --w-font: 'Manrope Variable', sans-serif;
+  --w-radius: 16px;
+}
+.w-pingpong {
+  background: linear-gradient(118deg, #070b16 55%, #0b3a5c 55.1%);
+}
+.w-pingpong .w-title {
+  font-weight: 800;
+  font-size: clamp(2.9rem, 8.6vw, 9.5rem);
+}
+.w-pingpong .w-title i {
+  font-style: normal;
+  color: #f97316;
+}
+
+/* El Rincón del Carmen: crema, terracota y verde, con Playfair. */
+.w-hotel,
+:root[data-world='hotel'] .pipe-navbar {
+  --w-bg: #f7f5f3;
+  --w-fg: #1f2937;
+  --w-main: #2f473d;
+  --w-on: #eaf1ed;
+  --w-mark: #a0522d;
+  --w-panel: #fff;
+  --w-line: #a0522d33;
+  --w-font: 'Segoe UI', system-ui, sans-serif;
+  --w-title: 'Playfair Display', Georgia, serif;
+  --w-radius: 12px;
+}
+.w-hotel .w-title {
+  font-weight: 800;
+  font-size: clamp(3rem, 7.6vw, 8.5rem);
+  color: #a0522d;
+  letter-spacing: -0.03em;
+}
+
+/* Kodetto.Ai: el protagonista. Pantalla a todo lo ancho y titular gigante. */
+.w-kodetto,
+:root[data-world='kodetto'] .pipe-navbar {
+  --w-bg: #0e0b1d;
+  --w-fg: #f4f1fb;
+  --w-main: #f4f1fb;
+  --w-on: #0e0b1d;
+  --w-mark: #c08af7;
+  --w-panel: #171130;
+  --w-line: #b8a6f040;
+  --w-font: 'Inter Variable', Inter, system-ui, sans-serif;
+  --w-radius: 99px;
+}
+.w-kodetto {
+  background:
+    radial-gradient(70% 55% at 78% 38%, #3b1a86 0, transparent 70%), var(--w-bg);
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: clamp(6rem, 14vh, 10rem);
+}
+.w-kodetto .w-head {
+  display: block;
+}
+.w-kodetto .w-title {
+  font-weight: 800;
+  font-size: min(17.6vw, 26rem);
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+  margin-left: -0.05em;
+}
+.w-kodetto .w-title i {
+  font-style: normal;
+  background: linear-gradient(95deg, #a06bf0, #f3a0c8);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+.w-kodetto .w-what {
+  font-size: clamp(1.4rem, 2.3vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  max-width: 30ch;
+  margin: 2.5rem 0 1rem auto;
+}
+.w-kodetto .w-frame {
+  border-radius: 20px;
+}
+.w-kodetto .w-screens > .w-phone {
+  right: 2vw;
+  bottom: -2.5rem;
+  width: 15%;
+}
+.w-kodetto .w-tabs {
+  font-size: 1.125rem;
+}
+.w-kodetto .w-info {
+  grid-template-columns: 1fr auto auto;
+  gap: 2rem clamp(2rem, 4vw, 5rem);
+  align-items: end;
+  margin-top: 2rem;
+}
+.w-kodetto .w-fact {
+  font-weight: 500;
+}
+.w-kodetto .w-role {
+  max-width: 22ch;
+  font-size: 1.25rem;
+}
+
+:root[data-still='true'] .world :is(.w-screens, .w-phones, .w-term) {
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+:root[data-still='true'] .world * {
+  animation: none;
+  transition: none;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .world {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 5rem 3.5rem;
+  }
+  .w-head {
+    display: block;
+  }
+  .w-what {
+    margin-top: 1rem;
+    font-size: 1.1875rem;
+  }
+  .w-screens > .w-phone {
+    position: static;
+    width: 58%;
+    margin: 1.25rem auto 0;
+  }
+  .w-screens[data-phone='true'] .w-tabs {
+    padding: 0;
+  }
+  .w-screens {
+    display: flex;
+    flex-direction: column;
+  }
+  .w-tabs {
+    order: 1;
+    margin-top: 0.75rem;
+  }
+  .w-screens > .w-phone {
+    order: 2;
+  }
+  .w-phones {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    justify-content: start;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.5rem;
+  }
+  .w-phones figure {
+    flex: 0 0 66%;
+    scroll-snap-align: center;
+  }
+  .w-phones figure:nth-child(2) {
+    translate: none;
+  }
+  .w-smart .w-title {
+    font-size: 8.3vw;
+  }
+  .w-kodetto .w-info {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .w-kodetto .w-what {
+    margin: 1.5rem 0 0;
+  }
+  .w-kodetto .w-screens > .w-phone {
+    width: 58%;
+  }
+  .w-menu {
+    display: block;
+  }
+  .w-menu button {
+    display: block;
+    padding: 0.3rem 0;
+  }
+  .w-rule {
+    white-space: normal;
+  }
+  .w-term .w-banner {
+    font-size: min(1.34vw, 0.8rem);
+  }
+}
+
+.world .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.w-more {
+  font-weight: 600;
+  padding: 0.7rem 0;
+  text-underline-offset: 0.35em;
+}
+.shots-note {
+  margin: 0;
+  background: #0e1318;
+  padding: 2rem var(--gutter);
+  font-size: 1rem;
+  color: #a9bccb;
+}
+/* Lo que está lejos no se pinta ni pide sus fuentes hasta acercarse. */
+.worlds .world {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}

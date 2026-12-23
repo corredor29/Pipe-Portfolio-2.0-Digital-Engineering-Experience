@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
-import { projects } from '@/shared/components/tech/features/projects/data/projects.data';
+import { projects } from '@/features/projects/data/projects.data';
 import { Ball } from '@/shared/components/tech/Ball';
 import { Pile } from '@/shared/components/tech/Pile';
 import { TECH } from '@/shared/components/tech/tech.data';

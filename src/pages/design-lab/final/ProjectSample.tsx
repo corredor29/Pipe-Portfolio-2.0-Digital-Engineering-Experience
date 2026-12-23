@@ -1,46 +1,6 @@
-import { Link } from 'react-router';
-import { media } from './media';
 import { PipeArrow } from '../evolution/PipeArrow';
 import type { FinalCopy } from './content';
-export function ProjectSample({ copy }: { copy: FinalCopy }) {
-  return (
-    <article
-      className="fs-second bc-grid"
-      id="fs-autotaller"
-      aria-labelledby="fs-auto-title"
-    >
-      <div className="fs-second-heading">
-        <span>{copy.secondLabel}</span>
-        <h3 id="fs-auto-title">
-          AutoTaller
-          <br />
-          Manager<span aria-hidden="true">↗</span>
-        </h3>
-        <p>{copy.secondLead}</p>
-      </div>
-      <figure className="fs-auto-visual">
-        <img
-          src={media.auto.src}
-          srcSet={media.auto.set}
-          sizes="(max-width:672px) 90vw, 54vw"
-          alt="AutoTallerManager / interfaz original"
-          width={1100}
-          height={528}
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>.NET / C# / React</figcaption>
-      </figure>
-      <div className="fs-second-copy">
-        <p>{copy.secondText}</p>
-        <Link to="/proyectos/autotaller-manager">
-          {copy.secondLink}
-          <PipeArrow direction="up" />
-        </Link>
-      </div>
-    </article>
-  );
-}
+export { ProjectSample } from '@/features/home/preview';
 export function ProjectIndex({ copy }: { copy: FinalCopy }) {
   const items = [
     { name: 'Kodetto.Ai', href: '#fs-kodetto' },

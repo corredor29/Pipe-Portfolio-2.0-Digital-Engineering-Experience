@@ -1,0 +1,8 @@
+{
+  "firefox": {
+    "installed": false
+  },
+  "webkit": {
+    "installed": false
+  }
+}

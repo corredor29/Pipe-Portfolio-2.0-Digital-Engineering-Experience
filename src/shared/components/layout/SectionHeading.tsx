@@ -6,5 +6,9 @@ export function SectionHeading({
   children: ReactNode;
   id: string;
 }) {
-  return <h2 id={id}>{children}</h2>;
+  return (
+    <h2 id={id} tabIndex={-1}>
+      {children}
+    </h2>
+  );
 }

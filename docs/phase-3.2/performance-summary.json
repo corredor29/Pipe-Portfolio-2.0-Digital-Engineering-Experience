@@ -1,0 +1,86 @@
+{
+  "before": {
+    "desktop-unthrottled": {
+      "lcpMedianMs": 288,
+      "lcpRuns": [
+        324,
+        288,
+        260
+      ],
+      "maxCls": 0,
+      "maxClsAfterExploration": 0,
+      "initialTransferBytes": 280081,
+      "exploredTransferBytes": 280081,
+      "initialJsTransferBytes": 145390
+    },
+    "mobile-4x-1.6Mbps-150ms": {
+      "lcpMedianMs": 2284,
+      "lcpRuns": [
+        2284,
+        2120,
+        2336
+      ],
+      "maxCls": 0,
+      "maxClsAfterExploration": 0,
+      "initialTransferBytes": 240733,
+      "exploredTransferBytes": 258709,
+      "initialJsTransferBytes": 134436
+    }
+  },
+  "intermediate": {
+    "desktop-unthrottled": {
+      "lcpMedianMs": 308,
+      "lcpRuns": [
+        308,
+        276,
+        332
+      ],
+      "maxCls": 0,
+      "maxClsAfterExploration": 0,
+      "initialTransferBytes": 306113,
+      "exploredTransferBytes": 455841,
+      "initialJsTransferBytes": 161043
+    },
+    "mobile-4x-1.6Mbps-150ms": {
+      "lcpMedianMs": 2656,
+      "lcpRuns": [
+        2656,
+        2596,
+        2756
+      ],
+      "maxCls": 0,
+      "maxClsAfterExploration": 0,
+      "initialTransferBytes": 265290,
+      "exploredTransferBytes": 446088,
+      "initialJsTransferBytes": 150084
+    }
+  },
+  "after": {
+    "desktop-unthrottled": {
+      "lcpMedianMs": 228,
+      "lcpRuns": [
+        228,
+        280,
+        176
+      ],
+      "maxCls": 0,
+      "maxClsAfterExploration": 0.21555555555555556,
+      "initialTransferBytes": 222856,
+      "exploredTransferBytes": 456843,
+      "initialJsTransferBytes": 148327
+    },
+    "mobile-4x-1.6Mbps-150ms": {
+      "lcpMedianMs": 2232,
+      "lcpRuns": [
+        2092,
+        2232,
+        2260
+      ],
+      "maxCls": 0,
+      "maxClsAfterExploration": 0.1966824644549763,
+      "initialTransferBytes": 211902,
+      "exploredTransferBytes": 447095,
+      "initialJsTransferBytes": 137373
+    }
+  }
+}

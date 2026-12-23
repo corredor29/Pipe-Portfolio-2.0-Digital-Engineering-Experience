@@ -1,6 +1,6 @@
 [
   {
-    "file": "src/pages/design-lab/final/assets/portrait-480.webp",
+    "file": "src/assets/signature/portrait-480.webp",
     "width": 480,
     "height": 640,
     "bytes": 37906,
@@ -10,7 +10,7 @@
     "crop": null
   },
   {
-    "file": "src/pages/design-lab/final/assets/portrait-800.webp",
+    "file": "src/assets/signature/portrait-800.webp",
     "width": 800,
     "height": 1067,
     "bytes": 72442,
@@ -20,7 +20,7 @@
     "crop": null
   },
   {
-    "file": "src/pages/design-lab/final/assets/portrait-1200.webp",
+    "file": "src/assets/signature/portrait-1200.webp",
     "width": 1200,
     "height": 1600,
     "bytes": 114670,
@@ -30,7 +30,7 @@
     "crop": null
   },
   {
-    "file": "src/pages/design-lab/final/assets/kodetto-desktop-640.webp",
+    "file": "src/assets/signature/kodetto-desktop-640.webp",
     "width": 640,
     "height": 407,
     "bytes": 13966,
@@ -40,7 +40,7 @@
     "crop": [0, 0, 1100, 700]
   },
   {
-    "file": "src/pages/design-lab/final/assets/kodetto-desktop-1100.webp",
+    "file": "src/assets/signature/kodetto-desktop-1100.webp",
     "width": 1100,
     "height": 700,
     "bytes": 23230,
@@ -50,7 +50,7 @@
     "crop": [0, 0, 1100, 700]
   },
   {
-    "file": "src/pages/design-lab/final/assets/kodetto-mobile-360.webp",
+    "file": "src/assets/signature/kodetto-mobile-360.webp",
     "width": 360,
     "height": 762,
     "bytes": 24490,
@@ -60,7 +60,7 @@
     "crop": [0, 0, 520, 1100]
   },
   {
-    "file": "src/pages/design-lab/final/assets/kodetto-mobile-520.webp",
+    "file": "src/assets/signature/kodetto-mobile-520.webp",
     "width": 520,
     "height": 1100,
     "bytes": 31468,
@@ -70,7 +70,7 @@
     "crop": [0, 0, 520, 1100]
   },
   {
-    "file": "src/pages/design-lab/final/assets/autotaller-480.webp",
+    "file": "src/assets/signature/autotaller-480.webp",
     "width": 480,
     "height": 230,
     "bytes": 6010,
@@ -80,7 +80,7 @@
     "crop": null
   },
   {
-    "file": "src/pages/design-lab/final/assets/autotaller-800.webp",
+    "file": "src/assets/signature/autotaller-800.webp",
     "width": 800,
     "height": 384,
     "bytes": 11542,
@@ -90,7 +90,7 @@
     "crop": null
   },
   {
-    "file": "src/pages/design-lab/final/assets/autotaller-1100.webp",
+    "file": "src/assets/signature/autotaller-1100.webp",
     "width": 1100,
     "height": 528,
     "bytes": 17676,

@@ -1,6 +1,8 @@
 # Pipe Portfolio 2.0
 
-Base frontend de la fase 1. React, TypeScript estricto, Vite, Tailwind 4 y arquitectura por features. Páginas neutrales: el diseño definitivo pertenece a la siguiente fase.
+React, TypeScript estricto, Vite, Tailwind 4 y arquitectura por features. La fase 3.1 integra Beyond Code — Final Signature en la Home real y su navegación compartida. Las demás páginas profesionales permanecen funcionales con su diseño previo.
+
+Informe actual: [Production Signature — fase 3.1](docs/phase-3.1/README.md). El Design Lab conserva las exploraciones anteriores exclusivamente en desarrollo. No se ha desplegado esta implementación.
 
 ## Desarrollo
 

@@ -1,0 +1,1018 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "measuredAt": "2026-12-07T19:53:20.767Z",
+  "browser": "Chromium / Playwright",
+  "limitation": "Local synthetic laboratory, not Lighthouse or field data. CLS is cumulative over the observed window; no INP claim.",
+  "runs": [
+    {
+      "profile": "desktop-unthrottled",
+      "run": 1,
+      "lcp": 228,
+      "cls": 0,
+      "longTasks": [],
+      "lcpElement": {
+        "tag": "IMG",
+        "className": "",
+        "url": "http://127.0.0.1:4173/assets/portrait-800-DDOXhc0u.avif",
+        "renderTime": 228,
+        "loadTime": 166.6000000089407
+      },
+      "fcp": 128,
+      "ttfb": 8.5,
+      "resources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 7.799999997019768
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452,
+          "duration": 31.299999997019768
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089,
+          "duration": 10.299999997019768
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073,
+          "duration": 4
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553,
+          "duration": 8.199999988079071
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570,
+          "duration": 5.200000002980232
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032,
+          "duration": 9.600000008940697
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843,
+          "duration": 9.299999997019768
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923,
+          "duration": 10.5
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779,
+          "duration": 12.100000008940697
+        },
+        {
+          "name": "/assets/LocalScrollMotion-77Y3RGdd.js",
+          "bytes": 4891,
+          "duration": 5.5
+        },
+        {
+          "name": "/assets/MotionConfigContext-BFJd3Fdi.js",
+          "bytes": 5650,
+          "duration": 5.5
+        },
+        {
+          "name": "/assets/is-svg-element-DSLowICT.js",
+          "bytes": 413,
+          "duration": 5.699999988079071
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true,
+      "totalResources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779
+        },
+        {
+          "name": "/assets/LocalScrollMotion-77Y3RGdd.js",
+          "bytes": 4891
+        },
+        {
+          "name": "/assets/MotionConfigContext-BFJd3Fdi.js",
+          "bytes": 5650
+        },
+        {
+          "name": "/assets/is-svg-element-DSLowICT.js",
+          "bytes": 413
+        },
+        {
+          "name": "/assets/Exhibition-D5AdXvzK.js",
+          "bytes": 3272
+        },
+        {
+          "name": "/assets/exhibition-tFkz8KkL.js",
+          "bytes": 10081
+        },
+        {
+          "name": "/assets/exhibition-CU3ZRYzG.css",
+          "bytes": 4245
+        },
+        {
+          "name": "/assets/content-r590Kny1.js",
+          "bytes": 365
+        },
+        {
+          "name": "/assets/kodetto-desktop-1100-Bh6sUwix.webp",
+          "bytes": 23530
+        },
+        {
+          "name": "/assets/kodetto-mobile-360-D4EXM_R9.webp",
+          "bytes": 24790
+        },
+        {
+          "name": "/assets/autotaller-1100-CrRkVb1o.webp",
+          "bytes": 17976
+        },
+        {
+          "name": "/assets/nexus-1500-DI2uF0jX.webp",
+          "bytes": 65246
+        },
+        {
+          "name": "/assets/smart-900-B8Lit6Ey.webp",
+          "bytes": 13156
+        },
+        {
+          "name": "/assets/laptop-900-DFu0i59N.webp",
+          "bytes": 71326
+        }
+      ],
+      "clsAfterExploration": 0.21555555555555556
+    },
+    {
+      "profile": "desktop-unthrottled",
+      "run": 2,
+      "lcp": 280,
+      "cls": 0,
+      "longTasks": [],
+      "lcpElement": {
+        "tag": "IMG",
+        "className": "",
+        "url": "http://127.0.0.1:4173/assets/portrait-800-DDOXhc0u.avif",
+        "renderTime": 280,
+        "loadTime": 192.5
+      },
+      "fcp": 128,
+      "ttfb": 5.799999997019768,
+      "resources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 6.299999997019768
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452,
+          "duration": 29.599999994039536
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089,
+          "duration": 8.800000011920929
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073,
+          "duration": 3.9000000059604645
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553,
+          "duration": 4.5999999940395355
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570,
+          "duration": 10.399999991059303
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032,
+          "duration": 15
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843,
+          "duration": 13.5
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923,
+          "duration": 15.5
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779,
+          "duration": 15.600000008940697
+        },
+        {
+          "name": "/assets/LocalScrollMotion-77Y3RGdd.js",
+          "bytes": 4891,
+          "duration": 20
+        },
+        {
+          "name": "/assets/MotionConfigContext-BFJd3Fdi.js",
+          "bytes": 5650,
+          "duration": 20.5
+        },
+        {
+          "name": "/assets/is-svg-element-DSLowICT.js",
+          "bytes": 413,
+          "duration": 19.600000008940697
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true,
+      "totalResources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779
+        },
+        {
+          "name": "/assets/LocalScrollMotion-77Y3RGdd.js",
+          "bytes": 4891
+        },
+        {
+          "name": "/assets/MotionConfigContext-BFJd3Fdi.js",
+          "bytes": 5650
+        },
+        {
+          "name": "/assets/is-svg-element-DSLowICT.js",
+          "bytes": 413
+        },
+        {
+          "name": "/assets/Exhibition-D5AdXvzK.js",
+          "bytes": 3272
+        },
+        {
+          "name": "/assets/exhibition-tFkz8KkL.js",
+          "bytes": 10081
+        },
+        {
+          "name": "/assets/exhibition-CU3ZRYzG.css",
+          "bytes": 4245
+        },
+        {
+          "name": "/assets/content-r590Kny1.js",
+          "bytes": 365
+        },
+        {
+          "name": "/assets/kodetto-desktop-1100-Bh6sUwix.webp",
+          "bytes": 23530
+        },
+        {
+          "name": "/assets/kodetto-mobile-360-D4EXM_R9.webp",
+          "bytes": 24790
+        },
+        {
+          "name": "/assets/autotaller-1100-CrRkVb1o.webp",
+          "bytes": 17976
+        },
+        {
+          "name": "/assets/nexus-1500-DI2uF0jX.webp",
+          "bytes": 65246
+        },
+        {
+          "name": "/assets/smart-900-B8Lit6Ey.webp",
+          "bytes": 13156
+        },
+        {
+          "name": "/assets/laptop-900-DFu0i59N.webp",
+          "bytes": 71326
+        }
+      ],
+      "clsAfterExploration": 0.21555555555555556
+    },
+    {
+      "profile": "desktop-unthrottled",
+      "run": 3,
+      "lcp": 176,
+      "cls": 0,
+      "longTasks": [],
+      "lcpElement": {
+        "tag": "IMG",
+        "className": "",
+        "url": "http://127.0.0.1:4173/assets/portrait-800-DDOXhc0u.avif",
+        "renderTime": 176,
+        "loadTime": 127.1000000089407
+      },
+      "fcp": 96,
+      "ttfb": 4,
+      "resources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 4.399999991059303
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452,
+          "duration": 31.299999997019768
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089,
+          "duration": 11.800000011920929
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073,
+          "duration": 3.9000000059604645
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553,
+          "duration": 8.699999988079071
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570,
+          "duration": 7.700000002980232
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032,
+          "duration": 8.899999991059303
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779,
+          "duration": 9.900000005960464
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923,
+          "duration": 8.799999997019768
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843,
+          "duration": 8.900000005960464
+        },
+        {
+          "name": "/assets/LocalScrollMotion-77Y3RGdd.js",
+          "bytes": 4891,
+          "duration": 5.299999997019768
+        },
+        {
+          "name": "/assets/is-svg-element-DSLowICT.js",
+          "bytes": 413,
+          "duration": 5.300000011920929
+        },
+        {
+          "name": "/assets/MotionConfigContext-BFJd3Fdi.js",
+          "bytes": 5650,
+          "duration": 5
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true,
+      "totalResources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843
+        },
+        {
+          "name": "/assets/LocalScrollMotion-77Y3RGdd.js",
+          "bytes": 4891
+        },
+        {
+          "name": "/assets/is-svg-element-DSLowICT.js",
+          "bytes": 413
+        },
+        {
+          "name": "/assets/MotionConfigContext-BFJd3Fdi.js",
+          "bytes": 5650
+        },
+        {
+          "name": "/assets/Exhibition-D5AdXvzK.js",
+          "bytes": 3272
+        },
+        {
+          "name": "/assets/exhibition-tFkz8KkL.js",
+          "bytes": 10081
+        },
+        {
+          "name": "/assets/exhibition-CU3ZRYzG.css",
+          "bytes": 4245
+        },
+        {
+          "name": "/assets/content-r590Kny1.js",
+          "bytes": 365
+        },
+        {
+          "name": "/assets/kodetto-desktop-1100-Bh6sUwix.webp",
+          "bytes": 23530
+        },
+        {
+          "name": "/assets/kodetto-mobile-360-D4EXM_R9.webp",
+          "bytes": 24790
+        },
+        {
+          "name": "/assets/autotaller-1100-CrRkVb1o.webp",
+          "bytes": 17976
+        },
+        {
+          "name": "/assets/nexus-1500-DI2uF0jX.webp",
+          "bytes": 65246
+        },
+        {
+          "name": "/assets/smart-900-B8Lit6Ey.webp",
+          "bytes": 13156
+        },
+        {
+          "name": "/assets/laptop-900-DFu0i59N.webp",
+          "bytes": 71326
+        }
+      ],
+      "clsAfterExploration": 0.21555555555555556
+    },
+    {
+      "profile": "mobile-4x-1.6Mbps-150ms",
+      "run": 1,
+      "lcp": 2092,
+      "cls": 0,
+      "longTasks": [
+        254,
+        96
+      ],
+      "lcpElement": {
+        "tag": "IMG",
+        "className": "",
+        "url": "http://127.0.0.1:4173/assets/portrait-800-DDOXhc0u.avif",
+        "renderTime": 2092,
+        "loadTime": 1957.7000000029802
+      },
+      "fcp": 1600,
+      "ttfb": 151.8999999910593,
+      "resources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 431.40000000596046
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452,
+          "duration": 988.2000000029802
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089,
+          "duration": 273.20000000298023
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073,
+          "duration": 434.79999999701977
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553,
+          "duration": 218.5
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570,
+          "duration": 169.6000000089407
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032,
+          "duration": 179.29999999701977
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843,
+          "duration": 196
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923,
+          "duration": 336.6000000089407
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779,
+          "duration": 241.70000000298023
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true,
+      "totalResources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779
+        },
+        {
+          "name": "/assets/Exhibition-D5AdXvzK.js",
+          "bytes": 3272
+        },
+        {
+          "name": "/assets/exhibition-tFkz8KkL.js",
+          "bytes": 10081
+        },
+        {
+          "name": "/assets/exhibition-CU3ZRYzG.css",
+          "bytes": 4245
+        },
+        {
+          "name": "/assets/content-r590Kny1.js",
+          "bytes": 365
+        },
+        {
+          "name": "/assets/ketto-320-CURbLbzE.webp",
+          "bytes": 4664
+        },
+        {
+          "name": "/assets/kodetto-mobile-520-_LC0J3_R.webp",
+          "bytes": 31768
+        },
+        {
+          "name": "/assets/autotaller-1100-CrRkVb1o.webp",
+          "bytes": 17976
+        },
+        {
+          "name": "/assets/nexus-1500-DI2uF0jX.webp",
+          "bytes": 65246
+        },
+        {
+          "name": "/assets/smart-1400-D9ZRjW1S.webp",
+          "bytes": 26250
+        },
+        {
+          "name": "/assets/laptop-900-DFu0i59N.webp",
+          "bytes": 71326
+        }
+      ],
+      "clsAfterExploration": 0.1966824644549763
+    },
+    {
+      "profile": "mobile-4x-1.6Mbps-150ms",
+      "run": 2,
+      "lcp": 2232,
+      "cls": 0,
+      "longTasks": [
+        303,
+        87,
+        75
+      ],
+      "lcpElement": {
+        "tag": "IMG",
+        "className": "",
+        "url": "http://127.0.0.1:4173/assets/portrait-800-DDOXhc0u.avif",
+        "renderTime": 2232,
+        "loadTime": 2077.7999999970198
+      },
+      "fcp": 1620,
+      "ttfb": 152.09999999403954,
+      "resources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 428.90000000596046
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452,
+          "duration": 988.7999999970198
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089,
+          "duration": 271.29999999701977
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073,
+          "duration": 424.59999999403954
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553,
+          "duration": 217.69999998807907
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570,
+          "duration": 169.5
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032,
+          "duration": 181.09999999403954
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843,
+          "duration": 178.6000000089407
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923,
+          "duration": 191
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779,
+          "duration": 342.29999999701977
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true,
+      "totalResources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779
+        },
+        {
+          "name": "/assets/Exhibition-D5AdXvzK.js",
+          "bytes": 3272
+        },
+        {
+          "name": "/assets/exhibition-tFkz8KkL.js",
+          "bytes": 10081
+        },
+        {
+          "name": "/assets/exhibition-CU3ZRYzG.css",
+          "bytes": 4245
+        },
+        {
+          "name": "/assets/content-r590Kny1.js",
+          "bytes": 365
+        },
+        {
+          "name": "/assets/ketto-320-CURbLbzE.webp",
+          "bytes": 4664
+        },
+        {
+          "name": "/assets/kodetto-mobile-520-_LC0J3_R.webp",
+          "bytes": 31768
+        },
+        {
+          "name": "/assets/autotaller-1100-CrRkVb1o.webp",
+          "bytes": 17976
+        },
+        {
+          "name": "/assets/nexus-1500-DI2uF0jX.webp",
+          "bytes": 65246
+        },
+        {
+          "name": "/assets/smart-1400-D9ZRjW1S.webp",
+          "bytes": 26250
+        },
+        {
+          "name": "/assets/laptop-900-DFu0i59N.webp",
+          "bytes": 71326
+        }
+      ],
+      "clsAfterExploration": 0.1966824644549763
+    },
+    {
+      "profile": "mobile-4x-1.6Mbps-150ms",
+      "run": 3,
+      "lcp": 2260,
+      "cls": 0,
+      "longTasks": [
+        245,
+        81,
+        50
+      ],
+      "lcpElement": {
+        "tag": "IMG",
+        "className": "",
+        "url": "http://127.0.0.1:4173/assets/portrait-800-DDOXhc0u.avif",
+        "renderTime": 2260,
+        "loadTime": 2135
+      },
+      "fcp": 1560,
+      "ttfb": 152.09999999403954,
+      "resources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588,
+          "duration": 425.8999999910593
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452,
+          "duration": 982.5999999940395
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089,
+          "duration": 253.70000000298023
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073,
+          "duration": 420.40000000596046
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553,
+          "duration": 212.79999999701977
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570,
+          "duration": 178.70000000298023
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032,
+          "duration": 179.90000000596046
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843,
+          "duration": 191
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923,
+          "duration": 205.80000001192093
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779,
+          "duration": 358.5
+        }
+      ],
+      "finalRendered": true,
+      "loadedFont": true,
+      "totalResources": [
+        {
+          "name": "/assets/space-grotesk-latin-BhU9QXUp.woff2",
+          "bytes": 22588
+        },
+        {
+          "name": "/assets/index-D90tOnmp.js",
+          "bytes": 131452
+        },
+        {
+          "name": "/assets/index-BWtvQpxj.css",
+          "bytes": 5089
+        },
+        {
+          "name": "/assets/portrait-800-DDOXhc0u.avif",
+          "bytes": 41073
+        },
+        {
+          "name": "/assets/HomePage-Oam2SO9X.js",
+          "bytes": 2553
+        },
+        {
+          "name": "/assets/useMediaQuery-DlqfbOgo.js",
+          "bytes": 570
+        },
+        {
+          "name": "/assets/SelectedWork-nWzaU1jp.js",
+          "bytes": 1032
+        },
+        {
+          "name": "/assets/resume-DhXoAqlH.js",
+          "bytes": 843
+        },
+        {
+          "name": "/assets/site.config-BSg1S_VS.js",
+          "bytes": 923
+        },
+        {
+          "name": "/assets/HomePage-t_ruHR_i.css",
+          "bytes": 5779
+        },
+        {
+          "name": "/assets/Exhibition-D5AdXvzK.js",
+          "bytes": 3272
+        },
+        {
+          "name": "/assets/exhibition-tFkz8KkL.js",
+          "bytes": 10081
+        },
+        {
+          "name": "/assets/exhibition-CU3ZRYzG.css",
+          "bytes": 4245
+        },
+        {
+          "name": "/assets/content-r590Kny1.js",
+          "bytes": 365
+        },
+        {
+          "name": "/assets/ketto-320-CURbLbzE.webp",
+          "bytes": 4664
+        },
+        {
+          "name": "/assets/kodetto-mobile-520-_LC0J3_R.webp",
+          "bytes": 31768
+        },
+        {
+          "name": "/assets/autotaller-1100-CrRkVb1o.webp",
+          "bytes": 17976
+        },
+        {
+          "name": "/assets/nexus-1500-DI2uF0jX.webp",
+          "bytes": 65246
+        },
+        {
+          "name": "/assets/smart-1400-D9ZRjW1S.webp",
+          "bytes": 26250
+        },
+        {
+          "name": "/assets/laptop-900-DFu0i59N.webp",
+          "bytes": 71326
+        }
+      ],
+      "clsAfterExploration": 0.1966824644549763
+    }
+  ]
+}

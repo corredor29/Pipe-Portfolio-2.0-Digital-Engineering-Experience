@@ -21,7 +21,10 @@ describe('Application routes and language', () => {
   it('renders home and navigates using real links, updating focus and metadata', async () => {
     renderRoute();
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Felipe Corredor' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Felipe Corredor.*Beyond Code/,
+      }),
     ).toBeVisible();
     await userEvent.click(screen.getByRole('link', { name: 'Ver proyectos' }));
     const heading = await screen.findByRole('heading', {
@@ -39,9 +42,8 @@ describe('Application routes and language', () => {
   it('switches language, updates document lang and persists the preference', async () => {
     renderRoute();
     await screen.findByRole('heading', { level: 1 });
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Idioma' }),
-      'en',
+    await userEvent.click(
+      screen.getAllByRole('button', { name: 'English' })[0]!,
     );
     expect(
       await screen.findByRole('link', { name: 'View projects' }),

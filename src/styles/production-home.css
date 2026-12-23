@@ -1,0 +1,141 @@
+.production-home {
+  color-scheme: light;
+  line-height: 1.4;
+}
+.production-home .fs-outline {
+  mask-image: image-set(
+    url('../assets/signature/portrait-800.avif') type('image/avif') 1x,
+    url('../assets/signature/portrait-800.webp') type('image/webp') 1x,
+    url('../assets/signature/portrait-1200.avif') type('image/avif') 2x,
+    url('../assets/signature/portrait-1200.webp') type('image/webp') 2x
+  );
+}
+@media (max-width: 68rem) {
+  .production-home .fs-outline {
+    mask-image: image-set(
+      url('../assets/signature/portrait-480.avif') type('image/avif') 1x,
+      url('../assets/signature/portrait-480.webp') type('image/webp') 1x,
+      url('../assets/signature/portrait-800.avif') type('image/avif') 2x,
+      url('../assets/signature/portrait-800.webp') type('image/webp') 2x
+    );
+  }
+}
+.production-home .fs-portrait-motion {
+  transform: translateY(var(--portrait-shift, 0px));
+  animation: portrait-arrive 0.65s var(--ease-standard) both;
+}
+.production-home .fs-line > span {
+  animation: signature-type 0.7s var(--ease-standard) both;
+}
+.production-home .fs-line-1 > span {
+  animation-delay: 0.1s;
+}
+.production-home .fs-outline {
+  animation: signature-contour 0.8s var(--ease-standard) both;
+}
+.production-home .fs-outline .fs-line > span {
+  animation: none;
+}
+.production-home .fs-intro,
+.production-home .fs-hero-actions {
+  animation: signature-detail 0.5s var(--ease-standard) both;
+}
+.production-home .fs-primary {
+  transform: translate(var(--magnetic-x, 0px), var(--magnetic-y, 0px));
+  transition: transform 0.18s var(--ease-standard);
+}
+.production-home .fs-bridge.is-animated .fs-bridge-ink {
+  clip-path: var(--bridge-mask, polygon(0 100%, 100% 62%, 100% 100%, 0 100%));
+}
+.production-home .fs-bridge:not(.is-animated) .fs-bridge-ink {
+  clip-path: none;
+}
+.production-home .fs-scroll {
+  min-height: 44px;
+}
+.production-home .fs-product-frame,
+.production-home .fs-phone-peek,
+.production-home .fs-case-link,
+.production-home .fs-auto-visual {
+  color-scheme: dark;
+}
+.signature-preview-end {
+  padding: 2rem var(--signature-gutter);
+  background: var(--color-accent);
+  color: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+.signature-preview-end > a {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 48px;
+  border-bottom: 1px solid currentColor;
+  font-size: 1rem;
+}
+.signature-preview-end svg {
+  width: 2rem;
+  height: 2rem;
+}
+.home-existing {
+  padding: 2.5rem var(--signature-gutter);
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+.home-existing h2 {
+  max-width: 30ch;
+}
+.home-existing .text-link {
+  margin-right: 2rem;
+}
+@keyframes signature-type {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes portrait-arrive {
+  from {
+    translate: 0 8px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes signature-contour {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes signature-detail {
+  from {
+    translate: 0 3px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .production-home * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .production-home .fs-primary,
+  .production-home .fs-portrait-motion {
+    transform: none !important;
+  }
+}
+.production-home[data-motion='essential'] * {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,11 +1,16 @@
 {
   "inicio": "Inicio",
-  "sobreMi": "Sobre mí",
+  "sobreMi": "Sobre m\u00ed",
   "proyectos": "Proyectos",
   "recomendaciones": "Recomendaciones",
   "habilidades": "Habilidades",
   "contacto": "Contacto",
   "disponible": "Disponible",
-  "label": "Navegación principal",
-  "language": "Idioma"
+  "label": "Navegaci\u00f3n principal",
+  "language": "Idioma",
+  "journey": "Trayectoria",
+  "menu": "Abrir men\u00fa",
+  "close": "Cerrar men\u00fa",
+  "resume": "Descargar CV",
+  "menuShort": "Men\u00fa"
 }

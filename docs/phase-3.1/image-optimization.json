@@ -1,0 +1,22 @@
+{
+  "source": "src/assets/images/felipe-glasses-cutout-hero.png",
+  "sourceSha256": "9c633e6b9d8fac265528861dd16027004fa414abc36c7617ae7e10dd59e00a4c",
+  "format": "AVIF",
+  "quality": 64,
+  "speed": 6,
+  "originalRetained": true,
+  "files": [
+    {
+      "path": "src/assets/signature/portrait-1200.avif",
+      "bytes": 66203
+    },
+    {
+      "path": "src/assets/signature/portrait-480.avif",
+      "bytes": 21158
+    },
+    {
+      "path": "src/assets/signature/portrait-800.avif",
+      "bytes": 40773
+    }
+  ]
+}

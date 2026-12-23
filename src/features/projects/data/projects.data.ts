@@ -5,16 +5,32 @@ export const projects: readonly Project[] = [
     slug: 'kodetto-ai',
     name: 'Kodetto.Ai',
     summary: {
-      es: 'Caso de estudio pendiente de documentación.',
-      en: 'Case study awaiting documentation.',
+      es: 'Software empresarial e inteligencia artificial, con una identidad de producto propia.',
+      en: 'Business software and artificial intelligence, with a distinct product identity.',
     },
-    description: null,
-    role: null,
+    description: {
+      es: 'Software empresarial e inteligencia artificial, con una identidad de producto propia.',
+      en: 'Business software and artificial intelligence, with a distinct product identity.',
+    },
+    role: {
+      es: 'Desarrollador Full Stack y CTO',
+      en: 'Full Stack Developer & CTO',
+    },
     context: null,
     problem: null,
     solution: null,
-    technologies: [],
-    architecture: null,
+    technologies: [
+      'C#',
+      '.NET',
+      'React',
+      'TypeScript',
+      'PostgreSQL',
+      'Tailwind CSS',
+    ],
+    architecture: {
+      es: 'Frontend React y TypeScript; backend C# y .NET con PostgreSQL.',
+      en: 'React and TypeScript frontend; C# and .NET backend with PostgreSQL.',
+    },
     features: {
       es: [],
       en: [],
@@ -37,26 +53,40 @@ export const projects: readonly Project[] = [
         description: 'Case study awaiting documentation.',
       },
     },
-    source: 'Especificación del propietario, fase 1',
+    source:
+      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
     id: '7',
     slug: 'smartinventory',
     name: 'SmartInventory',
     summary: {
-      es: 'Inventario / e-commerce táctico con catálogo, API y chatbot. Front + SmartInventoryAPI + chatbot para gestionar equipos, stock y soporte.',
-      en: 'Tactical inventory / e-commerce with catalog, API and chatbot. Frontend + SmartInventoryAPI + chatbot to manage gear, stock and support.',
+      es: 'Comercio de portátiles que conecta un frontend React, una API .NET y un agente en Python.',
+      en: 'Laptop commerce connecting a React frontend, a .NET API and a Python agent.',
     },
     description: {
-      es: 'Inventario / e-commerce táctico con catálogo, API y chatbot. Front + SmartInventoryAPI + chatbot para gestionar equipos, stock y soporte.',
-      en: 'Tactical inventory / e-commerce with catalog, API and chatbot. Frontend + SmartInventoryAPI + chatbot to manage gear, stock and support.',
+      es: 'Comercio de portátiles que conecta un frontend React, una API .NET y un agente en Python.',
+      en: 'Laptop commerce connecting a React frontend, a .NET API and a Python agent.',
     },
-    role: null,
+    role: {
+      es: 'Desarrollo de software',
+      en: 'Software development',
+    },
     context: null,
     problem: null,
     solution: null,
-    technologies: ['React', 'API', 'Chatbot'],
-    architecture: null,
+    technologies: [
+      'React',
+      '.NET',
+      'Python',
+      'LangChain',
+      'LangGraph',
+      'PostgreSQL',
+    ],
+    architecture: {
+      es: 'El frontend consume la API .NET; la API se comunica con el agente FastAPI/Python. El agente usa LangGraph y herramientas HTTP hacia el backend.',
+      en: 'The frontend consumes the .NET API; the API communicates with the FastAPI/Python agent. The agent uses LangGraph and HTTP tools that call the backend.',
+    },
     features: {
       es: [
         'Catálogo táctico con filtros',
@@ -109,26 +139,40 @@ export const projects: readonly Project[] = [
           'Tactical inventory / e-commerce with catalog, API and chatbot. Frontend + SmartInventoryAPI + chatbot to manage gear, stock and support.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
+    source:
+      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
     id: '8',
     slug: 'autotaller-manager',
     name: 'AutoTallerManager',
     summary: {
-      es: 'Sistema de gestión de taller (.NET + front): clientes, vehículos, órdenes de servicio, inventario y facturación en un solo lugar.',
-      en: 'Workshop management system (.NET + frontend): customers, vehicles, service orders, inventory and billing in one place.',
+      es: 'Software empresarial para conectar clientes, vehículos, órdenes de servicio y facturación.',
+      en: 'Business software connecting customers, vehicles, service orders and invoicing.',
     },
     description: {
-      es: 'Sistema de gestión de taller (.NET + front): clientes, vehículos, órdenes de servicio, inventario y facturación en un solo lugar.',
-      en: 'Workshop management system (.NET + frontend): customers, vehicles, service orders, inventory and billing in one place.',
+      es: 'Software empresarial para conectar clientes, vehículos, órdenes de servicio y facturación.',
+      en: 'Business software connecting customers, vehicles, service orders and invoicing.',
     },
-    role: null,
+    role: {
+      es: 'Desarrollo de software empresarial',
+      en: 'Business software development',
+    },
     context: null,
     problem: null,
     solution: null,
-    technologies: ['.NET', 'C#', 'React'],
-    architecture: null,
+    technologies: [
+      'C#',
+      '.NET',
+      'PostgreSQL',
+      'EF Core',
+      'JavaScript',
+      'Docker',
+    ],
+    architecture: {
+      es: 'API, Application, Domain e Infrastructure. API depende de Application e Infrastructure; Application depende de Domain e Infrastructure implementa los contratos de persistencia.',
+      en: 'API, Application, Domain and Infrastructure. API depends on Application and Infrastructure; Application depends on Domain and Infrastructure implements persistence contracts.',
+    },
     features: {
       es: [
         'Clientes y vehículos',
@@ -173,26 +217,33 @@ export const projects: readonly Project[] = [
           'Workshop management system (.NET + frontend): customers, vehicles, service orders, inventory and billing in one place.',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
+    source:
+      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
     id: '9',
     slug: 'nexusodonto',
     name: 'NexusOdonto',
     summary: {
-      es: 'Portal clínico odontológico: citas, información del paciente y seguimiento desde una experiencia frontend cuidada (org NexusOdonto).',
-      en: 'Dental clinic portal: appointments, patient information and follow-up through a carefully crafted frontend experience (NexusOdonto org).',
+      es: 'Una experiencia odontológica digital: interfaz pública, portal clínico y desarrollo colaborativo.',
+      en: 'A digital dental experience: public interface, clinical portal and collaborative development.',
     },
     description: {
-      es: 'Portal clínico odontológico: citas, información del paciente y seguimiento desde una experiencia frontend cuidada (org NexusOdonto).',
-      en: 'Dental clinic portal: appointments, patient information and follow-up through a carefully crafted frontend experience (NexusOdonto org).',
+      es: 'Una experiencia odontológica digital: interfaz pública, portal clínico y desarrollo colaborativo.',
+      en: 'A digital dental experience: public interface, clinical portal and collaborative development.',
     },
-    role: null,
+    role: {
+      es: 'Liderazgo del proyecto · desarrollo colaborativo',
+      en: 'Project leadership · collaborative development',
+    },
     context: null,
     problem: null,
     solution: null,
-    technologies: ['React', 'UI', 'Clínica'],
-    architecture: null,
+    technologies: ['React', '.NET', 'EF Core', 'Oracle'],
+    architecture: {
+      es: 'Frontend React y backend .NET con EF Core y proveedor Oracle.',
+      en: 'React frontend and .NET backend with EF Core and the Oracle provider.',
+    },
     features: {
       es: ['Gestión de citas', 'Ficha del paciente', 'Seguimiento clínico'],
       en: ['Appointment management', 'Patient records', 'Clinical follow-up'],
@@ -229,29 +280,44 @@ export const projects: readonly Project[] = [
           'Dental clinic portal: appointments, patient information and follow-up through a carefully crafted frontend experience (NexusOdonto org).',
       },
     },
-    source: 'archive/local-v1/src/sections/Projects.jsx',
+    source:
+      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
     id: 'gestor-de-vuelos',
     slug: 'gestor-de-vuelos',
     name: 'Gestor de vuelos',
     summary: {
-      es: 'Caso de estudio pendiente de documentación.',
-      en: 'Case study awaiting documentation.',
+      es: 'Una aplicación de consola para gestionar vuelos, reservas, tiquetes y reglas operativas.',
+      en: 'A console application for flights, reservations, tickets and operational rules.',
     },
-    description: null,
-    role: null,
+    description: {
+      es: 'Una aplicación de consola para gestionar vuelos, reservas, tiquetes y reglas operativas.',
+      en: 'A console application for flights, reservations, tickets and operational rules.',
+    },
+    role: {
+      es: 'Desarrollo colaborativo · proyecto académico',
+      en: 'Collaborative development · academic project',
+    },
     context: null,
     problem: null,
     solution: null,
-    technologies: [],
-    architecture: null,
+    technologies: ['C#', '.NET', 'MySQL', 'EF Core', 'Spectre.Console'],
+    architecture: {
+      es: 'Arquitectura hexagonal modular: UI de consola, servicios y casos de uso, dominio con puertos y adaptadores de persistencia con EF Core/MySQL.',
+      en: 'Modular hexagonal architecture: console UI, services and use cases, domain ports and EF Core/MySQL persistence adapters.',
+    },
     features: {
       es: [],
       en: [],
     },
     gallery: [],
-    repositories: [],
+    repositories: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/wen-27/GestorDeVuelosProyectoFinal-1',
+      },
+    ],
     demo: null,
     status: 'pending-documentation',
     date: null,
@@ -268,7 +334,8 @@ export const projects: readonly Project[] = [
         description: 'Case study awaiting documentation.',
       },
     },
-    source: 'Especificación del propietario, fase 1',
+    source:
+      'Repositorios locales y confirmaciones del propietario; docs/phase-3.2/project-evidence.md',
   },
   {
     id: '1',

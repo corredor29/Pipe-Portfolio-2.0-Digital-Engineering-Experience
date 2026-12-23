@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "overflow": {
+      "scroll": 432,
+      "width": 390,
+      "offenders": []
+    }
+  },
+  {
+    "width": 768,
+    "overflow": {
+      "scroll": 768,
+      "width": 768,
+      "offenders": []
+    }
+  },
+  {
+    "width": 1440,
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440,
+      "offenders": []
+    }
+  }
+]

@@ -1,0 +1,72 @@
+/* Shared editorial primitives; production tokens remain isolated from lab styles. */
+.production-home {
+  --bc-ice: var(--color-accent);
+  --bc-ink: var(--color-background);
+  --bc-steel: var(--color-surface);
+  --bc-paper: var(--color-primary);
+  --bc-glacier: var(--color-glacier);
+  --bc-line: color-mix(in srgb, var(--bc-ink) 30%, transparent);
+  --bc-muted: color-mix(in srgb, var(--bc-paper) 72%, var(--bc-steel));
+  --bc-cols: 12;
+  --bc-gap: clamp(0.5rem, 1.2vw, 1.5rem);
+  --bc-gutter: var(--signature-gutter);
+  --bc-display: clamp(6rem, 20.8vw, 24rem);
+  --bc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bc-ice);
+  color: var(--bc-ink);
+  font-family: 'Pipe Grotesk', sans-serif;
+}
+.production-home :where(h1, h2, h3, p, figure, dl, dd) {
+  margin: 0;
+  max-inline-size: none;
+}
+.production-home :where(h1, h2, h3) {
+  text-wrap: initial;
+}
+.production-home :where(a, button) {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.production-home a {
+  text-decoration: none;
+}
+.production-home button {
+  font: inherit;
+}
+.production-home :where(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+.production-home [id] {
+  scroll-margin-top: 7rem;
+}
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bc-cols), minmax(0, 1fr));
+  column-gap: var(--bc-gap);
+}
+.bc-arrow {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  transform-origin: center;
+}
+.bc-arrow--up {
+  transform: rotate(180deg);
+}
+.bc-mark {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 68rem) {
+  .bc-grid {
+    --bc-cols: 8;
+  }
+}
+@media (max-width: 42rem) {
+  .bc-grid {
+    --bc-cols: 4;
+  }
+}

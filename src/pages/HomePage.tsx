@@ -1,16 +1,35 @@
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { HomeIntroduction } from '@/features/home';
+import { HomeSignature, HomeIntroduction } from '@/features/home';
+import { SelectedWork } from '@/features/projects/exhibition';
 import { ResumeLink } from '@/features/resume';
+import { SEO } from '@/shared/components/seo/SEO';
 import { site } from '@/app/config/site.config';
-import { Page } from './Page';
 export default function HomePage() {
-  const { t } = useTranslation('home');
+  const { t, i18n } = useTranslation('signature');
   return (
-    <Page title={t('title')}>
-      <HomeIntroduction />
-      <p>
+    <>
+      <SEO
+        title={t('metaTitle')}
+        description={t('intro')}
+        canonical={site.url + '/'}
+        language={i18n.resolvedLanguage || 'es'}
+      />
+      <HomeSignature>
+        <SelectedWork />
+      </HomeSignature>
+      <section
+        className="home-existing"
+        data-nav-surface="ink"
+        aria-labelledby="professional-continuity"
+      >
+        <h2 id="professional-continuity">{t('profileHeading')}</h2>
+        <HomeIntroduction />
+        <Link className="text-link" to="/sobre-mi">
+          {t('profileLink')}
+        </Link>
         <ResumeLink />
-      </p>
+      </section>
       <script type="application/ld+json">
         {JSON.stringify({
           '@context': 'https://schema.org',
@@ -18,8 +37,8 @@ export default function HomePage() {
           name: site.name,
           url: site.url,
           sameAs: [site.github],
-        }).replace(/</g, '\u003c')}
+        }).replace(/</g, '\\u003c')}
       </script>
-    </Page>
+    </>
   );
 }

@@ -11,3 +11,5 @@ export function HomeIntroduction() {
     </>
   );
 }
+
+export { HomeSignature } from './components/HomeSignature';

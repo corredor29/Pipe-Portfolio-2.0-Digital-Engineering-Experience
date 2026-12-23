@@ -64,7 +64,10 @@ test('persists language across reloads and internal navigation', async ({
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('combobox', { name: 'Idioma' }).selectOption('en');
+  await page
+    .getByRole('button', { name: 'English', exact: true })
+    .first()
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.reload();
   await expect(page.getByRole('link', { name: 'View projects' })).toBeVisible();

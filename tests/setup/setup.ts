@@ -35,3 +35,9 @@ class TestIntersectionObserver implements IntersectionObserver {
   }
 }
 window.IntersectionObserver = TestIntersectionObserver;
+class TestResizeObserver implements ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+window.ResizeObserver = TestResizeObserver;

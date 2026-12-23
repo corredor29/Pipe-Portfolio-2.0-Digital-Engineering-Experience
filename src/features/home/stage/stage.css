@@ -720,3 +720,11 @@
     bottom: 24vh;
   }
 }
+
+/* La imagen cubre la portada hasta que la escena pinta su primer fotograma. */
+.portrait[data-hidden='true'] {
+  visibility: hidden;
+}
+.stage {
+  transition: background-color 0.75s var(--ease);
+}

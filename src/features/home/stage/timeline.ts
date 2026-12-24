@@ -1,6 +1,8 @@
 // Unidades: alturas de pantalla desplazadas.
 export type Stage =
   'hero' | 'pass' | 'intro' | 'open' | 'l0' | 'l1' | 'l2' | 'l3' | 'fill';
+/** Cuánto avanza la animación por cada pantalla que se baja. */
+export const PACE = 1.6;
 export const STEPS = {
   intro: 1.6,
   open: 2.9,

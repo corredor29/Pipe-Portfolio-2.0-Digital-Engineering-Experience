@@ -19,6 +19,7 @@ import { Portrait } from './Portrait';
 import { StillStage } from './StillStage';
 import {
   MOOD,
+  PACE,
   STEPS,
   layerAt,
   layerBox,
@@ -73,12 +74,15 @@ function useIdleAfterLoad(): boolean {
   return idle;
 }
 const go = (screens: number) =>
-  window.scrollTo({ top: screens * window.innerHeight, behavior: 'smooth' });
+  window.scrollTo({
+    top: (screens / PACE) * window.innerHeight,
+    behavior: 'smooth',
+  });
 const show = (on: boolean) => ({ 'data-on': on, inert: !on });
 const ORDER = Object.keys(MOOD) as Stage[];
 function MovingStage({ onFail }: { onFail(): void }) {
   const { t } = useTranslation('stage');
-  const scroll = useRef(window.scrollY / window.innerHeight);
+  const scroll = useRef((window.scrollY / window.innerHeight) * PACE);
   const demo = useRef<DemoRun | null>(null);
   const portrait = useRef<HTMLImageElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -106,7 +110,7 @@ function MovingStage({ onFail }: { onFail(): void }) {
     let last = window.scrollY;
     const update = () => {
       const y = window.scrollY;
-      scroll.current = y / window.innerHeight;
+      scroll.current = (y / window.innerHeight) * PACE;
       if (Math.abs(y - last) > 4 || y === 0) {
         dataset.nav =
           scroll.current > STEPS.nav
@@ -152,7 +156,10 @@ function MovingStage({ onFail }: { onFail(): void }) {
     ...show(stage === at),
   });
   return (
-    <div className="pf track" style={{ height: `${STEPS.end * 100}vh` }}>
+    <div
+      className="pf track"
+      style={{ height: `${(STEPS.end / PACE) * 100}vh` }}
+    >
       <div
         className="stage"
         ref={frame}

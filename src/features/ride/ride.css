@@ -410,3 +410,85 @@
 .pong-rating strong {
   font-size: 1.5rem;
 }
+
+/* La agenda de NexusOdonto: noche y turquesa. */
+.agenda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 5rem 1.25rem;
+  background: #07201f;
+  color: #eafffb;
+  text-align: center;
+}
+.agenda h2 {
+  font-size: min(clamp(2rem, 4vw, 3.5rem), 9vw);
+  font-weight: 800;
+}
+.agenda-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.agenda-slots button {
+  min-width: 4.75rem;
+  padding: 0.875rem 0.75rem;
+  border: 0.125rem solid #2dd4bf;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.agenda-slots button[aria-pressed='true'] {
+  background: #2dd4bf;
+  color: #04201d;
+}
+.agenda-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.75rem;
+  width: min(100%, 44rem);
+}
+.agenda-team li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem 0.25rem;
+  border-radius: 0.75rem;
+  background: #0e3330;
+  font-size: 0.9375rem;
+}
+.agenda-team li[data-busy='true'] {
+  opacity: 0.45;
+}
+.agenda-team li[data-chosen='true'] {
+  background: #2dd4bf;
+  color: #04201d;
+}
+.agenda-said {
+  min-height: 1.5em;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.agenda-see {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.agenda-code {
+  max-width: 100%;
+}
+.agenda-code pre {
+  max-width: 100%;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #04100f;
+  text-align: left;
+}
+.agenda-code figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}

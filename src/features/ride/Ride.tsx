@@ -5,6 +5,7 @@ import { ROUTES, type RideId } from './path';
 import type { Sale } from './RideCanvas';
 import { Signs } from './Signs';
 import { PingPong } from './PingPong';
+import { Agenda } from './Agenda';
 import { STOCK, Shop } from './Shop';
 import './ride.css';
 
@@ -56,7 +57,10 @@ export function Ride({ id }: { id: RideId }) {
       if (dataset.world === id) delete dataset.world;
     };
   }, [id, still]);
-  const table = id === 'pingpong' && <PingPong still={still} />;
+  // Lo que se juega al final de la tubería.
+  const table =
+    (id === 'nexus' && <Agenda />) ||
+    (id === 'pingpong' && <PingPong still={still} />);
   if (still && id !== 'smart') return table || null;
   const shop = id === 'smart' && (
     <Shop

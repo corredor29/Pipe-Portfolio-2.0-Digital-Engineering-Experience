@@ -61,3 +61,17 @@ test('plays a point of ping pong with reduced motion', async ({ page }) => {
   await page.getByRole('button', { name: 'Jugar un punto' }).click();
   await expect(page.getByText(/Punto para (ti|el erizo)\./)).toBeVisible();
 });
+
+test('books an appointment with the NexusOdonto rule', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const slot = (name: string) =>
+    page.getByRole('button', { name, exact: true });
+  const result = page.locator('.agenda-said');
+  await slot('9:00').click();
+  await expect(result).toContainText('Odontólogo 2', { timeout: 30_000 });
+  await slot('12:30').click();
+  await expect(result).toContainText('almuerzo');
+  await slot('15:00').click();
+  await expect(result).toContainText('No hay odontólogos disponibles');
+});

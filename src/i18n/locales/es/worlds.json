@@ -74,6 +74,21 @@
         "hog": "El erizo gana el set. Restas 15 de rating."
       },
       "rating": "Tu rating de torneo:"
+    },
+    "agenda": {
+      "title": "Pide una cita",
+      "text": "Tres odontólogos, de 8 a 18 y con almuerzo de 12 a 14. Pides con el Odontólogo 1.",
+      "dentist": "Odontólogo {{n}}",
+      "busy": "Ocupado",
+      "free": "Libre",
+      "idle": "Elige una hora.",
+      "wait": "Preguntando a .NET…",
+      "ok": "Cita a las {{time}} con el Odontólogo {{n}}.",
+      "fuera": "A las {{time}} es la hora de almuerzo.",
+      "lleno": "No hay odontólogos disponibles en ese horario. Por favor selecciona otra hora.",
+      "error": "No se pudo cargar .NET. Intenta de nuevo.",
+      "see": "Ver la regla del horario",
+      "source": "Horario y almuerzo: AvailabilityRules.cs de NexusOdonto, sin cambios. El reparto sigue su AppointmentService."
     }
   }
 }

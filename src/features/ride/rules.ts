@@ -3,6 +3,8 @@ interface Rules {
   Vender(stock: number, amount: number): string;
   /** Una línea "ok|nombre" o "mal|nombre" por prueba. */
   Probar(): string;
+  /** "ok|<odontólogo>", "fuera|" o "lleno|". */
+  Agendar(minutes: number, busy: string): string;
 }
 interface Runtime {
   dotnet: {

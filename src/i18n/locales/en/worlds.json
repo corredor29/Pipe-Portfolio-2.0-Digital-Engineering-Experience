@@ -74,6 +74,21 @@
         "hog": "The hedgehog wins the set. Rating down 15."
       },
       "rating": "Your tournament rating:"
+    },
+    "agenda": {
+      "title": "Book an appointment",
+      "text": "Three dentists, 8 to 18, lunch from 12 to 14. You ask for Dentist 1.",
+      "dentist": "Dentist {{n}}",
+      "busy": "Busy",
+      "free": "Free",
+      "idle": "Pick a time.",
+      "wait": "Asking .NET…",
+      "ok": "Booked at {{time}} with Dentist {{n}}.",
+      "fuera": "{{time}} is lunch time.",
+      "lleno": "No dentist is free at that time. Please pick another one.",
+      "error": ".NET could not load. Try again.",
+      "see": "See the schedule rule",
+      "source": "Hours and lunch: NexusOdonto’s AvailabilityRules.cs, unchanged. Assignment follows its AppointmentService."
     }
   }
 }

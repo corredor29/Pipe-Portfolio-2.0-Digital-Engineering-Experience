@@ -16,9 +16,12 @@ const heights = new Map<string, number>();
 export function World({
   project,
   heading: Heading,
+  ridden = false,
 }: {
   project: Project;
   heading: 'h1' | 'h2';
+  /** El tramo de tubería ya mostró el nombre. */
+  ridden?: boolean;
 }) {
   const { t } = useTranslation('worlds');
   const tr = useLocalized();
@@ -70,9 +73,18 @@ export function World({
     };
   }, [id]);
   return (
-    <article className={`world w-${id}`} ref={box} id={id} data-seen={seen}>
+    <article
+      className={`world w-${id}${ridden ? ' w-ridden' : ''}`}
+      ref={box}
+      id={id}
+      data-seen={seen}
+    >
       <div className="w-head">
-        <Heading className="w-title" tabIndex={-1} aria-label={name}>
+        <Heading
+          className={ridden ? 'sr' : 'w-title'}
+          tabIndex={-1}
+          aria-label={name}
+        >
           {project.title
             .split('|')
             .map((part, i) => (i % 2 ? <i key={i}>{part}</i> : part))}

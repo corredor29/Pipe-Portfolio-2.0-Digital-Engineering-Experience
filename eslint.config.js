@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'archive/**',
+      'public/dotnet/**',
       'dist/**',
       '.lab-benchmark/**',
       'coverage/**',

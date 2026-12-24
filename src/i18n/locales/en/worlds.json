@@ -22,5 +22,24 @@
   "architecture": "Architecture",
   "others": "Other projects",
   "previous": "Previous project",
-  "next": "Next project"
+  "next": "Next project",
+  "ride": {
+    "label": "Buy from SmartInventory",
+    "stock_one": "{{count}} laptop left. Buy it.",
+    "stock_other": "{{count}} laptops left. Buy them all.",
+    "empty": "Sold out. Try buying again.",
+    "buy": "Buy",
+    "starting": "Starting .NET…",
+    "openCode": "See the C#",
+    "closeCode": "Close the C#",
+    "restock": "Restock",
+    "sold_zero": "Sold. That was the last one.",
+    "sold_one": "Sold. {{count}} left.",
+    "sold_other": "Sold. {{count}} left.",
+    "none": "None left. The sale is rejected and the stock stays the same.",
+    "error": ".NET could not load. Try again.",
+    "runTests": "Run the tests",
+    "pass": "Pass",
+    "fail": "Fail"
+  }
 }

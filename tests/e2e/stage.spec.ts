@@ -86,7 +86,7 @@ test.describe('with motion', () => {
     await expect(skip).toBeHidden();
     await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.6));
     await skip.click();
-    await expect(page.locator('#jarvis')).toBeInViewport();
+    await expect(page.locator('.ride-smart')).toBeInViewport();
     await expect(page.locator('.stage')).not.toBeInViewport();
   });
 });

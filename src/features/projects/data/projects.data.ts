@@ -89,51 +89,6 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    id: 'jarvis',
-    slug: 'jarvis',
-    name: {
-      es: 'Jarvis',
-      en: 'Jarvis',
-    },
-    title: 'Jarvis',
-    tier: 'world',
-    view: 'terminal',
-    what: {
-      es: 'Un asistente de consola que edita código C#.',
-      en: 'A console assistant that edits C# code.',
-    },
-    fact: {
-      es: 'Compila cada cambio y pregunta antes de aplicarlo. Si no compila, intenta repararlo hasta dos veces.',
-      en: 'It compiles every change and asks before applying it. If the build fails, it tries to repair it up to twice.',
-    },
-    role: {
-      es: 'Proyecto individual.',
-      en: 'Solo project.',
-    },
-    architecture: null,
-    technologies: ['C#', '.NET'],
-    shots: [],
-    links: [
-      {
-        label: {
-          es: 'Ver código',
-          en: 'View code',
-        },
-        url: 'https://github.com/corredor29/Jarvis',
-      },
-    ],
-    seo: {
-      es: {
-        title: 'Jarvis',
-        description: 'Un asistente de consola que edita código C#.',
-      },
-      en: {
-        title: 'Jarvis',
-        description: 'A console assistant that edits C# code.',
-      },
-    },
-  },
-  {
     id: 'smart',
     slug: 'smartinventory',
     name: {
@@ -268,6 +223,51 @@ export const projects: readonly Project[] = [
       en: {
         title: 'SmartInventory',
         description: 'Inventory, storefront and a chat that also sells.',
+      },
+    },
+  },
+  {
+    id: 'jarvis',
+    slug: 'jarvis',
+    name: {
+      es: 'Jarvis',
+      en: 'Jarvis',
+    },
+    title: 'Jarvis',
+    tier: 'world',
+    view: 'terminal',
+    what: {
+      es: 'Un asistente de consola que edita código C#.',
+      en: 'A console assistant that edits C# code.',
+    },
+    fact: {
+      es: 'Compila cada cambio y pregunta antes de aplicarlo. Si no compila, intenta repararlo hasta dos veces.',
+      en: 'It compiles every change and asks before applying it. If the build fails, it tries to repair it up to twice.',
+    },
+    role: {
+      es: 'Proyecto individual.',
+      en: 'Solo project.',
+    },
+    architecture: null,
+    technologies: ['C#', '.NET'],
+    shots: [],
+    links: [
+      {
+        label: {
+          es: 'Ver código',
+          en: 'View code',
+        },
+        url: 'https://github.com/corredor29/Jarvis',
+      },
+    ],
+    seo: {
+      es: {
+        title: 'Jarvis',
+        description: 'Un asistente de consola que edita código C#.',
+      },
+      en: {
+        title: 'Jarvis',
+        description: 'A console assistant that edits C# code.',
       },
     },
   },

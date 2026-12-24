@@ -1,0 +1,202 @@
+/* Los tramos de tubería entre proyectos y la tienda de SmartInventory. */
+.ride {
+  position: relative;
+  color: #ece8e1;
+  font:
+    400 1.125rem/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.ride-smart {
+  background: linear-gradient(#0e0b1d, #3b6a94 40%, #0f1923 70%);
+}
+.ride-nexus {
+  background: linear-gradient(#0c0c0c, #0f6b6d 40%, #04222d 80%);
+}
+.ride-pingpong {
+  background: linear-gradient(#fafafa, #c2570c 40%, #070b16 80%);
+}
+.ride-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+.ride-canvas {
+  position: absolute;
+  inset: 0;
+}
+.shop {
+  position: absolute;
+  top: 50%;
+  left: clamp(1.25rem, 4vw, 6rem);
+  width: min(36rem, 42vw);
+  translate: 0 -50%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.25s,
+    transform 0.4s,
+    visibility 0s 0.25s;
+}
+.shop[data-on='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shop p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.shop .shop-name {
+  margin-bottom: 1rem;
+  font:
+    900 clamp(2rem, 3.5vw, 4rem) / 1 'Arial Black',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.shop-name i {
+  font-style: normal;
+  color: #ff4655;
+}
+.shop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.shop button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.shop .shop-buy {
+  min-width: 12rem;
+  padding: 0.8rem 1.6rem;
+  background: #ff4655;
+  color: #0f1923;
+  font-size: 1.25rem;
+  font-weight: 700;
+  clip-path: polygon(
+    0.6rem 0,
+    100% 0,
+    100% calc(100% - 0.6rem),
+    calc(100% - 0.6rem) 100%,
+    0 100%,
+    0 0.6rem
+  );
+}
+.shop .shop-buy:hover {
+  background: #ff6974;
+}
+.shop .shop-plain {
+  min-height: 2.75rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.shop button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.shop .shop-buy:focus-visible {
+  outline-offset: -5px;
+  outline-color: #0f1923;
+}
+.shop .shop-result {
+  min-height: 1.9rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: #ff8f98;
+}
+.shop .shop-result[data-ok='true'] {
+  color: #00ece0;
+}
+.shop-code {
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #0a0f16;
+}
+.shop-code pre {
+  margin: 0 0 0.5rem;
+  font:
+    400 0.8125rem/1.65 'Geist Mono Variable',
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
+.shop-code pre span {
+  display: block;
+  padding-inline: 0.4rem;
+}
+.shop-code [data-hit='ok'] {
+  background: #0b5c5a;
+}
+.shop-code [data-hit='no'] {
+  background: #7a1f29;
+}
+.shop-code ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  color: #ff8f98;
+}
+.shop-code li[data-ok='true'] {
+  color: #00ece0;
+}
+.ride-still {
+  padding: clamp(4rem, 9vh, 7rem) clamp(1.25rem, 4vw, 6rem) 0;
+  background: #0f1923;
+}
+.ride-still .shop {
+  position: static;
+  width: min(36rem, 100%);
+  translate: none;
+}
+/* El nombre ya se leyó en la tienda. */
+.world.w-ridden .w-what {
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+@media (max-aspect-ratio: 1/1) {
+  .ride-stage .shop {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    padding: 1.25rem;
+    translate: none;
+    background: #0f1923;
+  }
+  .ride-stage .shop p {
+    font-size: 1.0625rem;
+  }
+  .ride-stage .shop .shop-name {
+    margin-bottom: 0.5rem;
+    font-size: min(8.4vw, 3rem);
+  }
+  .ride-stage .shop-row {
+    margin-top: 0.75rem;
+    gap: 0.25rem 1.25rem;
+  }
+  .ride-stage .shop-code {
+    max-height: 38vh;
+    overflow: auto;
+    padding: 0.75rem;
+  }
+  .ride-stage .shop-code pre {
+    font-size: 0.6875rem;
+  }
+}

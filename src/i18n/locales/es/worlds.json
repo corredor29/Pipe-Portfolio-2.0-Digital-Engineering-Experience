@@ -40,6 +40,19 @@
     "error": "No se pudo cargar .NET. Intenta de nuevo.",
     "runTests": "Ejecutar las pruebas",
     "pass": "Pasa",
-    "fail": "Falla"
+    "fail": "Falla",
+    "about": "Sobre Felipe",
+    "experience": "Experiencia",
+    "knows": "Con lo que trabajo",
+    "education": "Formación",
+    "how": "Cómo trabajo",
+    "teamTitle": "En equipo",
+    "teamText": "Lideré NexusOdonto con Scrum: web, backend y chatbot.",
+    "stack": {
+      "backend": "Backend",
+      "data": "Bases de datos",
+      "web": "Web",
+      "ai": "IA y automatización"
+    }
   }
 }

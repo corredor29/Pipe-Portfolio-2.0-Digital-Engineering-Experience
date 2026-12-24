@@ -40,6 +40,19 @@
     "error": ".NET could not load. Try again.",
     "runTests": "Run the tests",
     "pass": "Pass",
-    "fail": "Fail"
+    "fail": "Fail",
+    "about": "About Felipe",
+    "experience": "Experience",
+    "knows": "What I work with",
+    "education": "Education",
+    "how": "How I work",
+    "teamTitle": "In a team",
+    "teamText": "I led NexusOdonto with Scrum: web app, backend and chatbot.",
+    "stack": {
+      "backend": "Backend",
+      "data": "Databases",
+      "web": "Web",
+      "ai": "AI and automation"
+    }
   }
 }

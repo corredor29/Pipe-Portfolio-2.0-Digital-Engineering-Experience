@@ -8,13 +8,13 @@
     sans-serif;
 }
 .ride-smart {
-  background: linear-gradient(#0e0b1d, #3b6a94 40%, #0f1923 70%);
+  background: linear-gradient(#0e0b1d, #21143f 40%, #0f1923 70%);
 }
 .ride-nexus {
-  background: linear-gradient(#0c0c0c, #0f6b6d 40%, #04222d 80%);
+  background: linear-gradient(#0c0c0c, #08292b 40%, #04222d 80%);
 }
 .ride-pingpong {
-  background: linear-gradient(#fafafa, #c2570c 40%, #070b16 80%);
+  background: linear-gradient(#12101c, #26160c 40%, #070b16 80%);
 }
 .ride-stage {
   position: sticky;
@@ -23,9 +23,104 @@
   height: 100lvh;
   overflow: hidden;
 }
-.ride-canvas {
+.ride-canvas,
+.ride-canvas canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.signs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sign-spot {
+  position: absolute;
+  top: calc(var(--y) * var(--h, 100vh));
+  left: 27%;
+  width: min(38rem, 50%);
+  translate: 0 -50%;
+}
+.sign-spot[data-side='right'] {
+  left: auto;
+  right: 27%;
+}
+/* Placa plana con tornillos, como las uniones de la tubería. */
+.sign {
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--sign);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 12px 12px, #f4ecff 3px, transparent 4px),
+    radial-gradient(
+      circle at calc(100% - 12px) 12px,
+      #f4ecff 3px,
+      transparent 4px
+    ),
+    #140e28;
+  color: #f4f1fb;
+  opacity: 0;
+  transform: scale(0.6) rotate(-4deg);
+  transition:
+    opacity 0.2s,
+    transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.ride-smart {
+  --sign: #8b55f0;
+}
+.ride-nexus {
+  --sign: #2dd4bf;
+}
+.ride-pingpong {
+  --sign: #f97316;
+}
+[data-in='true'] > .sign {
+  opacity: 1;
+  transform: none;
+}
+.sign h3,
+.sign p {
+  margin: 0;
+}
+.sign h3 {
+  margin: 0.15rem 0 0.35rem;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.1;
+}
+.sign-kicker {
+  color: var(--sign);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.sign .sign-text {
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+.sign-text ~ p {
+  margin-top: 0.4rem;
+  font-size: 1.125rem;
+  color: #cfc8e8;
+}
+.sign-balls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.sign-balls span {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on-c);
+  font-weight: 700;
+}
+.sign-balls svg {
+  width: 60%;
+  height: 60%;
+  fill: currentColor;
 }
 .shop {
   position: absolute;
@@ -62,6 +157,8 @@
   letter-spacing: -0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Con el texto agrandado no puede salirse de la pantalla. */
+  font-size: min(clamp(2rem, 3.5vw, 4rem), 6.5vw);
 }
 .shop-name i {
   font-style: normal;
@@ -170,6 +267,29 @@
   font-size: clamp(1.5rem, 2.6vw, 2.5rem);
 }
 @media (max-aspect-ratio: 1/1) {
+  .sign-spot,
+  .sign-spot[data-side='right'] {
+    right: auto;
+    left: 23%;
+    width: 72%;
+  }
+  .sign-spot[data-side='left'] {
+    left: 5%;
+  }
+  .sign {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+  .sign h3 {
+    font-size: 1.5rem;
+  }
+  .sign .sign-text {
+    font-size: 1.0625rem;
+  }
+  .sign-balls span {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
   .ride-stage .shop {
     top: auto;
     right: 0;

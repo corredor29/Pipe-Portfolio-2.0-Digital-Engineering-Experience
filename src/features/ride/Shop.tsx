@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import source from '../../../dotnet/StockQuantity.cs?raw';
-import type { Sale } from './RideScene';
+import type { Sale } from './RideCanvas';
 import { rules } from './rules';
 
 export const STOCK = 2;

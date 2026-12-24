@@ -1,19 +1,21 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMotionMode } from '@/shared/motion/MotionMode';
-import type { Sale } from './RideScene';
+import { ROUTES, type RideId } from './path';
+import type { Sale } from './RideCanvas';
+import { Signs } from './Signs';
 import { STOCK, Shop } from './Shop';
 import './ride.css';
 
-const RideScene = lazy(() => import('./RideScene'));
-/** Pantallas con la escena fija y pantalla en la que se abre la tienda. */
-const SCREENS = { smart: 3.4, nexus: 1, pingpong: 1 };
-const OPEN = 2.15;
+const RideCanvas = lazy(() => import('./RideCanvas'));
+/** Pantalla en la que se abre la tienda. */
+const OPEN = ROUTES.smart.arrive - 0.15;
 
 /** Tramo de tubería que lleva el erizo hasta el proyecto siguiente. */
-export function Ride({ id }: { id: keyof typeof SCREENS }) {
+export function Ride({ id }: { id: RideId }) {
   const { t } = useTranslation('worlds');
-  const { still, lock } = useMotionMode();
+  const { still } = useMotionMode();
+  const signs = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLElement>(null);
   const scroll = useRef(-1);
   const sale = useRef<Sale | null>(null);
@@ -73,24 +75,24 @@ export function Ride({ id }: { id: keyof typeof SCREENS }) {
     <section
       className={`ride ride-${id}`}
       ref={box}
-      aria-label={id === 'smart' ? t('ride.label') : undefined}
-      aria-hidden={id === 'smart' ? undefined : true}
-      style={{ height: `${(SCREENS[id] + 1) * 100}vh` }}
+      aria-label={t(id === 'smart' ? 'ride.label' : 'ride.about')}
+      style={{ height: `${(ROUTES[id].screens + 1) * 100}vh` }}
     >
       <div className="ride-stage">
         <div className="ride-canvas" aria-hidden="true">
           {near && (
             <Suspense fallback={null}>
-              <RideScene
+              <RideCanvas
                 id={id}
                 scroll={scroll}
                 sale={sale}
                 stock={stock}
-                onLost={lock}
+                layer={signs}
               />
             </Suspense>
           )}
         </div>
+        <Signs id={id} ref={signs} />
         {shop}
       </div>
     </section>

@@ -35,7 +35,7 @@ test('rides from Kodetto to the shop and only then loads .NET', async ({
         top:
           window.scrollY +
           el.getBoundingClientRect().top +
-          window.innerHeight * 2.8,
+          window.innerHeight * 3.3,
         behavior: 'instant',
       }),
     );

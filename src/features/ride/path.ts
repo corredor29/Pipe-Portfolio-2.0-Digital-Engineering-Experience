@@ -1,117 +1,146 @@
-import * as THREE from 'three';
-
 export type RideId = 'smart' | 'nexus' | 'pingpong';
-type Point = [number, number, number];
-
-/** Tramos rectos unidos por codos. */
-function pipe(points: Point[], radius = 1.3) {
-  const path = new THREE.CurvePath<THREE.Vector3>();
-  const v = points.map((p) => new THREE.Vector3(...p));
-  let from = v[0]!;
-  for (let i = 1; i < v.length - 1; i++) {
-    const corner = v[i]!;
-    const cut = (to: THREE.Vector3) =>
-      corner.clone().add(to.clone().sub(corner).setLength(radius));
-    const a = cut(v[i - 1]!);
-    const b = cut(v[i + 1]!);
-    path.add(new THREE.LineCurve3(from, a));
-    path.add(new THREE.QuadraticBezierCurve3(a, corner, b));
-    from = b;
-  }
-  path.add(new THREE.LineCurve3(from, v.at(-1)!));
-  path.arcLengthDivisions = 400;
-  return path;
+export interface Point {
+  x: number;
+  y: number;
 }
 
-const LONG: Point[] = [
-  [3, 18, 0],
-  [3, 12.5, 0],
-  [-4, 12.5, 0],
-  [-4, 8, -3],
-  [2.5, 8, -3],
-  [2.5, 3.4, -3],
-  [-2.4, 3.4, -3],
-  [-2.4, 3.4, 0],
-];
-const SHORT: Point[] = [
-  [-3, 13, 0],
-  [-3, 4, 0],
-  [2.6, 4, 0],
-  [2.6, -12, 0],
-];
-
-interface Route {
-  /** Por donde va el erizo. */
-  way: THREE.CurvePath<THREE.Vector3>;
-  /** Lo que se dibuja: en la tienda, el tubo acaba antes que el camino. */
-  tube: THREE.CurvePath<THREE.Vector3>;
-  /** Pantallas de desplazamiento con la escena fija. */
-  screens: number;
-  /** Pantalla en la que el erizo llega; después, se juega. */
-  arrive: number;
-  /** Fondo al entrar, a mitad de camino y al llegar. */
-  mood: [string, string, string];
-  color: string;
-}
-
-const short = pipe(SHORT);
-export const ROUTES: Record<RideId, Route> = {
-  smart: {
-    way: pipe([...LONG, [-2.4, -5, 0]]),
-    tube: pipe([...LONG, [-2.4, -2.4, 0]]),
-    screens: 3.4,
-    arrive: 2.3,
-    mood: ['#0e0b1d', '#3b6a94', '#0f1923'],
-    color: '#4878a3',
-  },
-  nexus: {
-    way: short,
-    tube: short,
-    screens: 1,
-    arrive: 1.5,
-    mood: ['#0c0c0c', '#0f6b6d', '#04222d'],
-    color: '#14b8a6',
-  },
-  pingpong: {
-    way: short,
-    tube: short,
-    screens: 1,
-    arrive: 1.5,
-    mood: ['#fafafa', '#c2570c', '#070b16'],
-    color: '#f97316',
-  },
+/** Pantallas con la escena fija y pantalla en la que el erizo llega al final. */
+export const ROUTES: Record<RideId, { screens: number; arrive: number }> = {
+  smart: { screens: 4, arrive: 2.9 },
+  nexus: { screens: 2.6, arrive: 3.2 },
+  pingpong: { screens: 2.6, arrive: 3.2 },
 };
-
-/** Donde espera el erizo y donde está el mostrador. */
-export const STOP = new THREE.Vector3(-2.4, -5, 0);
-export const COUNTER = 0.6;
 const START = -0.6;
 
-export interface Spot {
-  pos: THREE.Vector3;
+export interface Route {
+  id: RideId;
+  /** Ancho y alto de la escena, en píxeles. */
+  w: number;
+  h: number;
+  /** Grosor de la tubería. */
+  pipe: number;
+  points: Point[];
+  lengths: number[];
+  length: number;
+  /** Cuántos puntos se dibujan como tubo: en la tienda acaba antes del suelo. */
+  tube: number;
+  /** Donde termina el camino. */
+  stop: Point;
+}
+
+const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+
+/** Esquinas en fracciones de la escena: x de su ancho, y de su alto. */
+function corners(id: RideId, tall: boolean): [number, number][] {
+  const l = tall ? 0.13 : 0.14;
+  const r = 1 - l;
+  if (id !== 'smart')
+    return [
+      [l, -1.2],
+      [l, 0.55],
+      [r, 0.55],
+      [r, 1.65],
+      [l, 1.65],
+      [l, 3.6],
+    ];
+  const stop = tall ? 0.2 : 0.56;
+  return [
+    [r, -1.2],
+    [r, 0.5],
+    [l, 0.5],
+    [l, 1.45],
+    [r, 1.45],
+    [r, 2.4],
+    [stop, 2.4],
+    [stop, 3.5],
+  ];
+}
+
+export function routeFor(id: RideId, w: number, h: number): Route {
+  const pipe = clamp(Math.min(w, h) * 0.11, 54, 108);
+  const v = corners(id, w < h).map(([x, y]) => ({ x: x * w, y: y * h }));
+  const points: Point[] = [v[0]!];
+  // Cada codo es una curva corta entre los dos tramos rectos.
+  for (let i = 1; i < v.length - 1; i++) {
+    const corner = v[i]!;
+    const toward = (to: Point) => {
+      const d = Math.hypot(to.x - corner.x, to.y - corner.y);
+      const k = Math.min(pipe * 0.9, d / 2) / d;
+      return {
+        x: corner.x + (to.x - corner.x) * k,
+        y: corner.y + (to.y - corner.y) * k,
+      };
+    };
+    const a = toward(v[i - 1]!);
+    const b = toward(v[i + 1]!);
+    for (let j = 0; j <= 12; j++) {
+      const t = j / 12;
+      const u = 1 - t;
+      points.push({
+        x: u * u * a.x + 2 * u * t * corner.x + t * t * b.x,
+        y: u * u * a.y + 2 * u * t * corner.y + t * t * b.y,
+      });
+    }
+  }
+  const stop = v.at(-1)!;
+  let tube = points.length + 1;
+  if (id === 'smart') {
+    points.push({ x: stop.x, y: stop.y - h * 0.45 });
+    tube = points.length;
+  }
+  points.push(stop);
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++)
+    lengths.push(
+      lengths[i - 1]! +
+        Math.hypot(
+          points[i]!.x - points[i - 1]!.x,
+          points[i]!.y - points[i - 1]!.y,
+        ),
+    );
+  return {
+    id,
+    w,
+    h,
+    pipe,
+    points,
+    lengths,
+    length: lengths.at(-1)!,
+    tube: Math.min(tube, points.length),
+    stop,
+  };
+}
+
+export interface Spot extends Point {
   dir: 1 | -1;
-  roll: 0 | 1;
+  roll: boolean;
   dist: number;
   /** 0 en el camino, 1 en la tienda. */
   shop: number;
 }
 
-const tangent = new THREE.Vector3();
 /** Sitio del erizo en cada punto del desplazamiento, medido en pantallas. */
-export function spotAt(id: RideId, s: number, out: THREE.Vector3): Spot {
-  const { way, arrive } = ROUTES[id];
-  const t = THREE.MathUtils.clamp((s - START) / (arrive - START), 0, 1);
-  way.getPointAt(t, out);
-  way.getTangentAt(Math.min(t, 0.9999), tangent);
+export function spotAt(route: Route, s: number): Spot {
+  const { id, points, lengths, length, stop } = route;
+  const { arrive } = ROUTES[id];
+  const t = clamp((s - START) / (arrive - START));
+  const dist = t * length;
+  let i = 1;
+  while (i < points.length - 1 && lengths[i]! < dist) i++;
+  const a = points[i - 1]!;
+  const b = points[i]!;
+  const k = clamp(
+    (dist - lengths[i - 1]!) / (lengths[i]! - lengths[i - 1]! || 1),
+  );
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
   const landed = id === 'smart' && t === 1;
   return {
-    pos: out,
-    dir: tangent.x < -0.3 ? -1 : 1,
-    roll: !landed && Math.abs(tangent.x) < 0.75 ? 1 : 0,
-    dist: t * way.getLength(),
-    shop:
-      id === 'smart'
-        ? THREE.MathUtils.clamp((s - arrive + 0.5) / 0.5, 0, 1)
-        : 0,
+    x: landed ? stop.x : a.x + dx * k,
+    y: landed ? stop.y : a.y + dy * k,
+    dir: !landed && dx < -Math.abs(dy) * 0.3 ? -1 : 1,
+    roll: !landed && Math.abs(dy) > Math.abs(dx),
+    dist,
+    shop: id === 'smart' ? clamp((s - arrive + 0.5) / 0.5) : 0,
   };
 }

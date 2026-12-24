@@ -1,22 +1,47 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import body from './mascot/body.webp';
-import { point, rating, server, winner, type Side } from './match';
+import { BALL, MINE, THEIRS, court, type Scene } from './court';
+import { point, rating, server, standings, winner, type Side } from './match';
+import { serve, step } from './rally';
 
 // El set empieza avanzado para que se decida en pocos puntos.
 const START = { you: 8, hog: 8 };
 const BASE = 1000;
-/** A partir de aquí del recorrido la pelota ya se puede golpear. */
-const HIT = 0.68;
+const COLS = [
+  'played',
+  'won',
+  'lost',
+  'setsFor',
+  'setsAgainst',
+  'pts',
+] as const;
 
-/** Un set de ping pong contra el erizo, con las reglas de PingPongPage. */
+const fresh = (): Scene => ({
+  state: { ...serve('you', 0.5) },
+  trail: [],
+  sparks: [],
+  flash: { color: MINE, left: 0 },
+  live: false,
+});
+
+/** Un set contra el erizo: a un lado se juega y al otro lo anota PingPongPage. */
 export function PingPong({ still }: { still: boolean }) {
   const { t } = useTranslation('worlds');
   const [score, setScore] = useState(START);
   const [rally, setRally] = useState(false);
   const [said, setSaid] = useState<string>('start');
-  const ball = useRef<HTMLSpanElement>(null);
-  const swing = useRef<() => void>(() => {});
+  const [hits, setHits] = useState(0);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<Scene>(null);
+  const aim = useRef(0.5);
+  const keys = useRef(0);
   const champ = winner(score);
 
   const give = (side: Side) => {
@@ -26,86 +51,214 @@ export function PingPong({ still }: { still: boolean }) {
     const end = winner(next);
     setSaid(end ? `set.${end}` : `point.${side}`);
   };
+  // El bucle del lienzo llama siempre a la versión con el marcador al día.
+  const scored = useRef(give);
+  useEffect(() => {
+    scored.current = give;
+  });
 
   useEffect(() => {
-    const el = ball.current;
-    if (!rally || !el) return;
+    const el = canvas.current;
+    const c = el?.getContext('2d');
+    if (!el || !c) return;
+    const hog = new Image();
+    hog.src = body;
+    const s = (scene.current ??= fresh());
+    let w = 0;
+    let h = 0;
     let frame = 0;
     let last = performance.now();
-    // 0 es el lado del erizo y 1 tu lado.
-    let at = 0;
-    let way = 1;
-    let hits = 0;
-    const move = (now: number) => {
-      at += (way * Math.min(now - last, 50)) / Math.max(620, 1100 - hits * 90);
+    const draw = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.033);
       last = now;
-      if (way > 0 && at >= 1) return give('hog');
-      if (way < 0 && at <= 0) {
-        // Cuanto más largo el peloteo, más fácil que el erizo falle.
-        if (Math.random() < hits * 0.25) return give('you');
-        way = 1;
-        at = 0;
+      if (el.clientWidth !== w || el.clientHeight !== h) {
+        w = el.clientWidth;
+        h = el.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.width = w * dpr;
+        el.height = h * dpr;
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      el.style.left = `${8 + at * 84}%`;
-      el.style.transform = `translate(-50%, ${-Math.abs(Math.sin(at * Math.PI * 1.5)) * 4.5}rem)`;
-      el.dataset.ready = String(way > 0 && at >= HIT);
-      frame = requestAnimationFrame(move);
+      aim.current = Math.max(
+        0,
+        Math.min(1, aim.current + keys.current * dt * 1.4),
+      );
+      s.state.you += (aim.current - s.state.you) * Math.min(1, dt * 18);
+      if (s.live) {
+        const event = step(s.state, dt);
+        const { x, y } = s.state.ball;
+        s.trail.push({ x, y });
+        if (s.trail.length > 9) s.trail.shift();
+        if (event === 'hit') {
+          setHits((n) => n + 1);
+          for (let i = 0; i < 10; i++)
+            s.sparks.push({
+              x,
+              y,
+              vx: (Math.random() - 0.5) * 0.7,
+              vy: (Math.random() - 0.5) * 0.4,
+              life: 1,
+            });
+        }
+        if (event === 'you' || event === 'hog') {
+          s.live = false;
+          s.flash = { color: event === 'you' ? MINE : THEIRS, left: 1 };
+          scored.current(event);
+        }
+      }
+      for (const p of s.sparks) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt * 2.6;
+      }
+      s.sparks = s.sparks.filter((p) => p.life > 0);
+      s.flash.left = Math.max(0, s.flash.left - dt * 1.6);
+      court(c, w, h, s, hog);
+      frame = requestAnimationFrame(draw);
     };
-    swing.current = () => {
-      // Golpear antes de tiempo no hace nada: se puede volver a intentar.
-      if (way < 0 || at < HIT) return;
-      way = -1;
-      hits += 1;
-    };
-    frame = requestAnimationFrame(move);
+    frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-    // `give` cambia con el marcador, y el peloteo termina antes de que cambie.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rally]);
+  }, []);
 
   const press = () => {
     if (champ) {
       setScore(START);
       setSaid('start');
-    } else if (still) give(Math.random() < 0.6 ? 'you' : 'hog');
-    else if (rally) swing.current();
-    else setRally(true);
+      return;
+    }
+    if (still) return give(Math.random() < 0.6 ? 'you' : 'hog');
+    const s = scene.current;
+    if (!s || s.live) return;
+    const you = s.state.you;
+    s.state = { ...serve(server(score)), you, hog: s.state.hog };
+    s.trail = [];
+    s.live = true;
+    setHits(0);
+    setRally(true);
+    setSaid('playing');
   };
-  const action = champ ? 'again' : still ? 'play' : rally ? 'hit' : 'serve';
+  const move = (e: PointerEvent<HTMLCanvasElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    // La mesa ocupa el 86 % del ancho del lienzo.
+    aim.current = Math.max(
+      0,
+      Math.min(1, ((e.clientX - box.left) / box.width - 0.07) / 0.86),
+    );
+  };
+  const key = (e: KeyboardEvent, down: boolean) => {
+    const way = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!way) return;
+    e.preventDefault();
+    keys.current = down ? way : 0;
+  };
+
+  const action = champ ? 'again' : still ? 'play' : rally ? 'playing' : 'serve';
+  const [high, low] = [
+    Math.max(score.you, score.hog),
+    Math.min(score.you, score.hog),
+  ];
+  // Los mismos avisos que da el marcador de PingPongPage.
+  const rule = champ
+    ? 'done'
+    : high < 11
+      ? 'minimum'
+      : low >= 10 && high === low
+        ? 'deuce'
+        : 'advantage';
 
   return (
     <section className="pong" aria-labelledby="pong-title">
-      <h2 id="pong-title">{t('ride.table.title')}</h2>
-      <p>{t('ride.table.rules')}</p>
-      <div className="pong-court" aria-hidden="true">
-        <img className="pong-hog" src={body} alt="" />
-        <span className="pong-net" />
-        <span className="pong-ball" ref={ball} data-on={rally} />
-        <span className="pong-paddle" />
+      <header className="pong-head">
+        <h2 id="pong-title">{t('ride.table.title')}</h2>
+        <p>{t(still ? 'ride.table.rules' : 'ride.table.how')}</p>
+      </header>
+      <div
+        className="pong-play"
+        onKeyDown={(e) => key(e, true)}
+        onKeyUp={(e) => key(e, false)}
+      >
+        {!still && (
+          <canvas
+            className="pong-court"
+            ref={canvas}
+            aria-hidden="true"
+            onPointerMove={move}
+            onPointerDown={(e) => {
+              move(e);
+              if (!champ) press();
+            }}
+          />
+        )}
+        <button
+          type="button"
+          className="pong-go"
+          onClick={press}
+          aria-disabled={rally && !champ}
+        >
+          {t(`ride.table.${action}`)}
+        </button>
+        <p className="pong-said" role="status">
+          {t(`ride.table.${said}`)}
+          {hits > 2 && ` ${t('ride.table.streak', { n: hits })}`}
+        </p>
       </div>
-      <dl className="pong-score">
-        {(['hog', 'you'] as const).map((side) => (
-          <div key={side}>
-            <dt>
-              {t(`ride.table.${side}`)}
-              {!champ && server(score) === side && (
-                <span> · {t('ride.table.serving')}</span>
-              )}
-            </dt>
-            <dd>{score[side]}</dd>
-          </div>
-        ))}
-      </dl>
-      <button type="button" className="pong-go" onClick={press}>
-        {t(`ride.table.${action}`)}
-      </button>
-      <p className="pong-said" role="status">
-        {t(`ride.table.${said}`)}
-      </p>
-      <p className="pong-rating">
-        {t('ride.table.rating')}{' '}
-        <strong>{champ ? rating(BASE, champ === 'you') : BASE}</strong>
-      </p>
+      <div className="pong-app">
+        <p className="pong-brand">
+          PingPong<span>Page</span>
+          <small>{t('ride.table.live')}</small>
+        </p>
+        <dl className="pong-score">
+          {(['you', 'hog'] as const).map((side) => (
+            <div key={side} data-serving={!champ && server(score) === side}>
+              <dt>
+                {t(`ride.table.${side}`)}
+                {!champ && server(score) === side && (
+                  <span> · {t('ride.table.serving')}</span>
+                )}
+              </dt>
+              {/* La clave nueva repite el salto del número. */}
+              <dd key={score[side]}>{score[side]}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="pong-rule">{t(`ride.table.rule.${rule}`, { n: high })}</p>
+        <table className="pong-table">
+          <caption>{t('ride.table.standings')}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t('ride.table.player')}</th>
+              {COLS.map((col) => (
+                <th scope="col" key={col}>
+                  {t(`ride.table.cols.${col}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {standings(champ).map((r, i) => (
+              <tr key={r.name} data-me={r.name === 'you'}>
+                <th scope="row">
+                  <b>{i + 1}</b>
+                  {t(`ride.table.${r.name}`)}
+                  {r.name === 'you' && champ === 'you' && (
+                    <em>{t('ride.table.onfire')}</em>
+                  )}
+                </th>
+                {COLS.map((col) => (
+                  <td key={col}>{r[col]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="pong-rating">
+          {t('ride.table.rating')}{' '}
+          <strong style={{ color: champ ? BALL : undefined }}>
+            {champ ? rating(BASE, champ === 'you') : BASE}
+          </strong>
+        </p>
+        <p className="pong-note">{t('ride.table.demo')}</p>
+      </div>
     </section>
   );
 }

@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useMotionMode } from '@/shared/motion/MotionMode';
 import { ROUTES, type RideId } from './path';
 import type { Sale } from './RideCanvas';
-import { Signs } from './Signs';
 import { STOCK } from './stock';
 import './ride.css';
 
 const RideCanvas = lazy(() => import('./RideCanvas'));
+const Signs = lazy(() => import('./Signs').then((m) => ({ default: m.Signs })));
 // Los juegos se descargan cuando el visitante se acerca, no al abrir la página.
 const Shop = lazy(() => import('./Shop').then((m) => ({ default: m.Shop })));
 const PingPong = lazy(() =>
@@ -126,7 +126,11 @@ export function Ride({ id }: { id: RideId }) {
               </Suspense>
             )}
           </div>
-          {id !== 'contact' && <Signs id={id} ref={signs} />}
+          {id !== 'contact' && seen && (
+            <Suspense fallback={null}>
+              <Signs id={id} ref={signs} />
+            </Suspense>
+          )}
           {shop}
         </div>
       </section>

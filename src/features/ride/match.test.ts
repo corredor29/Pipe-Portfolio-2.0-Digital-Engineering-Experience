@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { point, rating, server, winner } from './match';
+import { point, rating, server, standings, winner } from './match';
 
 describe('reglas de PingPongPage', () => {
   it('gana el set quien llega a 11 con dos de ventaja', () => {
@@ -24,5 +24,18 @@ describe('reglas de PingPongPage', () => {
     expect(rating(1000, true)).toBe(1030);
     expect(rating(1000, false)).toBe(985);
     expect(rating(505, false)).toBe(500);
+  });
+});
+
+describe('tabla de la demo', () => {
+  const places = (result: Parameters<typeof standings>[0]) =>
+    standings(result).map((row) => row.name);
+  it('empieza contigo de tercero', () => {
+    expect(places(null)[2]).toBe('you');
+  });
+  it('te sube al primer puesto al ganar: 2 puntos y 1 al que pierde', () => {
+    const rows = standings('you');
+    expect(rows[0]).toMatchObject({ name: 'you', played: 4, pts: 6 });
+    expect(rows.find((r) => r.name === 'hog')).toMatchObject({ pts: 5 });
   });
 });

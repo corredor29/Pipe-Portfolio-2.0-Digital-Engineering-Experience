@@ -23,3 +23,57 @@ export function point(score: Score, side: Side): Score {
 export function rating(base: number, won: boolean): number {
   return Math.max(500, base + (won ? 30 : -15));
 }
+
+export interface Row {
+  name: Side | 'bug' | 'commit';
+  played: number;
+  won: number;
+  lost: number;
+  setsFor: number;
+  setsAgainst: number;
+  pts: number;
+}
+
+const row = (
+  name: Row['name'],
+  won: number,
+  setsFor: number,
+  against: number,
+) =>
+  ({
+    name,
+    played: 3,
+    won,
+    lost: 3 - won,
+    setsFor,
+    setsAgainst: against,
+    pts: 3 + won,
+  }) satisfies Row;
+/** Jugadores inventados para la demo. */
+const TABLE: readonly Row[] = [
+  row('bug', 2, 5, 3),
+  row('commit', 2, 4, 3),
+  row('you', 1, 3, 4),
+  row('hog', 1, 3, 5),
+];
+
+/** Todos contra todos, como en PingPongPage: 2 puntos por ganar y 1 por perder. */
+export function standings(champion: Side | null): Row[] {
+  return TABLE.map((player) => {
+    if (!champion || (player.name !== 'you' && player.name !== 'hog'))
+      return player;
+    const won = player.name === champion;
+    return {
+      ...player,
+      played: player.played + 1,
+      won: player.won + Number(won),
+      lost: player.lost + Number(!won),
+      setsFor: player.setsFor + Number(won),
+      setsAgainst: player.setsAgainst + Number(!won),
+      pts: player.pts + (won ? 2 : 1),
+    };
+  }).sort(
+    (a, b) =>
+      b.pts - a.pts || b.setsFor - b.setsAgainst - (a.setsFor - a.setsAgainst),
+  );
+}

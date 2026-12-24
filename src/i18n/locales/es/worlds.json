@@ -57,23 +57,46 @@
     "table": {
       "title": "Juega un set",
       "rules": "Reglas reales de PingPongPage: a 11 puntos, con dos de ventaja. Empieza 8 a 8.",
+      "how": "Mueve tu raqueta con el dedo, el mouse o las flechas. Empieza 8 a 8.",
       "you": "Tú",
       "hog": "Erizo",
+      "bug": "Bug",
+      "commit": "Commit",
       "serving": "saca",
       "serve": "Sacar",
-      "hit": "Golpear",
+      "playing": "En juego",
       "play": "Jugar un punto",
       "again": "Otro set",
-      "start": "Saca y golpea cuando la pelota brille.",
+      "start": "Saca y devuelve. Con el borde de la raqueta sale en ángulo.",
       "point": {
         "you": "Punto para ti.",
         "hog": "Punto para el erizo."
       },
       "set": {
-        "you": "Ganaste el set. Sumas 30 de rating.",
-        "hog": "El erizo gana el set. Restas 15 de rating."
+        "you": "Ganaste el set. Subes en la tabla.",
+        "hog": "El erizo gana el set."
       },
-      "rating": "Tu rating de torneo:"
+      "streak": "{{n}} golpes seguidos.",
+      "rating": "Tu rating de torneo:",
+      "live": "● Marcador en vivo",
+      "standings": "Tabla de posiciones",
+      "player": "Jugador",
+      "onfire": "⚡ EN RACHA",
+      "demo": "Demo con jugadores inventados. 2 puntos por victoria, 1 por derrota.",
+      "cols": {
+        "played": "PJ",
+        "won": "PG",
+        "lost": "PP",
+        "setsFor": "SF",
+        "setsAgainst": "SC",
+        "pts": "PTS"
+      },
+      "rule": {
+        "minimum": "Mín. 11 pts ({{n}}/11)",
+        "deuce": "Deuce (Empate 10+)",
+        "advantage": "Requiere ventaja de +2",
+        "done": "Set cerrado"
+      }
     },
     "agenda": {
       "title": "Pide una cita",

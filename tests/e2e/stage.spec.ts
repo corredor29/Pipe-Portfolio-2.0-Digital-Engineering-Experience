@@ -66,6 +66,29 @@ test.describe('with motion', () => {
       page.locator('.copy[data-on="true"]').getByRole('heading'),
     ).toHaveText('Kodetto.Ai');
   });
+
+  test('fits the whole demo on a short phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto('/');
+    await expect(page.locator('.stage')).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2.9));
+    await page.getByRole('button', { name: 'Aceptar cotización' }).click();
+    await expect(page.locator('.demo .end')).toBeInViewport({
+      ratio: 1,
+      timeout: 15_000,
+    });
+  });
+
+  test('jumps over the tour to the other projects', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.stage')).toBeVisible();
+    const skip = page.getByRole('link', { name: 'Ir a los demás proyectos' });
+    await expect(skip).toBeHidden();
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.6));
+    await skip.click();
+    await expect(page.locator('#jarvis')).toBeInViewport();
+    await expect(page.locator('.stage')).not.toBeInViewport();
+  });
 });
 
 test('shows the portrait before the code arrives, only on the cover', async ({

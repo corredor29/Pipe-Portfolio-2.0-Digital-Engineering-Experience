@@ -3,9 +3,27 @@ export interface Education {
   id: string;
   institution: string;
   qualification: Localized;
-  startDate: string | null;
-  endDate: string | null;
-  evidenceUrl: string | null;
+  period: string;
 }
-// Do not infer qualifications or dates from testimonials.
-export const education: readonly Education[] = [];
+// Tomado de la hoja de vida de Felipe (diciembre de 2026).
+export const education: readonly Education[] = [
+  {
+    id: 'campuslands',
+    institution: 'Campuslands',
+    qualification: {
+      es: 'Técnico en Desarrollo de Software Full Stack',
+      en: 'Technical program in Full Stack Software Development',
+    },
+    period: '2025–2026',
+  },
+  {
+    id: 'jorge-isaac',
+    institution: 'Colegio Jorge Isaac',
+    qualification: {
+      es: 'Bachiller académico con énfasis en contabilidad',
+      en: 'High school diploma with a focus on accounting',
+    },
+    period: '2024',
+  },
+];
+export { EducationList } from './EducationList';

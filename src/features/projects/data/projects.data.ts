@@ -290,8 +290,8 @@ export const projects: readonly Project[] = [
       en: 'If your dentist is not free, the schedule assigns another one who is.',
     },
     role: {
-      es: 'En equipo. Hice las citas, el odontograma y gran parte del bot.',
-      en: 'Team project. I built the appointments, the dental chart and much of the bot.',
+      es: 'Lideré el proyecto, en equipo. Hice las citas, el odontograma y gran parte del bot.',
+      en: 'I led this team project and built the appointments, the dental chart and much of the bot.',
     },
     architecture: {
       es: 'Frontend React y backend .NET con EF Core y proveedor Oracle.',

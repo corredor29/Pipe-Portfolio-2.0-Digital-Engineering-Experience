@@ -40,6 +40,31 @@ main:has(.page, .contact-section) {
   margin: 0 0 0.6em;
   font-size: clamp(1.25rem, 1.7vw, 1.625rem);
 }
+.record {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.record li {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2.5fr;
+  gap: 0.5rem 3rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid #ffffff2e;
+}
+.page .record h3 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+.record p {
+  max-width: 60ch;
+  margin: 0;
+  color: #c3d0db;
+}
+.record .record-role {
+  color: #eff2f5;
+  font-weight: 600;
+}
 .page .skills-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
@@ -98,6 +123,9 @@ main:has(.page, .contact-section) {
   min-height: 2.75rem;
 }
 @media (max-width: 860px) {
+  .record li {
+    grid-template-columns: 1fr;
+  }
   .testimonials {
     columns: 1;
   }

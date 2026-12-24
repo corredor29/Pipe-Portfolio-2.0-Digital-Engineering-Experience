@@ -75,3 +75,14 @@ test('books an appointment with the NexusOdonto rule', async ({ page }) => {
   await slot('15:00').click();
   await expect(result).toContainText('No hay odontólogos disponibles');
 });
+
+test('ends the pipe right before the contact form', async ({ page }) => {
+  await page.goto('/');
+  const end = page.locator('.ride-contact');
+  await expect(end).toBeAttached();
+  expect(
+    await end.evaluate((el) =>
+      el.nextElementSibling?.classList.contains('contact-section'),
+    ),
+  ).toBe(true);
+});

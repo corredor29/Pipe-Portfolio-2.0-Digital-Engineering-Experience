@@ -89,6 +89,7 @@
       "error": "No se pudo cargar .NET. Intenta de nuevo.",
       "see": "Ver la regla del horario",
       "source": "Horario y almuerzo: AvailabilityRules.cs de NexusOdonto, sin cambios. El reparto sigue su AppointmentService."
-    }
+    },
+    "end": "La tubería llega a contacto"
   }
 }

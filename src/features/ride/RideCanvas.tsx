@@ -79,7 +79,11 @@ export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
 
       // La cámara sigue al erizo y se queda quieta al llegar a la tienda.
       const rest = route.stop.y + 38 * shopSize - h * (tall ? 0.36 : 0.7);
-      const camera = lerp(spot.y - h * 0.5, rest, smooth(spot.shop));
+      // Al final la cámara se frena para dejar el suelo abajo.
+      const camera =
+        id === 'contact'
+          ? Math.min(spot.y - h * 0.5, route.stop.y - h * 0.82)
+          : lerp(spot.y - h * 0.5, rest, smooth(spot.shop));
 
       const speed = (spot.dist - travelled) / dt;
       travelled = spot.dist;
@@ -172,6 +176,10 @@ export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
       tube(c, route, inside ? spot : null);
       if (id === 'smart')
         store(c, route, counter, shopSize, left.current, light);
+      if (id === 'contact') {
+        c.fillStyle = PALETTE.contact.rim;
+        c.fillRect(0, route.stop.y + 36 * size, w, 6);
+      }
       hedgehog(c, hog, grown);
       flanges(c, route, spot.dist);
       if (!spot.roll && id === 'smart' && spot.shop === 1)
@@ -180,6 +188,8 @@ export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
           { x: route.stop.x, y: route.stop.y + 34 * shopSize },
           since / 0.4,
         );
+      // Llegó: saluda con su </>.
+      if (id === 'contact' && s >= arrive - 0.05) mark = 1;
       if (mark > 0)
         codeMark(c, hog.x + 30 * grown, hog.y - 62 * grown, mark * grown);
       if (box) laptop(c, box.x, box.y, box.size, box.turn);

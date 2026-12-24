@@ -40,3 +40,18 @@ describe('ride', () => {
     expect(spots.some((spot) => !spot.roll)).toBe(true);
   });
 });
+
+describe('tramo final', () => {
+  it('saca al erizo de la tubería y lo deja de pie antes del formulario', () => {
+    for (const [w, h] of [
+      [1440, 900],
+      [390, 844],
+    ] as const) {
+      const route = routeFor('contact', w, h);
+      const end = spotAt(route, ROUTES.contact.arrive);
+      expect(end).toMatchObject({ x: route.stop.x, y: route.stop.y });
+      expect(end.roll).toBe(false);
+      expect(route.tube).toBeLessThan(route.points.length);
+    }
+  });
+});

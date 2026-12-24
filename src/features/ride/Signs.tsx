@@ -7,7 +7,10 @@ import { TECH } from '@/shared/components/tech/tech.data';
 import type { RideId } from './path';
 
 /** Altura de cada letrero, en pantallas, y lado libre de la tubería. */
-const PLACES: Record<RideId, readonly [number, 'left' | 'right'][]> = {
+const PLACES: Record<
+  Exclude<RideId, 'contact'>,
+  readonly [number, 'left' | 'right'][]
+> = {
   smart: [
     [0.02, 'left'],
     [0.98, 'right'],
@@ -40,7 +43,13 @@ interface Card {
 }
 
 /** Lo que se cuenta de Felipe mientras el erizo avanza. */
-export function Signs({ id, ref }: { id: RideId; ref: Ref<HTMLDivElement> }) {
+export function Signs({
+  id,
+  ref,
+}: {
+  id: Exclude<RideId, 'contact'>;
+  ref: Ref<HTMLDivElement>;
+}) {
   const { t, i18n } = useTranslation('worlds');
   const language = i18n.resolvedLanguage === 'en' ? 'en' : 'es';
   const cards: Card[] =

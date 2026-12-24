@@ -82,7 +82,13 @@ export function Ride({ id }: { id: RideId }) {
       <section
         className={`ride ride-${id}`}
         ref={box}
-        aria-label={t(id === 'smart' ? 'ride.label' : 'ride.about')}
+        aria-label={t(
+          id === 'smart'
+            ? 'ride.label'
+            : id === 'contact'
+              ? 'ride.end'
+              : 'ride.about',
+        )}
         style={{ height: `${(ROUTES[id].screens + 1) * 100}vh` }}
       >
         <div className="ride-stage">
@@ -99,7 +105,7 @@ export function Ride({ id }: { id: RideId }) {
               </Suspense>
             )}
           </div>
-          <Signs id={id} ref={signs} />
+          {id !== 'contact' && <Signs id={id} ref={signs} />}
           {shop}
         </div>
       </section>

@@ -1,4 +1,4 @@
-export type RideId = 'smart' | 'nexus' | 'pingpong';
+export type RideId = 'smart' | 'nexus' | 'pingpong' | 'contact';
 export interface Point {
   x: number;
   y: number;
@@ -9,8 +9,11 @@ export const ROUTES: Record<RideId, { screens: number; arrive: number }> = {
   smart: { screens: 4, arrive: 2.9 },
   nexus: { screens: 2.6, arrive: 3.2 },
   pingpong: { screens: 2.6, arrive: 3.2 },
+  contact: { screens: 0.8, arrive: 0.9 },
 };
 const START = -0.6;
+/** Tramos en los que la tubería acaba y el erizo se queda de pie. */
+const lands = (id: RideId) => id === 'smart' || id === 'contact';
 
 export interface Route {
   id: RideId;
@@ -34,6 +37,14 @@ const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 function corners(id: RideId, tall: boolean): [number, number][] {
   const l = tall ? 0.13 : 0.14;
   const r = 1 - l;
+  // El final: baja por el centro y el erizo sale junto al formulario.
+  if (id === 'contact')
+    return [
+      [r, -1.2],
+      [r, 0.4],
+      [0.5, 0.4],
+      [0.5, 1.6],
+    ];
   if (id !== 'smart')
     return [
       [l, -1.2],
@@ -84,7 +95,7 @@ export function routeFor(id: RideId, w: number, h: number): Route {
   }
   const stop = v.at(-1)!;
   let tube = points.length + 1;
-  if (id === 'smart') {
+  if (lands(id)) {
     points.push({ x: stop.x, y: stop.y - h * 0.45 });
     tube = points.length;
   }
@@ -134,7 +145,7 @@ export function spotAt(route: Route, s: number): Spot {
   );
   const dx = b.x - a.x;
   const dy = b.y - a.y;
-  const landed = id === 'smart' && t === 1;
+  const landed = lands(id) && t === 1;
   return {
     x: landed ? stop.x : a.x + dx * k,
     y: landed ? stop.y : a.y + dy * k,

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { HomeStage } from '@/features/home';
 import { Minis, Worlds } from '@/features/projects';
 import { ContactSection } from '@/features/contact';
+import { Ride } from '@/features/ride';
 import { useAfterFirstPaint } from '@/shared/hooks/useAfterFirstPaint';
 import { SEO } from '@/shared/components/seo/SEO';
 import { env } from '@/app/config/env.config';
@@ -23,6 +24,8 @@ export default function HomePage() {
         <>
           <Worlds />
           <Minis />
+          {/* La tubería termina en el formulario. */}
+          <Ride id="contact" />
           <ContactSection heading="h2" accessKey={env.web3formsAccessKey} />
         </>
       )}

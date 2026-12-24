@@ -89,6 +89,7 @@
       "error": ".NET could not load. Try again.",
       "see": "See the schedule rule",
       "source": "Hours and lunch: NexusOdonto’s AvailabilityRules.cs, unchanged. Assignment follows its AppointmentService."
-    }
+    },
+    "end": "The pipe reaches contact"
   }
 }

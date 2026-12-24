@@ -10,6 +10,12 @@ export const PALETTE: Record<
   RideId,
   { bg: [string, string, string]; rim: string; wall: string; shine: string }
 > = {
+  contact: {
+    bg: ['#0e0b1d', '#1b1240', '#0e1318'],
+    rim: '#8b55f0',
+    wall: '#35226e',
+    shine: '#4c36a3',
+  },
   smart: {
     bg: ['#0e0b1d', '#21143f', '#0f1923'],
     rim: '#8b55f0',

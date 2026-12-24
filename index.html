@@ -12,9 +12,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B0D10" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      /* Pantalla de carga: el logo es una tubería que se llena con el avance real. */
+      @property --hole {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+      }
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at var(--x, 50%) var(--y, 50%),
+          transparent var(--hole),
+          #8b5cf6 calc(var(--hole) + 1px) calc(var(--hole) * 1.12),
+          #0e1318 calc(var(--hole) * 1.12 + 1px)
+        );
+      }
+      #loader svg {
+        width: min(64vw, 34rem);
+        overflow: visible;
+        fill: none;
+        stroke-width: 11;
+        stroke-linejoin: round;
+        transition: opacity 0.2s;
+      }
+      #loader .empty {
+        stroke: #26323d;
+        fill: #26323d;
+      }
+      #loader .full {
+        stroke: #dcebf8;
+        stroke-dasharray: 1 2;
+        stroke-dashoffset: 1;
+      }
+      #loader rect {
+        stroke: none;
+        transition: fill 0.2s;
+      }
+      #loader rect.on {
+        fill: #dcebf8;
+      }
+      #loader circle {
+        fill: #8b5cf6;
+        transform: translateY(-100vh);
+      }
+      #loader.drop circle {
+        transform: none;
+        transition: transform 0.42s cubic-bezier(0.5, 0, 0.9, 0.6);
+      }
+      #loader.open {
+        --hole: 150vmax;
+        transition: --hole 0.75s cubic-bezier(0.6, 0, 0.3, 1);
+      }
+      #loader.open svg {
+        opacity: 0;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="loader" aria-hidden="true" hidden>
+      <svg viewBox="0 -17 187 87">
+        <g class="empty" fill-opacity="0">
+          <path d="M12,66 V28 A18,18 0 1 1 30,46 H12" />
+          <path d="M68,10 V34 Q68,46 80,46 H92" />
+          <path d="M92,66 V28 A18,18 0 1 1 110,46 H92" />
+          <path d="M144,28 H180 A18,18 0 1 0 174,41" />
+        </g>
+        <g class="empty">
+          <rect x="1" y="62" width="22" height="7" rx="1.5" />
+          <rect x="57" y="7" width="22" height="7" rx="1.5" />
+          <rect x="81" y="62" width="22" height="7" rx="1.5" />
+        </g>
+        <path
+          class="full"
+          pathLength="1"
+          d="M12,66 V28 A18,18 0 1 1 30,46 H12"
+        />
+        <path class="full" pathLength="1" d="M68,10 V34 Q68,46 80,46 H92" />
+        <path
+          class="full"
+          pathLength="1"
+          d="M92,66 V28 A18,18 0 1 1 110,46 H92"
+        />
+        <path
+          class="full"
+          pathLength="1"
+          d="M144,28 H180 A18,18 0 1 0 174,41"
+        />
+        <circle cx="68" cy="-7.5" r="7.5" />
+      </svg>
+    </div>
+    <script>
+      (() => {
+        const el = document.getElementById('loader');
+        let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+          const choice = localStorage.getItem('portfolio-motion');
+          if (choice) still = choice === 'off';
+        } catch {
+          /* Sin almacenamiento, vale lo que diga el sistema. */
+        }
+        const [entry] = performance.getEntriesByType('navigation');
+        if (still || entry?.type === 'back_forward') return el.remove();
+        el.hidden = false;
+        const letters = [...el.querySelectorAll('.full')];
+        const feet = [...el.querySelectorAll('rect')];
+        const root = document.getElementById('root');
+        const start = performance.now();
+        let fonts = false;
+        let loaded = false;
+        let shown = 0;
+        let last = start;
+        document.fonts.ready.then(() => (fonts = true));
+        addEventListener('load', () => (loaded = true));
+        const leave = () => {
+          el.classList.add('drop');
+          setTimeout(() => {
+            const dot = el.querySelector('circle').getBoundingClientRect();
+            el.style.setProperty('--x', `${dot.x + dot.width / 2}px`);
+            el.style.setProperty('--y', `${dot.y + dot.height / 2}px`);
+            el.classList.add('open');
+            setTimeout(() => {
+              el.remove();
+              dispatchEvent(new Event('loader:gone'));
+            }, 780);
+          }, 430);
+        };
+        const step = (now) => {
+          const late = now - start > 3500;
+          const ready = root.childElementCount > 0;
+          // Página recibida, código en marcha, letras y fotos listas.
+          const done = [ready, fonts, loaded].filter(Boolean).length;
+          const goal = late ? 1 : ready ? 0.4 + done * 0.2 : 0.3;
+          // Nunca más de una letra cada 220 ms: así se alcanza a ver.
+          shown = Math.min(goal, shown + Math.min(now - last, 50) / 880);
+          last = now;
+          letters.forEach((path, i) => {
+            const part = Math.min(1, Math.max(0, shown * 4 - i));
+            path.style.strokeDashoffset = 1 - part;
+            feet[i]?.classList.toggle('on', part > 0);
+          });
+          if (shown >= 1) leave();
+          else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

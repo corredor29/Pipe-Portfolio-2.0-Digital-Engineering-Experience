@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { afterLoader } from '@/shared/lib/loader';
 import { useMotionMode } from '@/shared/motion/MotionMode';
 import { Demo, type DemoRun } from './Demo';
 import { HeroFoot } from './HeroFoot';
@@ -42,7 +43,8 @@ class SceneBoundary extends Component<
     return this.state.failed ? null : this.props.children;
   }
 }
-// El 3D espera a que la página termine de cargar y haya un momento libre.
+// El 3D espera a que se abra la pantalla de carga y haya un momento libre:
+// preparar la escena ocupa el equipo y cortaría la animación.
 function useIdleAfterLoad(): boolean {
   const [idle, setIdle] = useState(false);
   useEffect(() => {
@@ -55,10 +57,15 @@ function useIdleAfterLoad(): boolean {
         });
       else timer = setTimeout(() => setIdle(true), 200);
     };
-    if (document.readyState === 'complete') ready();
-    else window.addEventListener('load', ready, { once: true });
+    let cancel = () => {};
+    const loaded = () => {
+      cancel = afterLoader(ready);
+    };
+    if (document.readyState === 'complete') loaded();
+    else window.addEventListener('load', loaded, { once: true });
     return () => {
-      window.removeEventListener('load', ready);
+      window.removeEventListener('load', loaded);
+      cancel();
       clearTimeout(timer);
       if (request !== undefined) window.cancelIdleCallback(request);
     };

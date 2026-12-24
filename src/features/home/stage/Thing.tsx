@@ -55,7 +55,8 @@ export type Art =
   | 'tareas'
   | 'pagina'
   | 'bot'
-  | 'camion';
+  | 'camion'
+  | 'sobre';
 const ART: Record<Art, ReactNode> = {
   // Backend y pantalla: el servidor alimenta la interfaz por una tubería.
   sistema: (
@@ -336,6 +337,26 @@ const ART: Record<Art, ReactNode> = {
         className="t-plane"
         d="M188,24 L74,114 L82,162 L98,130 Z"
         fill={BLUE}
+      />
+    </>
+  ),
+  // El sobre de Zentra, con el billete asomado.
+  sobre: (
+    <>
+      <rect x="34" y="34" width="132" height="90" rx="8" fill="#b9f27c" />
+      <text
+        x="100"
+        y="84"
+        fontSize="52"
+        fill={INK}
+        stroke="none"
+        textAnchor="middle"
+      >
+        $
+      </text>
+      <path
+        d="M12,84 L100,122 L188,84 V166 Q188,178 176,178 H24 Q12,178 12,166 Z"
+        fill="#4c5bff"
       />
     </>
   ),

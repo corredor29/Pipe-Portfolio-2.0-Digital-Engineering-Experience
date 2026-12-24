@@ -62,4 +62,10 @@ describe('World', () => {
       ).toBeInTheDocument();
     },
   );
+  it('downloads the Zentra app instead of opening another tab', () => {
+    show('zentra');
+    const link = screen.getByRole('link', { name: 'Descargar APK' });
+    expect(link).toHaveAttribute('download');
+    expect(link).not.toHaveAttribute('target');
+  });
 });

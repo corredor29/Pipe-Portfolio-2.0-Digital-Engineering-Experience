@@ -15,8 +15,10 @@ export function ProjectLinks({
       key={url}
       className={className}
       href={url}
-      target="_blank"
-      rel="noreferrer"
+      // Un archivo propio se descarga; lo demás se abre en otra pestaña.
+      {...(url.startsWith('/')
+        ? { download: true }
+        : { target: '_blank', rel: 'noreferrer' })}
       aria-label={
         url.includes('github.com')
           ? t('github', { label: tr(label), name: tr(project.name) })

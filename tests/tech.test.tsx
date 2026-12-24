@@ -7,9 +7,9 @@ import { Pile } from '@/shared/components/tech/Pile';
 import { TECH } from '@/shared/components/tech/tech.data';
 const names = TECH.map((tech) => tech.name);
 describe('Technology pile', () => {
-  it('lists 24 distinct technologies and leaves PHP out', () => {
-    expect(new Set(names).size).toBe(24);
-    expect(names).toHaveLength(24);
+  it('lists 27 distinct technologies and leaves PHP out', () => {
+    expect(new Set(names).size).toBe(27);
+    expect(names).toHaveLength(27);
     expect(names).not.toContain('PHP');
   });
   it('covers every technology used by the large projects', () => {
@@ -22,7 +22,7 @@ describe('Technology pile', () => {
     const { container } = render(
       <Pile lit={['Oracle']} active still onPick={() => {}} />,
     );
-    expect(container.querySelectorAll('.ball')).toHaveLength(24);
+    expect(container.querySelectorAll('.ball')).toHaveLength(27);
     expect(container.querySelector('[data-name="Oracle"]')).toHaveClass('on');
     expect(frame).not.toHaveBeenCalled();
   });

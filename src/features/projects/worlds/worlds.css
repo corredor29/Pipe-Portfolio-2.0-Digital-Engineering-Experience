@@ -382,37 +382,34 @@
   border-radius: 99px;
 }
 
-/* Zentra: negro, menta y Geist, siempre en el teléfono. */
+/* Zentra: azul noche y sobres de colores; el billete verde es lo que queda. */
 .w-zentra,
 :root[data-world='zentra'] .pipe-navbar {
-  --w-bg: #0a0a0b;
-  --w-fg: #ededed;
-  --w-main: #7cffb2;
-  --w-on: #0a0a0b;
-  --w-panel: #141416;
+  --w-bg: #1b1f4b;
+  --w-fg: #fff;
+  --w-main: #b9f27c;
+  --w-on: #1d3a05;
+  --w-panel: #272c66;
   --w-line: #ffffff24;
-  --w-font: 'Geist Variable', sans-serif;
+  --w-font: 'Figtree Variable', sans-serif;
   --w-radius: 14px;
 }
 .w-zentra .w-title {
   font-size: clamp(4.5rem, 15vw, 17rem);
-  font-weight: 600;
-  letter-spacing: -0.075em;
-  line-height: 0.82;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
 }
 .w-zentra .w-title i {
   font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 1.5px #8a8a93;
+  color: #b9f27c;
 }
 .w-zentra figcaption {
-  font:
-    500 0.95rem 'Geist Mono Variable',
-    monospace;
-  color: #a5a5ad;
+  font-weight: 600;
+  color: #bcc1ec;
 }
 .w-zentra .w-fact {
-  color: #7cffb2;
+  color: #b9f27c;
 }
 
 /* AutoTaller: claro, índigo a violeta. */

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
 import { findProject, projects, projectsByTier } from '../data/projects.data';
 describe('Project catalogue', () => {
   it('lists the 20 projects in the approved order', () => {
@@ -69,6 +70,13 @@ describe('Project catalogue', () => {
   it('explains the architecture only where it was verified', () => {
     expect(
       projects.filter((project) => project.architecture).map((p) => p.id),
-    ).toEqual(['kodetto', 'smart', 'nexus', 'auto', 'vuelos']);
+    ).toEqual(['kodetto', 'smart', 'nexus', 'zentra', 'auto', 'vuelos']);
+  });
+  it('offers the Zentra app as a file that exists', () => {
+    const apk = findProject('zentra')?.links.find(({ url }) =>
+      url.endsWith('.apk'),
+    );
+    expect(apk?.url).toMatch(/^\/descargas\//);
+    expect(existsSync(`public${apk?.url}`)).toBe(true);
   });
 });

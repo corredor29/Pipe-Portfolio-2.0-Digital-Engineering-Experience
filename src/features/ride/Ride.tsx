@@ -4,6 +4,7 @@ import { useMotionMode } from '@/shared/motion/MotionMode';
 import { ROUTES, type RideId } from './path';
 import type { Sale } from './RideCanvas';
 import { Signs } from './Signs';
+import { PingPong } from './PingPong';
 import { STOCK, Shop } from './Shop';
 import './ride.css';
 
@@ -55,7 +56,8 @@ export function Ride({ id }: { id: RideId }) {
       if (dataset.world === id) delete dataset.world;
     };
   }, [id, still]);
-  if (still && id !== 'smart') return null;
+  const table = id === 'pingpong' && <PingPong still={still} />;
+  if (still && id !== 'smart') return table || null;
   const shop = id === 'smart' && (
     <Shop
       on={still || open}
@@ -72,29 +74,32 @@ export function Ride({ id }: { id: RideId }) {
       </section>
     );
   return (
-    <section
-      className={`ride ride-${id}`}
-      ref={box}
-      aria-label={t(id === 'smart' ? 'ride.label' : 'ride.about')}
-      style={{ height: `${(ROUTES[id].screens + 1) * 100}vh` }}
-    >
-      <div className="ride-stage">
-        <div className="ride-canvas" aria-hidden="true">
-          {near && (
-            <Suspense fallback={null}>
-              <RideCanvas
-                id={id}
-                scroll={scroll}
-                sale={sale}
-                stock={stock}
-                layer={signs}
-              />
-            </Suspense>
-          )}
+    <>
+      <section
+        className={`ride ride-${id}`}
+        ref={box}
+        aria-label={t(id === 'smart' ? 'ride.label' : 'ride.about')}
+        style={{ height: `${(ROUTES[id].screens + 1) * 100}vh` }}
+      >
+        <div className="ride-stage">
+          <div className="ride-canvas" aria-hidden="true">
+            {near && (
+              <Suspense fallback={null}>
+                <RideCanvas
+                  id={id}
+                  scroll={scroll}
+                  sale={sale}
+                  stock={stock}
+                  layer={signs}
+                />
+              </Suspense>
+            )}
+          </div>
+          <Signs id={id} ref={signs} />
+          {shop}
         </div>
-        <Signs id={id} ref={signs} />
-        {shop}
-      </div>
-    </section>
+      </section>
+      {table}
+    </>
   );
 }

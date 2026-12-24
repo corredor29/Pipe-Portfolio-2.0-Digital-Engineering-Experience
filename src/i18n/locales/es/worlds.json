@@ -53,6 +53,27 @@
       "data": "Bases de datos",
       "web": "Web",
       "ai": "IA y automatización"
+    },
+    "table": {
+      "title": "Juega un set",
+      "rules": "Reglas reales de PingPongPage: a 11 puntos, con dos de ventaja. Empieza 8 a 8.",
+      "you": "Tú",
+      "hog": "Erizo",
+      "serving": "saca",
+      "serve": "Sacar",
+      "hit": "Golpear",
+      "play": "Jugar un punto",
+      "again": "Otro set",
+      "start": "Saca y golpea cuando la pelota brille.",
+      "point": {
+        "you": "Punto para ti.",
+        "hog": "Punto para el erizo."
+      },
+      "set": {
+        "you": "Ganaste el set. Sumas 30 de rating.",
+        "hog": "El erizo gana el set. Restas 15 de rating."
+      },
+      "rating": "Tu rating de torneo:"
     }
   }
 }

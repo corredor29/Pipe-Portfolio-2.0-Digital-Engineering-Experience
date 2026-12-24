@@ -54,3 +54,10 @@ test.describe('without motion', () => {
     await buyAll(page);
   });
 });
+
+test('plays a point of ping pong with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Jugar un punto' }).click();
+  await expect(page.getByText(/Punto para (ti|el erizo)\./)).toBeVisible();
+});

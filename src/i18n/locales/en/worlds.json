@@ -53,6 +53,27 @@
       "data": "Databases",
       "web": "Web",
       "ai": "AI and automation"
+    },
+    "table": {
+      "title": "Play a set",
+      "rules": "Real PingPongPage rules: first to 11, win by two. It starts at 8 all.",
+      "you": "You",
+      "hog": "Hedgehog",
+      "serving": "serving",
+      "serve": "Serve",
+      "hit": "Hit",
+      "play": "Play a point",
+      "again": "Another set",
+      "start": "Serve, then hit when the ball glows.",
+      "point": {
+        "you": "Your point.",
+        "hog": "Point for the hedgehog."
+      },
+      "set": {
+        "you": "You win the set. Rating up 30.",
+        "hog": "The hedgehog wins the set. Rating down 15."
+      },
+      "rating": "Your tournament rating:"
     }
   }
 }

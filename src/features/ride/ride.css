@@ -320,3 +320,93 @@
     font-size: 0.6875rem;
   }
 }
+
+/* La mesa de PingPongPage: noche, mesa celeste y pelota naranja. */
+.pong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 5rem 1.25rem;
+  background: #0f1226;
+  color: #f4f1ff;
+  text-align: center;
+}
+.pong h2 {
+  font-size: min(clamp(2rem, 4vw, 3.5rem), 9vw);
+  font-weight: 800;
+}
+.pong-court {
+  position: relative;
+  width: min(100%, 48rem);
+  height: 9rem;
+  margin-top: 3rem;
+  border-top: 0.375rem solid #f4f1ff;
+  border-radius: 0.5rem;
+  background: #2b8fd6;
+}
+.pong-court > * {
+  position: absolute;
+}
+.pong-hog {
+  bottom: 100%;
+  left: -0.5rem;
+  width: 6rem;
+}
+.pong-net {
+  bottom: 100%;
+  left: 50%;
+  width: 0.375rem;
+  height: 2.5rem;
+  background: #f4f1ff;
+}
+.pong-ball {
+  top: -1.5rem;
+  left: 8%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #f97316;
+  opacity: 0;
+}
+.pong-ball[data-on='true'] {
+  opacity: 1;
+}
+.pong-ball[data-ready='true'] {
+  box-shadow: 0 0 0 0.5rem rgb(249 115 22 / 35%);
+}
+.pong-paddle {
+  right: 3%;
+  bottom: calc(100% - 0.5rem);
+  width: 1.25rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+  background: #ff4655;
+}
+.pong-score {
+  display: flex;
+  gap: 4rem;
+}
+.pong-score dd {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.pong-go {
+  min-width: 14rem;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  background: #f97316;
+  color: #1a0d02;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pong-said {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+.pong-rating strong {
+  font-size: 1.5rem;
+}

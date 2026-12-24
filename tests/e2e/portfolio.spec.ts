@@ -210,3 +210,15 @@ test('opens a small project with the keyboard', async ({ page }) => {
   await expect(button).toBeInViewport();
   await expect(page.locator('.mini:not([hidden])')).toHaveCount(1);
 });
+
+test('serves each project with its own link preview', async ({
+  page,
+  request,
+}) => {
+  const html = await (await request.get('/proyectos/smartinventory')).text();
+  expect(html).toContain('/share/smartinventory.jpg');
+  await page.goto('/proyectos/smartinventory');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+});

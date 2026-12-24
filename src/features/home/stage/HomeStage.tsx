@@ -144,6 +144,7 @@ function MovingStage({ onFail }: { onFail(): void }) {
     demo.current = run;
   }, []);
   const current = /^l\d$/.test(stage) ? Number(stage[1]) : -1;
+  const touring = stage === 'intro' || stage === 'open' || current >= 0;
   // Lo que ya pasó sale hacia arriba; lo que falta espera abajo.
   const copy = (at: Stage) => ({
     className: 'copy',
@@ -218,6 +219,9 @@ function MovingStage({ onFail }: { onFail(): void }) {
             </button>
           ))}
         </div>
+        <a className="skip-tour" href="#proyectos" {...show(touring)}>
+          {t('skipTour')}
+        </a>
       </div>
     </div>
   );

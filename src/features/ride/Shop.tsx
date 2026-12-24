@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import source from '../../../dotnet/StockQuantity.cs?raw';
 import type { Sale } from './RideCanvas';
 import { rules } from './rules';
+import { STOCK } from './stock';
 
-export const STOCK = 2;
 const lines = source.replace(/\r/g, '').split('\n');
 const from = lines.findIndex((line) => line.includes('StockQuantity Decrease'));
 const CODE = lines.slice(from, from + 8).map((line) => line.slice(8));

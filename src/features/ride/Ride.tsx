@@ -4,12 +4,18 @@ import { useMotionMode } from '@/shared/motion/MotionMode';
 import { ROUTES, type RideId } from './path';
 import type { Sale } from './RideCanvas';
 import { Signs } from './Signs';
-import { PingPong } from './PingPong';
-import { Agenda } from './Agenda';
-import { STOCK, Shop } from './Shop';
+import { STOCK } from './stock';
 import './ride.css';
 
 const RideCanvas = lazy(() => import('./RideCanvas'));
+// Los juegos se descargan cuando el visitante se acerca, no al abrir la página.
+const Shop = lazy(() => import('./Shop').then((m) => ({ default: m.Shop })));
+const PingPong = lazy(() =>
+  import('./PingPong').then((m) => ({ default: m.PingPong })),
+);
+const Agenda = lazy(() =>
+  import('./Agenda').then((m) => ({ default: m.Agenda })),
+);
 /** Pantalla en la que se abre la tienda. */
 const OPEN = ROUTES.smart.arrive - 0.15;
 
@@ -22,6 +28,8 @@ export function Ride({ id }: { id: RideId }) {
   const scroll = useRef(-1);
   const sale = useRef<Sale | null>(null);
   const [near, setNear] = useState(false);
+  // Una vez cerca, el juego se queda montado y conserva su marcador.
+  const [seen, setSeen] = useState(false);
   const [open, setOpen] = useState(false);
   const [stock, setStock] = useState(STOCK);
   useEffect(() => {
@@ -34,7 +42,10 @@ export function Ride({ id }: { id: RideId }) {
     };
     // El lienzo solo existe cerca de la pantalla: nunca hay varios a la vez.
     const close = new IntersectionObserver(
-      ([entry]) => setNear(!!entry?.isIntersecting),
+      ([entry]) => {
+        setNear(!!entry?.isIntersecting);
+        if (entry?.isIntersecting) setSeen(true);
+      },
       { rootMargin: '60% 0px' },
     );
     const under = new IntersectionObserver(
@@ -57,19 +68,29 @@ export function Ride({ id }: { id: RideId }) {
       if (dataset.world === id) delete dataset.world;
     };
   }, [id, still]);
-  // Lo que se juega al final de la tubería.
-  const table =
-    (id === 'nexus' && <Agenda />) ||
-    (id === 'pingpong' && <PingPong still={still} />);
+  const load = still || seen;
+  // Lo que se juega al final de la tubería. Su sitio está reservado desde el
+  // principio: al aparecer no empuja lo que viene después.
+  const table = (id === 'nexus' || id === 'pingpong') && (
+    <div className="ride-game">
+      {load && (
+        <Suspense fallback={null}>
+          {id === 'nexus' ? <Agenda /> : <PingPong still={still} />}
+        </Suspense>
+      )}
+    </div>
+  );
   if (still && id !== 'smart') return table || null;
-  const shop = id === 'smart' && (
-    <Shop
-      on={still || open}
-      still={still}
-      stock={stock}
-      setStock={setStock}
-      sale={sale}
-    />
+  const shop = load && id === 'smart' && (
+    <Suspense fallback={null}>
+      <Shop
+        on={still || open}
+        still={still}
+        stock={stock}
+        setStock={setStock}
+        sale={sale}
+      />
+    </Suspense>
   );
   if (still)
     return (

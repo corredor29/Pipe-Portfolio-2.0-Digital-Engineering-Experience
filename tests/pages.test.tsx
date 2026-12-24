@@ -81,10 +81,20 @@ describe('Personal pages', () => {
       open(path);
       await screen.findByRole('heading', { level: 1 });
       expect(document.body.textContent).not.toMatch(/pendiente de docu/i);
-      expect(screen.queryByText('Experiencia')).toBeNull();
-      expect(screen.queryByText('Formación')).toBeNull();
     },
   );
+  it('shows the experience and education of the resume', async () => {
+    open('/sobre-mi');
+    await title('Sobre mí');
+    const work = screen.getByRole('region', { name: 'Experiencia' });
+    expect(within(work).getAllByRole('listitem')).toHaveLength(3);
+    expect(
+      within(work).getByRole('link', { name: 'NexusOdonto' }),
+    ).toHaveAttribute('href', '/proyectos/nexusodonto');
+    const studies = screen.getByRole('region', { name: 'Formación' });
+    expect(studies).toHaveTextContent('Campuslands');
+    expect(studies).toHaveTextContent('2025–2026');
+  });
   it('shows seven recommendations with name and text, without photos', async () => {
     open('/sobre-mi');
     await title('Sobre mí');

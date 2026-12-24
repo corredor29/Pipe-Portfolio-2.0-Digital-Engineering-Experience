@@ -1,6 +1,7 @@
 {
   "title": "Felipe Corredor. Beyond Code",
   "portrait": "Felipe Corredor with the Kodetto mascot on his shoulder",
+  "role": "Full Stack Developer: .NET and React",
   "work": "See my work",
   "skipTour": "Go to the other projects",
   "resume": "Download CV",
@@ -14,7 +15,7 @@
     "kodetto": "I'm building Kodetto.Ai. The hedgehog on my shoulder is its mascot.",
     "idiomas": "I speak Spanish and English. With databases, SQL.",
     "inventario": "I gave an inventory an AI assistant: SmartInventory.",
-    "ciudad": "I live in Bucaramanga, Colombia, and work remotely.",
+    "ciudad": "I live in Floridablanca, Colombia, and work remotely.",
     "juego": "Attacking ping pong, RPGs and cumbia. None of this is needed there.",
     "taller": "I built AutoTaller Manager with it, for auto repair shops.",
     "torneo": "PingPongPage: table tennis tournaments with live video.",

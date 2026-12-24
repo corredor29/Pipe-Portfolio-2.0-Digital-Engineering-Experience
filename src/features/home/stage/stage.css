@@ -855,3 +855,19 @@
     display: none;
   }
 }
+.hello .role {
+  width: max-content;
+  min-height: 0;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+/* El cargo baja el dato por debajo del dibujo: puede usar todo el ancho. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hello .role {
+    margin-top: 0;
+  }
+  .hello .fact {
+    width: 100%;
+    min-height: 2.8em;
+  }
+}

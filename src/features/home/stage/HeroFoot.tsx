@@ -45,6 +45,7 @@ export function HeroFoot({
       <div className="hello">
         <Thing name={fact.art} />
         <p className="big">Felipe Corredor</p>
+        <p className="line role">{t('role')}</p>
         <p className="line fact" key={fact.key}>
           <span>{t(`facts.${fact.key}`)}</span>
         </p>

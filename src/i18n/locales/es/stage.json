@@ -1,6 +1,7 @@
 {
   "title": "Felipe Corredor. Beyond Code",
   "portrait": "Felipe Corredor con la mascota de Kodetto en el hombro",
+  "role": "Desarrollador Full Stack: .NET y React",
   "work": "Ver mi trabajo",
   "skipTour": "Ir a los demás proyectos",
   "resume": "Descargar CV",
@@ -14,7 +15,7 @@
     "kodetto": "Construyo Kodetto.Ai. El erizo de mi hombro es su mascota.",
     "idiomas": "Hablo español e inglés. Con las bases de datos, SQL.",
     "inventario": "Le puse un asistente con IA a un inventario: SmartInventory.",
-    "ciudad": "Vivo en Bucaramanga y trabajo en remoto.",
+    "ciudad": "Vivo en Floridablanca, Santander, y trabajo en remoto.",
     "juego": "Ping pong al ataque, RPG y cumbia. Ahí no uso nada de esto.",
     "taller": "Con esto hice AutoTaller Manager, para talleres mecánicos.",
     "torneo": "PingPongPage: torneos de tenis de mesa con video en vivo.",

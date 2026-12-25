@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { win } from '@/shared/lib/wins';
 import { useTranslation } from 'react-i18next';
 import { HOURS, PATIENTS, busyAt, fresh, matches, open, wish } from './clinic';
 import { rules } from './rules';
@@ -25,6 +26,9 @@ export function Agenda({ still }: { still: boolean }) {
   const [code, setCode] = useState(false);
 
   const done = turn >= PATIENTS;
+  useEffect(() => {
+    if (done) win('nexus');
+  }, [done]);
   const busy = said.key === 'wait';
   const wants = wish(turn);
   const booked = day.filter((b) => b.patient).length;

@@ -5,6 +5,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from 'react';
+import { win } from '@/shared/lib/wins';
 import { useTranslation } from 'react-i18next';
 import body from './mascot/body.webp';
 import { BALL, MINE, THEIRS, court, type Scene } from './court';
@@ -43,6 +44,9 @@ export function PingPong({ still }: { still: boolean }) {
   const aim = useRef(0.5);
   const keys = useRef(0);
   const champ = winner(score);
+  useEffect(() => {
+    if (champ === 'you') win('pingpong');
+  }, [champ]);
 
   const give = (side: Side) => {
     const next = point(score, side);

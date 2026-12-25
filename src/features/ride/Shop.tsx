@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { win } from '@/shared/lib/wins';
 import { useTranslation } from 'react-i18next';
 import source from '../../../dotnet/StockQuantity.cs?raw';
 import {
@@ -50,6 +51,9 @@ export function Shop({ still }: { still: boolean }) {
 
   const turn = day.served + lost;
   const done = turn >= CUSTOMERS;
+  useEffect(() => {
+    if (done) win('smart');
+  }, [done]);
   const wants = order(turn);
   // La paciencia empieza a correr con la primera atención, no al llegar.
   const started = said.key !== 'intro';

@@ -12,6 +12,9 @@ const Shop = lazy(() => import('./Shop').then((m) => ({ default: m.Shop })));
 const PingPong = lazy(() =>
   import('./PingPong').then((m) => ({ default: m.PingPong })),
 );
+const ApiLab = lazy(() =>
+  import('./ApiLab').then((m) => ({ default: m.ApiLab })),
+);
 const Agenda = lazy(() =>
   import('./Agenda').then((m) => ({ default: m.Agenda })),
 );
@@ -79,7 +82,23 @@ export function Ride({ id }: { id: RideId }) {
       )}
     </div>
   );
-  if (still) return table || null;
+  // Tras la tienda, la misma regla de stock se puede atacar a mano.
+  const lab = id === 'smart' && (
+    <div className="api-lab-slot">
+      {load && (
+        <Suspense fallback={null}>
+          <ApiLab />
+        </Suspense>
+      )}
+    </div>
+  );
+  if (still)
+    return table ? (
+      <>
+        {table}
+        {lab}
+      </>
+    ) : null;
   return (
     <>
       <section
@@ -115,6 +134,7 @@ export function Ride({ id }: { id: RideId }) {
         </div>
       </section>
       {table}
+      {lab}
     </>
   );
 }

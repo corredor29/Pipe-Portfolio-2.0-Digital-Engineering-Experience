@@ -11,9 +11,9 @@ import { SkipLink } from '@/shared/components/navigation/SkipLink';
 import { Footer } from '@/shared/components/layout/Footer';
 import { Spinner } from '@/shared/components/feedback/Spinner';
 import { useAfterFirstPaint } from '@/shared/hooks/useAfterFirstPaint';
-// La terminal se descarga después de pintar la página.
-const Terminal = lazy(() =>
-  import('@/features/extras').then((m) => ({ default: m.Terminal })),
+// La terminal y los modos se descargan después de pintar la página.
+const Extras = lazy(() =>
+  import('@/features/extras').then((m) => ({ default: m.Extras })),
 );
 function hashTarget(hash: string) {
   try {
@@ -58,7 +58,7 @@ export function MainLayout() {
       <Footer />
       {painted && (
         <Suspense fallback={null}>
-          <Terminal />
+          <Extras />
         </Suspense>
       )}
       <ScrollRestoration />

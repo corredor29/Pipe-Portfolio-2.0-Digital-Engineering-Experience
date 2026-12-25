@@ -99,3 +99,63 @@
     display: none;
   }
 }
+
+/* Modos: el selector vive junto al botón de la terminal. */
+.modes {
+  position: fixed;
+  right: calc(clamp(0.5rem, 1.5vw, 1.25rem) + 3.25rem);
+  bottom: clamp(0.5rem, 1.5vw, 1.25rem);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: calc(100vw - 9rem);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.8125rem;
+}
+.modes-pick {
+  display: flex;
+  height: 2.75rem;
+  padding: 0.2rem;
+  border: 2px solid #2b3945;
+  border-radius: 0.7rem;
+  background: #0b0f13;
+}
+.modes-pick button {
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: none;
+  color: #9fb0ba;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modes-pick button[aria-pressed='true'] {
+  background: #dcebf8;
+  color: #0b0f13;
+}
+.modes-go {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: 0.7rem;
+  background: #7c5cf0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+/* Reclutador: sin código, sin terminal y sin laboratorio. */
+html[data-audience='recruiter'] .term-open,
+html[data-audience='recruiter'] .api-lab-slot,
+html[data-audience='recruiter'] .shop-plain[aria-expanded],
+html[data-audience='recruiter'] .shop-code,
+html[data-audience='recruiter'] .agenda-code {
+  display: none;
+}
+html[data-audience='recruiter'] .modes {
+  right: clamp(0.5rem, 1.5vw, 1.25rem);
+}

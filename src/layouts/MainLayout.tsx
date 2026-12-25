@@ -10,8 +10,8 @@ import { Navbar } from '@/shared/components/navigation/Navbar';
 import { SkipLink } from '@/shared/components/navigation/SkipLink';
 import { Footer } from '@/shared/components/layout/Footer';
 import { Spinner } from '@/shared/components/feedback/Spinner';
-import { useAfterFirstPaint } from '@/shared/hooks/useAfterFirstPaint';
-// La terminal y los modos se descargan después de pintar la página.
+import { useEngaged } from '@/shared/hooks/useEngaged';
+// La terminal y los modos se descargan cuando el visitante ya hace algo.
 const Extras = lazy(() =>
   import('@/features/extras').then((m) => ({ default: m.Extras })),
 );
@@ -28,7 +28,7 @@ export function MainLayout() {
   const type = useNavigationType();
   const previousPath = useRef(pathname);
   const landed = useRef(false);
-  const painted = useAfterFirstPaint();
+  const engaged = useEngaged();
   useEffect(() => {
     if (navigation.state === 'idle') {
       // Al volver atrás manda la posición guardada, no el enlace antiguo.
@@ -56,7 +56,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
-      {painted && (
+      {engaged && (
         <Suspense fallback={null}>
           <Extras />
         </Suspense>

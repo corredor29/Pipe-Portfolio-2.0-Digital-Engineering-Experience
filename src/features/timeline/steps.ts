@@ -1,5 +1,6 @@
-import type { Project } from '../types/project.types';
-import { projects } from './projects.data';
+import { projects } from '@/features/projects';
+
+type Project = (typeof projects)[number];
 
 /**
  * Día en que se creó cada repositorio en GitHub (dato de GitHub, consultado en

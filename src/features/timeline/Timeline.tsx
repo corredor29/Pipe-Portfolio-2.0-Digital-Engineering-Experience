@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { timeline } from '../data/timeline';
-import { projects } from '../data/projects.data';
+import { projects } from '@/features/projects';
+import { timeline } from './steps';
 import './timeline.css';
 
 const COPY = {

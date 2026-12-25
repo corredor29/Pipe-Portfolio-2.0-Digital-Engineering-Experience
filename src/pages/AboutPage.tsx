@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { AboutIntroduction } from '@/features/about';
 import { EducationList } from '@/features/education';
 import { ExperienceList } from '@/features/experience';
-import { Timeline } from '@/features/projects';
+import { Timeline } from '@/features/timeline';
 import { SkillsList } from '@/features/skills';
 import { TestimonialsList } from '@/features/testimonials';
 import { ResumeLink } from '@/features/resume';

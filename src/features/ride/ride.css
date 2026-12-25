@@ -1004,3 +1004,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Sitio que ocupa el contacto antes de llegar, para que nada salte. */
+@media (max-width: 860px) {
+  #contacto {
+    --contact-slot: 84rem;
+  }
+}

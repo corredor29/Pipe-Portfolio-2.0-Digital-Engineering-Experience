@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { projects } from './projects.data';
-import { CREATED, timeline } from './timeline';
+import { projects } from '@/features/projects';
+import { CREATED, timeline } from './steps';
 
 describe('the path from the first repository to today', () => {
   it('dates only projects that exist', () => {

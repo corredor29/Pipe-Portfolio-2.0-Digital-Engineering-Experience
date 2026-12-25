@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { Timeline } from '../components/Timeline';
+import { Timeline } from './Timeline';
 
 describe('the timeline on the about page', () => {
   it('shows each year with its repositories, oldest first, and ends at Kodetto', () => {

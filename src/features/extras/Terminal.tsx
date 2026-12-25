@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { askedForTerminal } from '@/shared/hooks/useEngaged';
 import { run, type Lang } from './commands';
 import './extras.css';
 
@@ -20,7 +21,8 @@ export function Terminal() {
   const { i18n } = useTranslation();
   const lang: Lang = i18n.resolvedLanguage === 'en' ? 'en' : 'es';
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
+  // Si Ctrl+K se pulsó mientras llegaba, se abre al llegar.
+  const [open, setOpen] = useState(askedForTerminal);
   const [log, setLog] = useState<string[]>([]);
   const [text, setText] = useState('');
   const past = useRef<string[]>([]);

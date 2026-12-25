@@ -66,9 +66,10 @@ test('ends the pipe right before the contact form', async ({ page }) => {
   await page.goto('/');
   const end = page.locator('.ride-contact');
   await expect(end).toBeAttached();
-  expect(
-    await end.evaluate((el) =>
-      el.nextElementSibling?.classList.contains('contact-section'),
-    ),
-  ).toBe(true);
+  expect(await end.evaluate((el) => el.nextElementSibling?.id)).toBe(
+    'contacto',
+  );
+  // El formulario llega cuando el visitante ya se mueve.
+  await page.mouse.wheel(0, 200);
+  await expect(page.locator('#contacto.contact-section')).toBeAttached();
 });

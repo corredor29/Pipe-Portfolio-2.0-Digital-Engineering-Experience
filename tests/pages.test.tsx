@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routeObjects } from '@/app/router';
 import { AppProviders } from '@/app/providers/AppProviders';
@@ -105,8 +111,12 @@ describe('Personal pages', () => {
       expect(quote.querySelector('p')!.textContent!.length).toBeGreaterThan(40);
     expect(within(section).queryByRole('img')).toBeNull();
   });
-  it('ends the home page with the contact section', async () => {
+  it('ends the home page with the contact section once the visitor moves', async () => {
     open('/');
+    await waitFor(() =>
+      expect(document.getElementById('contacto')).not.toBeNull(),
+    );
+    fireEvent.scroll(window);
     const heading = await screen.findByRole('heading', {
       level: 2,
       name: '¿Construimos algo?',

@@ -42,6 +42,67 @@
   width: 100%;
   height: auto;
 }
+/* El erizo: su sitio exacto sobre el hombro, medido en el retrato. */
+.contact-portrait .hog {
+  position: absolute;
+  left: 19.78%;
+  top: 20.2%;
+  width: 28.8%;
+  opacity: 0;
+}
+.contact-portrait[data-back='true'] .hog {
+  opacity: 1;
+  animation: hog-back 1.25s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.hog-pipe {
+  position: absolute;
+  left: 1%;
+  bottom: 0;
+  width: 21%;
+  height: 24%;
+  border: 4px solid #12091f;
+  border-bottom: 0;
+  background: linear-gradient(90deg, #5b31c8 12%, #8a5cf0 12% 26%, #5b31c8 26%);
+  transition:
+    transform 0.5s 1.3s ease-in,
+    opacity 0.3s 1.6s;
+}
+.hog-pipe::before {
+  content: '';
+  position: absolute;
+  inset: -4px -14% auto;
+  height: 26%;
+  border: 4px solid #12091f;
+  background: inherit;
+}
+.contact-portrait[data-back='true'] .hog-pipe {
+  transform: translateY(70%);
+  opacity: 0;
+}
+@keyframes hog-back {
+  0% {
+    transform: translate(-58%, 190%) rotate(-150deg) scale(0.6);
+  }
+  45% {
+    transform: translate(-34%, -70%) rotate(-50deg) scale(0.9);
+  }
+  78% {
+    transform: translate(0, 4%) rotate(0) scale(1.08, 0.9);
+  }
+  90% {
+    transform: translate(0, -5%) scale(0.97, 1.05);
+  }
+  100% {
+    transform: none;
+  }
+}
+html[data-still='true'] .contact-portrait .hog {
+  opacity: 1;
+  animation: none;
+}
+html[data-still='true'] .hog-pipe {
+  display: none;
+}
 .contact-section .letter-form {
   gap: 0.75rem;
   font-size: clamp(1.25rem, 1.9vw, 1.75rem);
@@ -170,6 +231,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .contact-portrait .hog {
+    opacity: 1;
+    animation: none;
+  }
+  .hog-pipe {
+    display: none;
+  }
   .fill-pipe::before,
   .letter-send button {
     transition: none;

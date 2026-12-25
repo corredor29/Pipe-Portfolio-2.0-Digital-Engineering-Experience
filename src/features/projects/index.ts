@@ -1,4 +1,5 @@
 export { projects, findProject } from './data/projects.data';
+export { builtWith } from './data/built-with';
 
 export { Worlds } from './worlds/Worlds';
 export { Minis } from './worlds/Minis';

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ContactForm } from '../components/ContactForm';
 import { ContactSection } from '../components/ContactSection';
@@ -116,5 +116,30 @@ describe('Contact integration', () => {
     await user.click(screen.getByRole('button', { name: 'Copiar correo' }));
     expect(await navigator.clipboard.readText()).toBe(contact.email);
     expect(screen.getByText('Correo copiado')).toBeVisible();
+  });
+});
+
+describe('the hedgehog at the end of the pipe', () => {
+  it('waits in its pipe and climbs back once the portrait is in view', () => {
+    let seen: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: typeof seen) {
+          seen = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const { container } = render(
+      <ContactSection heading="h2" accessKey="key" />,
+    );
+    const portrait = container.querySelector('.contact-portrait')!;
+    expect(portrait.querySelector('.hog')).not.toBeNull();
+    expect(portrait).toHaveAttribute('data-back', 'false');
+    act(() => seen([{ isIntersecting: true }]));
+    expect(portrait).toHaveAttribute('data-back', 'true');
+    vi.unstubAllGlobals();
   });
 });

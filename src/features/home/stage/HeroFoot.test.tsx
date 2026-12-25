@@ -28,7 +28,27 @@ describe('Hero facts', () => {
     fireEvent.pointerEnter(container.querySelector('[data-name="Oracle"]')!, {
       pointerType: 'mouse',
     });
-    expect(screen.getByText(/NexusOdonto/)).toBeVisible();
+    expect(container.querySelector('.fact')).toHaveTextContent(/NexusOdonto/);
+  });
+  it('links to the projects built with the technology under the mouse', () => {
+    const { container } = render(<HeroFoot still />);
+    fireEvent.pointerEnter(container.querySelector('[data-name="Oracle"]')!, {
+      pointerType: 'mouse',
+    });
+    expect(screen.getByRole('link', { name: 'NexusOdonto' })).toHaveAttribute(
+      'href',
+      '/proyectos/nexusodonto',
+    );
+  });
+  it('keeps those links while the mouse travels from the ball to them', () => {
+    const { container } = render(<HeroFoot still />);
+    fireEvent.pointerEnter(container.querySelector('[data-name="Oracle"]')!, {
+      pointerType: 'mouse',
+    });
+    fireEvent.pointerLeave(container.querySelector('.pile')!, {
+      pointerType: 'mouse',
+    });
+    expect(screen.getByRole('link', { name: 'NexusOdonto' })).toBeVisible();
   });
   it('has a real fact, in both languages, for every technology', () => {
     for (const { name } of TECH) {

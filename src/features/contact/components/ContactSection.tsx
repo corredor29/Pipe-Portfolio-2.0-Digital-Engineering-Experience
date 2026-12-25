@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import small from '@/assets/images/pipe-640.webp';
-import medium from '@/assets/images/pipe-1100.webp';
+import clean from '@/assets/images/pipe-clean.webp';
+import hog from '@/assets/images/shoulder-hog.webp';
+import { afterLoader } from '@/shared/lib/loader';
 import { ResumeLink } from '@/features/resume';
 import { contact } from '../contact.data';
 import { ContactForm } from './ContactForm';
@@ -34,6 +35,27 @@ export function ContactSection({
   accessKey,
 }: ContactSectionProps) {
   const { t } = useTranslation('contact');
+  const portrait = useRef<HTMLDivElement>(null);
+  // El erizo espera en su tubo y vuelve al hombro cuando el retrato se ve.
+  const [back, setBack] = useState(false);
+  useEffect(() => {
+    const el = portrait.current;
+    if (!el) return;
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setBack(true);
+        watch.disconnect();
+      },
+      { threshold: 0.45 },
+    );
+    // Con la pantalla de carga encima, el regreso no se vería.
+    const cancel = afterLoader(() => watch.observe(el));
+    return () => {
+      cancel();
+      watch.disconnect();
+    };
+  }, []);
   return (
     <section
       id="contacto"
@@ -60,16 +82,17 @@ export function ContactSection({
           </div>
         </div>
       </div>
-      <div className="contact-portrait">
+      <div className="contact-portrait" ref={portrait} data-back={back}>
+        <img src={clean} width="1100" height="1176" loading="lazy" alt="" />
         <img
-          src={small}
-          srcSet={`${small} 640w, ${medium} 1100w`}
-          sizes="(max-width: 860px) 80vw, 40vw"
-          width="1820"
-          height="1945"
+          className="hog"
+          src={hog}
+          width="262"
+          height="262"
           loading="lazy"
           alt=""
         />
+        <i className="hog-pipe" aria-hidden="true" />
       </div>
     </section>
   );

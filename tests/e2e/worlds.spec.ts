@@ -4,8 +4,8 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 const ORDER = [
   'kodetto',
-  'jarvis',
   'smart',
+  'jarvis',
   'nexus',
   'zentra',
   'auto',

@@ -513,6 +513,24 @@
   min-height: 2.8em;
   font-size: 1rem;
 }
+/* Proyectos hechos con la tecnología señalada. */
+.used {
+  pointer-events: auto;
+}
+.used a {
+  display: inline-block;
+  margin-right: 0.6em;
+  font-weight: 600;
+  color: #dcebf8;
+  text-decoration: underline;
+  text-decoration-color: #7c5cf0;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.used a:hover,
+.used a:focus-visible {
+  text-decoration-color: currentColor;
+}
 /* Dibujos de cada dato */
 .thing {
   display: block;
@@ -789,6 +807,16 @@
   }
   .names {
     display: none;
+  }
+  /* En teléfono solo aparece al tocar una tecnología con proyectos. */
+  .names.used {
+    display: block;
+    order: 3;
+    width: 100%;
+    min-height: 0;
+    margin-top: 0;
+    text-align: left;
+    font-size: 0.9375rem;
   }
   .hello .thing {
     position: absolute;

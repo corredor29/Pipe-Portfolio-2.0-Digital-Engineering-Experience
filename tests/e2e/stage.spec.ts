@@ -37,7 +37,7 @@ test.describe('with motion', () => {
     await page.route(/Scene-.*\.js/, (route) => route.abort());
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-still', 'true');
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 3));
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.9));
     await expect(layer(page, LAYERS[0]!)).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -71,7 +71,7 @@ test.describe('with motion', () => {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto('/');
     await expect(page.locator('.stage')).toBeVisible();
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2.9));
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.8));
     await page.getByRole('button', { name: 'Aceptar cotización' }).click();
     await expect(page.locator('.demo .end')).toBeInViewport({
       ratio: 1,
@@ -84,9 +84,9 @@ test.describe('with motion', () => {
     await expect(page.locator('.stage')).toBeVisible();
     const skip = page.getByRole('link', { name: 'Ir a los demás proyectos' });
     await expect(skip).toBeHidden();
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.6));
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1));
     await skip.click();
-    await expect(page.locator('#jarvis')).toBeInViewport();
+    await expect(page.locator('.ride-smart')).toBeInViewport();
     await expect(page.locator('.stage')).not.toBeInViewport();
   });
 });
@@ -164,4 +164,12 @@ test.describe('on a phone', () => {
         page.locator(`.hero-foot a[href$="${href}"]`),
       ).toBeInViewport({ ratio: 1 });
   });
+});
+
+test('walks through Kodetto in about six screens', async ({ page }) => {
+  await page.goto('/');
+  const screens = await page
+    .locator('.track')
+    .evaluate((el) => el.getBoundingClientRect().height / innerHeight);
+  expect(screens).toBeLessThanOrEqual(6);
 });

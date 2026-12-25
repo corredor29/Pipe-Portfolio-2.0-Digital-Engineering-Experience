@@ -22,5 +22,140 @@
   "architecture": "Architecture",
   "others": "Other projects",
   "previous": "Previous project",
-  "next": "Next project"
+  "next": "Next project",
+  "ride": {
+    "label": "Buy from SmartInventory",
+    "openCode": "See the C#",
+    "closeCode": "Close the C#",
+    "restock": "Restock",
+    "sold_zero": "Sold. That was the last one.",
+    "error": ".NET could not load. Try again.",
+    "runTests": "Run the tests",
+    "pass": "Pass",
+    "fail": "Fail",
+    "about": "About Felipe",
+    "experience": "Experience",
+    "knows": "What I work with",
+    "education": "Education",
+    "how": "How I work",
+    "teamTitle": "In a team",
+    "teamText": "I led NexusOdonto with Scrum: web app, backend and chatbot.",
+    "stack": {
+      "backend": "Backend",
+      "data": "Databases",
+      "web": "Web",
+      "ai": "AI and automation"
+    },
+    "table": {
+      "title": "Play a set",
+      "rules": "Real PingPongPage rules: first to 11, win by two. It starts at 8 all.",
+      "how": "Move your paddle with finger, mouse or arrow keys. It starts at 8 all.",
+      "you": "You",
+      "hog": "Hedgehog",
+      "bug": "Bug",
+      "commit": "Commit",
+      "serving": "serving",
+      "serve": "Serve",
+      "playing": "Rally on",
+      "play": "Play a point",
+      "again": "Another set",
+      "start": "Serve and return. Hitting with the edge sends it at an angle.",
+      "point": {
+        "you": "Your point.",
+        "hog": "Point for the hedgehog."
+      },
+      "set": {
+        "you": "You win the set. You climb the table.",
+        "hog": "The hedgehog wins the set."
+      },
+      "streak": "{{n}} hits in a row.",
+      "rating": "Your tournament rating:",
+      "live": "● Live scoreboard",
+      "standings": "Standings",
+      "player": "Player",
+      "onfire": "⚡ ON FIRE",
+      "demo": "Demo with made-up players. 2 points per win, 1 per loss.",
+      "cols": {
+        "played": "P",
+        "won": "W",
+        "lost": "L",
+        "setsFor": "SF",
+        "setsAgainst": "SA",
+        "pts": "PTS"
+      },
+      "rule": {
+        "minimum": "Min. 11 pts ({{n}}/11)",
+        "deuce": "Deuce (10+ all)",
+        "advantage": "Win by 2 required",
+        "done": "Set over"
+      }
+    },
+    "agenda": {
+      "dentist": "Dentist {{n}}",
+      "wait": "Asking .NET…",
+      "fuera": "{{time}} is lunch time.",
+      "lleno": "No dentist is free at that time. Please pick another one.",
+      "error": ".NET could not load. Try again.",
+      "title": "Fill the schedule",
+      "text": "Give each patient a time before they leave. NexusOdonto’s real C# decides whether it fits and who sees them.",
+      "patient": "Patient {{n}}",
+      "wish": {
+        "morning": "Prefers the morning",
+        "afternoon": "Prefers the afternoon",
+        "any": "Any time"
+      },
+      "hours": "Hours",
+      "ok": "Booked with {{dentist}}. +10",
+      "wished": "Booked with {{dentist}}, just as asked. +15",
+      "gone": "They got tired of waiting.",
+      "closed": "Day closed: {{booked}} of {{total}} patients booked.",
+      "again": "Another day",
+      "live": "● Live",
+      "stats": {
+        "today": "Booked today",
+        "free": "Free slots",
+        "points": "Points"
+      },
+      "calendar": "Today’s schedule",
+      "lunch": "Lunch",
+      "taken": "Taken",
+      "openCode": "See the schedule rule"
+    },
+    "end": "The pipe reaches contact",
+    "shop": {
+      "title": "Run the shop",
+      "how": "Hand each customer what they ask for before they leave. Every sale is decided by SmartInventory’s real C#.",
+      "customer": "Customer {{n}}",
+      "wants": "One {{product}}, please",
+      "products": {
+        "laptop": "laptop",
+        "mouse": "mouse",
+        "monitor": "monitor"
+      },
+      "units_one": "{{count}} left",
+      "units_other": "{{count}} left",
+      "queue_one": "{{count}} customer in line",
+      "queue_other": "{{count}} customers in line",
+      "intro": "Tap the product they ask for.",
+      "loading": "Starting .NET…",
+      "sold": "Sold. {{count}} left.",
+      "last": "Sold. That was the last one.",
+      "none": "Out of stock: the C# rejected the sale. Restock the shelf.",
+      "wrong": "They asked for a {{product}}.",
+      "restocked": "Shelf restocked.",
+      "gone": "They got tired of waiting.",
+      "error": ".NET could not load. Try again.",
+      "closed": "Closed: you served {{served}} of {{total}}.",
+      "again": "Another shift",
+      "live": "● Live",
+      "stats": {
+        "today": "Today’s sales",
+        "served": "Served",
+        "low": "Low stock",
+        "lost": "Left"
+      },
+      "invoices": "Latest invoices",
+      "noInvoices": "No sales yet."
+    }
+  }
 }

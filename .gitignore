@@ -9,3 +9,5 @@ test-results/
 playwright-lab-report/
 .lab-benchmark/
 .superpowers/
+dotnet/bin/
+dotnet/obj/

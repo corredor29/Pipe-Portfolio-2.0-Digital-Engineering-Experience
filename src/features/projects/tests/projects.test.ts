@@ -5,8 +5,8 @@ describe('Project catalogue', () => {
   it('lists the 20 projects in the approved order', () => {
     expect(projects.map((project) => project.slug)).toEqual([
       'kodetto-ai',
-      'jarvis',
       'smartinventory',
+      'jarvis',
       'nexusodonto',
       'zentra',
       'autotaller-manager',

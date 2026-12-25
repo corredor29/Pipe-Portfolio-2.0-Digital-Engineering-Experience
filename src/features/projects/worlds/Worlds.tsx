@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { Ride } from '@/features/ride';
 import { projects } from '../data/projects.data';
 import { World } from './World';
 /** Kodetto y los ocho proyectos grandes. */
@@ -11,7 +12,14 @@ export function Worlds() {
           <Fragment key={project.id}>
             {/* Destino del salto: lo que viene después de Kodetto. */}
             {i === 1 && <div id="proyectos" />}
-            <World project={project} heading="h2" />
+            {(project.id === 'smart' ||
+              project.id === 'nexus' ||
+              project.id === 'pingpong') && <Ride id={project.id} />}
+            <World
+              project={project}
+              heading="h2"
+              ridden={project.id === 'smart'}
+            />
           </Fragment>
         ))}
     </div>

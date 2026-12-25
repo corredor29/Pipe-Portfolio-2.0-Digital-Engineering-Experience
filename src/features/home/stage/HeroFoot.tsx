@@ -1,5 +1,12 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from 'react';
 import { useTranslation } from 'react-i18next';
+import { builtWith } from '@/features/projects';
 import { Pile } from '@/shared/components/tech/Pile';
 import { TECH } from '@/shared/components/tech/tech.data';
 import { resumePath } from '@/shared/config/resume';
@@ -15,7 +22,7 @@ export function HeroFoot({
   still = false,
   onStart,
 }: HeroFootProps) {
-  const { t } = useTranslation('stage');
+  const { t, i18n } = useTranslation('stage');
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<{
     name: string;
@@ -26,11 +33,16 @@ export function HeroFoot({
     setPicked(null);
     setIndex((i) => (i + 1) % FACTS.length);
   };
-  const pick = useCallback(
-    (name: string | null, pointer?: string) =>
-      setPicked(name ? { name, pointer } : null),
-    [],
-  );
+  // Al salir de una bola se espera un momento: da tiempo de llegar a los
+  // enlaces de sus proyectos.
+  const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const stay = () => clearTimeout(leaving.current);
+  const pick = useCallback((name: string | null, pointer?: string) => {
+    clearTimeout(leaving.current);
+    if (name) setPicked({ name, pointer });
+    else leaving.current = setTimeout(() => setPicked(null), 450);
+  }, []);
+  useEffect(() => stay, []);
   // Con el dedo no hay «salir»: a los seis segundos sigue el relato.
   useEffect(() => {
     if (!picked || picked.pointer === 'mouse') return;
@@ -40,6 +52,8 @@ export function HeroFoot({
   const names = picked
     ? [picked.name, ...fact.tech.filter((name) => name !== picked.name)]
     : fact.tech;
+  const used = picked ? builtWith(picked.name) : [];
+  const lang = i18n.resolvedLanguage === 'en' ? 'en' : 'es';
   return (
     <div className="hero-foot" data-paused={!active || !!picked}>
       <div className="hello">
@@ -69,9 +83,24 @@ export function HeroFoot({
       <div className="side">
         <Pile lit={fact.tech} active={active} still={still} onPick={pick} />
         <p className="big">C# / .NET</p>
-        <p className="line names" aria-hidden="true">
-          {names.length ? names.join(', ') : t('idle')}
-        </p>
+        {used.length ? (
+          <p
+            className="line names used"
+            onPointerEnter={stay}
+            onPointerLeave={() => pick(null)}
+          >
+            {t('usedIn')}{' '}
+            {used.map((project) => (
+              <a key={project.slug} href={`/proyectos/${project.slug}`}>
+                {project.name[lang]}
+              </a>
+            ))}
+          </p>
+        ) : (
+          <p className="line names" aria-hidden="true">
+            {names.length ? names.join(', ') : t('idle')}
+          </p>
+        )}
         <p className="sr">
           {t('techList', { list: TECH.map((tech) => tech.name).join(', ') })}
         </p>

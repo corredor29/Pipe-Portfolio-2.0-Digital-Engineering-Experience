@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import {
   Outlet,
   ScrollRestoration,
@@ -10,6 +10,11 @@ import { Navbar } from '@/shared/components/navigation/Navbar';
 import { SkipLink } from '@/shared/components/navigation/SkipLink';
 import { Footer } from '@/shared/components/layout/Footer';
 import { Spinner } from '@/shared/components/feedback/Spinner';
+import { useEngaged } from '@/shared/hooks/useEngaged';
+// La terminal y los modos se descargan cuando el visitante ya hace algo.
+const Extras = lazy(() =>
+  import('@/features/extras').then((m) => ({ default: m.Extras })),
+);
 function hashTarget(hash: string) {
   try {
     return document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -23,6 +28,7 @@ export function MainLayout() {
   const type = useNavigationType();
   const previousPath = useRef(pathname);
   const landed = useRef(false);
+  const engaged = useEngaged();
   useEffect(() => {
     if (navigation.state === 'idle') {
       // Al volver atrás manda la posición guardada, no el enlace antiguo.
@@ -50,6 +56,11 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      {engaged && (
+        <Suspense fallback={null}>
+          <Extras />
+        </Suspense>
+      )}
       <ScrollRestoration />
     </>
   );

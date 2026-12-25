@@ -8,6 +8,7 @@
   "available": "I'm available",
   "another": "Show another fact about me",
   "anotherShort": "Another fact about me",
+  "usedIn": "I use it in:",
   "idle": "All switched off: time to play.",
   "techList": "Technologies I work with: {{list}}.",
   "facts": {

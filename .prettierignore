@@ -8,3 +8,6 @@ package-lock.json
 playwright-lab-report/
 .lab-benchmark/
 .superpowers/
+public/dotnet/
+dotnet/bin/
+dotnet/obj/

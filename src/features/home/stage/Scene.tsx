@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, type Ref, type RefObject } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { LAYERS } from './layers.data';
 import { RATIO } from './painters';
+import hogUrl from '@/assets/images/shoulder-hog.webp';
+import cleanUrl from '@/assets/images/pipe-clean.webp';
+import { jumpAt } from './jump';
 import { MOOD, STEPS, layerBox, stageAt, hero, type Stage } from './timeline';
 import type { DemoRun } from './Demo';
 
@@ -184,6 +187,40 @@ function useTexture(src: HTMLCanvasElement | HTMLImageElement) {
   return texture;
 }
 
+// Sitio del erizo dentro del retrato, en fracciones de su alto.
+const HOG = {
+  x: (622 / 1820 - 0.5) * (1820 / 1945),
+  y: 0.5 - 655.5 / 1945,
+  w: 524 / 1945,
+  h: 525 / 1945,
+};
+
+/** Tubo plano en el que cae el erizo. */
+function pipeArt() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 320;
+  const g = c.getContext('2d')!;
+  g.lineWidth = 8;
+  g.strokeStyle = '#12091f';
+  const block = (x: number, y: number, w: number, h: number) => {
+    g.fillStyle = '#5b31c8';
+    g.fillRect(x, y, w, h);
+    g.fillStyle = '#8a5cf0';
+    g.fillRect(x + w * 0.12, y, w * 0.14, h);
+    g.strokeRect(x, y, w, h);
+  };
+  block(28, 60, 200, 280);
+  block(4, 4, 248, 60);
+  return c;
+}
+
+function useSharp(urls: string[]) {
+  const loaded = useLoader(THREE.TextureLoader, urls);
+  for (const t of loaded) t.colorSpace = THREE.SRGBColorSpace;
+  return loaded;
+}
+
 function Reflections() {
   const { gl, scene } = useThree();
   useEffect(() => {
@@ -305,6 +342,11 @@ function World({
   const invalidate = useThree((s) => s.invalidate);
   const wide = useSlab(RATIO, 1);
   const personTex = useTexture(person);
+  const [hogTex, cleanTex] = useSharp([hogUrl, cleanUrl]);
+  const pipeCanvas = useMemo(pipeArt, []);
+  const pipeTex = useTexture(pipeCanvas);
+  const hog = useRef<Flat>(null);
+  const mouth = useRef<Flat>(null);
   const portrait = useThree(
     (s) => layerBox(s.size.width, s.size.height).stacked,
   );
@@ -413,6 +455,32 @@ function World({
     g.rotation.y = px * 0.09 + gone * -0.35;
     const seen = 1 - ss(0.72, 0.99, gone);
     if (face.current) face.current.material.opacity = seen;
+
+    // El erizo salta del hombro al tubo.
+    const j = jumpAt(s);
+    const hogNow = hog.current;
+    const mouthNow = mouth.current;
+    if (face.current && hogNow && mouthNow) {
+      // En reposo se ve el retrato original; al saltar, el que no tiene erizo.
+      face.current.material.map = j.t > 0 ? cleanTex! : personTex;
+      const fromX = spot + px * 0.1 + HOG.x * ph;
+      const fromY = floor + ph / 2 + HOG.y * ph;
+      const width = HOG.w * ph * 1.1;
+      const height = vh * 0.24;
+      const toX = Math.max(-vw / 2 + width * 0.7, fromX - vw * 0.12);
+      const top = -vh / 2 + height;
+      mouthNow.visible = j.pipe > 0.01;
+      mouthNow.scale.set(width, height, 1);
+      mouthNow.position.set(toX, -vh / 2 - height / 2 + height * j.pipe, 0);
+      hogNow.visible = j.t > 0 && !j.gone;
+      hogNow.scale.setScalar(ph * (1 - 0.2 * j.t));
+      hogNow.position.set(
+        mix(fromX, toX, j.t),
+        mix(fromY, top - HOG.h * ph * 0.4, j.t * j.t) + j.lift * vh * 0.22,
+        0,
+      );
+      hogNow.rotation.z = j.spin;
+    }
 
     // Sistema de capas.
     const wideH = stacked
@@ -576,6 +644,14 @@ function World({
           <meshBasicMaterial map={personTex} transparent alphaTest={0.02} />
         </mesh>
       </group>
+      <mesh ref={hog} renderOrder={6} visible={false}>
+        <planeGeometry args={[HOG.w, HOG.h]} />
+        <meshBasicMaterial map={hogTex!} transparent depthTest={false} />
+      </mesh>
+      <mesh ref={mouth} renderOrder={7} visible={false}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={pipeTex} transparent depthTest={false} />
+      </mesh>
     </>
   );
 }

@@ -1,103 +1,195 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { HOURS, PATIENTS, busyAt, fresh, matches, open, wish } from './clinic';
 import { rules } from './rules';
 
-/** Horas de la demo, en minutos, y quién tiene ya cita (1) en cada una. */
-const SLOTS = [
-  { time: '9:00', at: 540, busy: '100' },
-  { time: '11:00', at: 660, busy: '110' },
-  { time: '12:30', at: 750, busy: '000' },
-  { time: '15:00', at: 900, busy: '111' },
-] as const;
 const CODE = `if (lunchStartTime < lunchEndTime &&
     apptStart < lunchEndTime &&
     apptEnd > lunchStartTime)
 {
     return false;
 }`;
+const DENTISTS = [1, 2, 3] as const;
 
-type Answer = { kind: 'idle' | 'wait' | 'fuera' | 'lleno' | 'error' };
-type Booked = { kind: 'ok'; dentist: string };
+type Said =
+  | { key: 'idle' | 'wait' | 'fuera' | 'lleno' | 'error' | 'gone' }
+  | { key: 'ok' | 'wished'; dentist: number };
 
-/** La agenda de NexusOdonto: el horario lo decide su propio C#. */
-export function Agenda() {
+/** Llena el día: tú das la hora y NexusOdonto reparte con su propio C#. */
+export function Agenda({ still }: { still: boolean }) {
   const { t } = useTranslation('worlds');
-  const [picked, setPicked] = useState<(typeof SLOTS)[number]>();
-  const [answer, setAnswer] = useState<Answer | Booked>({ kind: 'idle' });
+  const [day, setDay] = useState(fresh);
+  const [turn, setTurn] = useState(0);
+  const [points, setPoints] = useState(0);
+  const [said, setSaid] = useState<Said>({ key: 'idle' });
   const [code, setCode] = useState(false);
 
-  const book = async (slot: (typeof SLOTS)[number]) => {
-    setPicked(slot);
-    setAnswer({ kind: 'wait' });
+  const done = turn >= PATIENTS;
+  const busy = said.key === 'wait';
+  const wants = wish(turn);
+  const booked = day.filter((b) => b.patient).length;
+
+  const book = async (at: number) => {
+    if (busy || done) return;
+    setSaid({ key: 'wait' });
     try {
-      const [kind, dentist] = (await rules())
-        .Agendar(slot.at, slot.busy)
+      const [kind, value] = (await rules())
+        .Agendar(at, busyAt(day, at))
         .split('|');
-      setAnswer(
-        kind === 'ok'
-          ? { kind, dentist: dentist! }
-          : { kind: kind as 'fuera' | 'lleno' },
-      );
+      if (kind !== 'ok') return setSaid({ key: kind as 'fuera' | 'lleno' });
+      const dentist = Number(value);
+      const wished = matches(wants, at);
+      setDay((now) => [...now, { at, dentist, patient: turn + 1 }]);
+      setPoints((n) => n + (wished ? 15 : 10));
+      setSaid({ key: wished ? 'wished' : 'ok', dentist });
+      setTurn((n) => n + 1);
     } catch {
-      setAnswer({ kind: 'error' });
+      setSaid({ key: 'error' });
     }
+  };
+  const again = () => {
+    setDay(fresh());
+    setTurn(0);
+    setPoints(0);
+    setSaid({ key: 'idle' });
   };
 
   return (
     <section className="agenda" aria-labelledby="agenda-title">
-      <h2 id="agenda-title">{t('ride.agenda.title')}</h2>
-      <p>{t('ride.agenda.text')}</p>
-      <div className="agenda-slots" role="group" aria-labelledby="agenda-title">
-        {SLOTS.map((slot) => (
+      <header className="game-head">
+        <h2 id="agenda-title">{t('ride.agenda.title')}</h2>
+        <p>{t('ride.agenda.text')}</p>
+      </header>
+      <div className="agenda-play">
+        {done ? (
+          <p className="patient">
+            <b>{t('ride.agenda.closed', { booked, total: PATIENTS })}</b>
+          </p>
+        ) : (
+          <p className="patient" key={turn}>
+            <span>{t('ride.agenda.patient', { n: turn + 1 })}</span>
+            <b>{t(`ride.agenda.wish.${wants}`)}</b>
+            {!still && (
+              <i
+                className="patience"
+                style={{
+                  animationDuration: `${Math.max(6, 14 - turn)}s`,
+                  animationPlayState:
+                    said.key !== 'idle' && !busy ? 'running' : 'paused',
+                }}
+                onAnimationEnd={() => {
+                  setTurn((n) => n + 1);
+                  setSaid({ key: 'gone' });
+                }}
+              />
+            )}
+          </p>
+        )}
+        <div
+          className="agenda-slots"
+          role="group"
+          aria-label={t('ride.agenda.hours')}
+        >
+          {HOURS.map((hour) => (
+            <button
+              type="button"
+              key={hour.at}
+              aria-disabled={busy || done}
+              onClick={() => void book(hour.at)}
+            >
+              {hour.time}
+            </button>
+          ))}
+        </div>
+        <p className="agenda-said" role="status" data-said={said.key}>
+          {'dentist' in said
+            ? t(`ride.agenda.${said.key}`, {
+                dentist: t('ride.agenda.dentist', { n: said.dentist }),
+              })
+            : said.key === 'idle'
+              ? ''
+              : t(`ride.agenda.${said.key}`)}
+        </p>
+        <div className="shop-row">
+          {done && (
+            <button type="button" className="shop-buy" onClick={again}>
+              {t('ride.agenda.again')}
+            </button>
+          )}
           <button
             type="button"
-            key={slot.time}
-            aria-pressed={picked === slot}
-            disabled={answer.kind === 'wait'}
-            onClick={() => void book(slot)}
+            className="shop-plain"
+            aria-expanded={code}
+            onClick={() => setCode(!code)}
           >
-            {slot.time}
+            {code ? t('ride.closeCode') : t('ride.agenda.openCode')}
           </button>
-        ))}
-      </div>
-      <ul className="agenda-team">
-        {[0, 1, 2].map((i) => (
-          <li
-            key={i}
-            data-busy={picked?.busy[i] === '1'}
-            data-chosen={answer.kind === 'ok' && answer.dentist === `${i + 1}`}
-          >
-            <strong>{t('ride.agenda.dentist', { n: i + 1 })}</strong>
-            {picked && (
-              <span>
-                {t(`ride.agenda.${picked.busy[i] === '1' ? 'busy' : 'free'}`)}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-      <p className="agenda-said" role="status">
-        {t(`ride.agenda.${answer.kind}`, {
-          n: answer.kind === 'ok' ? answer.dentist : '',
-          time: picked?.time,
-        })}
-      </p>
-      <button
-        type="button"
-        className="agenda-see"
-        aria-expanded={code}
-        onClick={() => setCode(!code)}
-      >
-        {t('ride.agenda.see')}
-      </button>
-      {code && (
-        <figure className="agenda-code">
-          <pre tabIndex={0}>
+        </div>
+        {code && (
+          <pre className="agenda-code">
             <code>{CODE}</code>
           </pre>
-          <figcaption>{t('ride.agenda.source')}</figcaption>
-        </figure>
-      )}
+        )}
+      </div>
+      <div className="agenda-app">
+        <p className="agenda-brand">
+          NexusOdonto <small>{t('ride.agenda.live')}</small>
+        </p>
+        <dl className="agenda-stats">
+          {(
+            [
+              ['today', booked],
+              ['free', open(day)],
+              ['points', points],
+            ] as const
+          ).map(([name, value]) => (
+            <div key={name}>
+              <dt>{t(`ride.agenda.stats.${name}`)}</dt>
+              <dd key={value}>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <table className="agenda-day">
+          <caption className="sr-only">{t('ride.agenda.calendar')}</caption>
+          <thead>
+            <tr>
+              <td />
+              {DENTISTS.map((n) => (
+                <th scope="col" key={n}>
+                  {t('ride.agenda.dentist', { n })}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {HOURS.slice(0, -1).map((hour) => (
+              <tr key={hour.at} data-lunch={hour.at === 750}>
+                <th scope="row">{hour.time}</th>
+                {hour.at === 750 ? (
+                  <td colSpan={3}>{t('ride.agenda.lunch')}</td>
+                ) : (
+                  DENTISTS.map((n) => {
+                    const b = day.find(
+                      (x) => x.at === hour.at && x.dentist === n,
+                    );
+                    return (
+                      <td key={n}>
+                        {b && (
+                          <span data-new={!!b.patient}>
+                            {b.patient
+                              ? t('ride.agenda.patient', { n: b.patient })
+                              : t('ride.agenda.taken')}
+                          </span>
+                        )}
+                      </td>
+                    );
+                  })
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

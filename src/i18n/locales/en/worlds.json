@@ -25,18 +25,10 @@
   "next": "Next project",
   "ride": {
     "label": "Buy from SmartInventory",
-    "stock_one": "{{count}} laptop left. Buy it.",
-    "stock_other": "{{count}} laptops left. Buy them all.",
-    "empty": "Sold out. Try buying again.",
-    "buy": "Buy",
-    "starting": "Starting .NET…",
     "openCode": "See the C#",
     "closeCode": "Close the C#",
     "restock": "Restock",
     "sold_zero": "Sold. That was the last one.",
-    "sold_one": "Sold. {{count}} left.",
-    "sold_other": "Sold. {{count}} left.",
-    "none": "None left. The sale is rejected and the stock stays the same.",
     "error": ".NET could not load. Try again.",
     "runTests": "Run the tests",
     "pass": "Pass",
@@ -99,20 +91,71 @@
       }
     },
     "agenda": {
-      "title": "Book an appointment",
-      "text": "Three dentists, 8 to 18, lunch from 12 to 14. You ask for Dentist 1.",
       "dentist": "Dentist {{n}}",
-      "busy": "Busy",
-      "free": "Free",
-      "idle": "Pick a time.",
       "wait": "Asking .NET…",
-      "ok": "Booked at {{time}} with Dentist {{n}}.",
       "fuera": "{{time}} is lunch time.",
       "lleno": "No dentist is free at that time. Please pick another one.",
       "error": ".NET could not load. Try again.",
-      "see": "See the schedule rule",
-      "source": "Hours and lunch: NexusOdonto’s AvailabilityRules.cs, unchanged. Assignment follows its AppointmentService."
+      "title": "Fill the schedule",
+      "text": "Give each patient a time before they leave. NexusOdonto’s real C# decides whether it fits and who sees them.",
+      "patient": "Patient {{n}}",
+      "wish": {
+        "morning": "Prefers the morning",
+        "afternoon": "Prefers the afternoon",
+        "any": "Any time"
+      },
+      "hours": "Hours",
+      "ok": "Booked with {{dentist}}. +10",
+      "wished": "Booked with {{dentist}}, just as asked. +15",
+      "gone": "They got tired of waiting.",
+      "closed": "Day closed: {{booked}} of {{total}} patients booked.",
+      "again": "Another day",
+      "live": "● Live",
+      "stats": {
+        "today": "Booked today",
+        "free": "Free slots",
+        "points": "Points"
+      },
+      "calendar": "Today’s schedule",
+      "lunch": "Lunch",
+      "taken": "Taken",
+      "openCode": "See the schedule rule"
     },
-    "end": "The pipe reaches contact"
+    "end": "The pipe reaches contact",
+    "shop": {
+      "title": "Run the shop",
+      "how": "Hand each customer what they ask for before they leave. Every sale is decided by SmartInventory’s real C#.",
+      "customer": "Customer {{n}}",
+      "wants": "One {{product}}, please",
+      "products": {
+        "laptop": "laptop",
+        "mouse": "mouse",
+        "monitor": "monitor"
+      },
+      "units_one": "{{count}} left",
+      "units_other": "{{count}} left",
+      "queue_one": "{{count}} customer in line",
+      "queue_other": "{{count}} customers in line",
+      "intro": "Tap the product they ask for.",
+      "loading": "Starting .NET…",
+      "sold": "Sold. {{count}} left.",
+      "last": "Sold. That was the last one.",
+      "none": "Out of stock: the C# rejected the sale. Restock the shelf.",
+      "wrong": "They asked for a {{product}}.",
+      "restocked": "Shelf restocked.",
+      "gone": "They got tired of waiting.",
+      "error": ".NET could not load. Try again.",
+      "closed": "Closed: you served {{served}} of {{total}}.",
+      "again": "Another shift",
+      "live": "● Live",
+      "stats": {
+        "today": "Today’s sales",
+        "served": "Served",
+        "low": "Low stock",
+        "lost": "Left"
+      },
+      "invoices": "Latest invoices",
+      "noInvoices": "No sales yet."
+    }
   }
 }

@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMotionMode } from '@/shared/motion/MotionMode';
 import { ROUTES, type RideId } from './path';
-import type { Sale } from './RideCanvas';
 import { STOCK } from './stock';
 import './ride.css';
 
@@ -16,8 +15,6 @@ const PingPong = lazy(() =>
 const Agenda = lazy(() =>
   import('./Agenda').then((m) => ({ default: m.Agenda })),
 );
-/** Pantalla en la que se abre la tienda. */
-const OPEN = ROUTES.smart.arrive - 0.15;
 
 /** Tramo de tubería que lleva el erizo hasta el proyecto siguiente. */
 export function Ride({ id }: { id: RideId }) {
@@ -26,19 +23,15 @@ export function Ride({ id }: { id: RideId }) {
   const signs = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLElement>(null);
   const scroll = useRef(-1);
-  const sale = useRef<Sale | null>(null);
   const [near, setNear] = useState(false);
   // Una vez cerca, el juego se queda montado y conserva su marcador.
   const [seen, setSeen] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [stock, setStock] = useState(STOCK);
   useEffect(() => {
     const el = box.current;
     if (!el || still) return;
     const { dataset } = document.documentElement;
     const update = () => {
       scroll.current = -el.getBoundingClientRect().top / window.innerHeight;
-      setOpen(scroll.current > OPEN);
     };
     // El lienzo solo existe cerca de la pantalla: nunca hay varios a la vez.
     const close = new IntersectionObserver(
@@ -71,33 +64,22 @@ export function Ride({ id }: { id: RideId }) {
   const load = still || seen;
   // Lo que se juega al final de la tubería. Su sitio está reservado desde el
   // principio: al aparecer no empuja lo que viene después.
-  const table = (id === 'nexus' || id === 'pingpong') && (
-    <div className="ride-game">
+  const table = id !== 'contact' && (
+    <div className={`ride-game game-${id}`}>
       {load && (
         <Suspense fallback={null}>
-          {id === 'nexus' ? <Agenda /> : <PingPong still={still} />}
+          {id === 'smart' ? (
+            <Shop still={still} />
+          ) : id === 'nexus' ? (
+            <Agenda still={still} />
+          ) : (
+            <PingPong still={still} />
+          )}
         </Suspense>
       )}
     </div>
   );
-  if (still && id !== 'smart') return table || null;
-  const shop = load && id === 'smart' && (
-    <Suspense fallback={null}>
-      <Shop
-        on={still || open}
-        still={still}
-        stock={stock}
-        setStock={setStock}
-        sale={sale}
-      />
-    </Suspense>
-  );
-  if (still)
-    return (
-      <section className="ride ride-still" aria-label={t('ride.label')}>
-        {shop}
-      </section>
-    );
+  if (still) return table || null;
   return (
     <>
       <section
@@ -119,8 +101,7 @@ export function Ride({ id }: { id: RideId }) {
                 <RideCanvas
                   id={id}
                   scroll={scroll}
-                  sale={sale}
-                  stock={stock}
+                  stock={STOCK}
                   layer={signs}
                 />
               </Suspense>
@@ -131,7 +112,6 @@ export function Ride({ id }: { id: RideId }) {
               <Signs id={id} ref={signs} />
             </Suspense>
           )}
-          {shop}
         </div>
       </section>
       {table}

@@ -25,18 +25,10 @@
   "next": "Proyecto siguiente",
   "ride": {
     "label": "Compra en SmartInventory",
-    "stock_one": "Queda {{count}} portátil. Cómpralo.",
-    "stock_other": "Quedan {{count}} portátiles. Compra hasta agotarlos.",
-    "empty": "Se agotó. Intenta comprar otra vez.",
-    "buy": "Comprar",
-    "starting": "Encendiendo .NET…",
     "openCode": "Ver el C#",
     "closeCode": "Cerrar el C#",
     "restock": "Reponer",
     "sold_zero": "Vendido. Era el último.",
-    "sold_one": "Vendido. Queda {{count}}.",
-    "sold_other": "Vendido. Quedan {{count}}.",
-    "none": "No quedan. La venta se rechaza y el stock no cambia.",
     "error": "No se pudo cargar .NET. Intenta de nuevo.",
     "runTests": "Ejecutar las pruebas",
     "pass": "Pasa",
@@ -99,20 +91,71 @@
       }
     },
     "agenda": {
-      "title": "Pide una cita",
-      "text": "Tres odontólogos, de 8 a 18 y con almuerzo de 12 a 14. Pides con el Odontólogo 1.",
       "dentist": "Odontólogo {{n}}",
-      "busy": "Ocupado",
-      "free": "Libre",
-      "idle": "Elige una hora.",
       "wait": "Preguntando a .NET…",
-      "ok": "Cita a las {{time}} con el Odontólogo {{n}}.",
       "fuera": "A las {{time}} es la hora de almuerzo.",
       "lleno": "No hay odontólogos disponibles en ese horario. Por favor selecciona otra hora.",
       "error": "No se pudo cargar .NET. Intenta de nuevo.",
-      "see": "Ver la regla del horario",
-      "source": "Horario y almuerzo: AvailabilityRules.cs de NexusOdonto, sin cambios. El reparto sigue su AppointmentService."
+      "title": "Llena la agenda",
+      "text": "Dale hora a cada paciente antes de que se vaya. El C# real de NexusOdonto decide si se puede y quién atiende.",
+      "patient": "Paciente {{n}}",
+      "wish": {
+        "morning": "Prefiere en la mañana",
+        "afternoon": "Prefiere en la tarde",
+        "any": "A cualquier hora"
+      },
+      "hours": "Horas",
+      "ok": "Agendado con {{dentist}}. +10",
+      "wished": "Agendado con {{dentist}}, a su gusto. +15",
+      "gone": "Se cansó de esperar.",
+      "closed": "Día cerrado: {{booked}} de {{total}} pacientes con cita.",
+      "again": "Otro día",
+      "live": "● En vivo",
+      "stats": {
+        "today": "Citas hoy",
+        "free": "Cupos libres",
+        "points": "Puntos"
+      },
+      "calendar": "Agenda del día",
+      "lunch": "Almuerzo",
+      "taken": "Ocupado",
+      "openCode": "Ver la regla del horario"
     },
-    "end": "La tubería llega a contacto"
+    "end": "La tubería llega a contacto",
+    "shop": {
+      "title": "Atiende la tienda",
+      "how": "Entrega lo que pide cada cliente antes de que se vaya. Cada venta la decide el C# real de SmartInventory.",
+      "customer": "Cliente {{n}}",
+      "wants": "Quiero un {{product}}",
+      "products": {
+        "laptop": "portátil",
+        "mouse": "mouse",
+        "monitor": "monitor"
+      },
+      "units_one": "Queda {{count}}",
+      "units_other": "Quedan {{count}}",
+      "queue_one": "{{count}} cliente en la fila",
+      "queue_other": "{{count}} clientes en la fila",
+      "intro": "Toca el producto que te piden.",
+      "loading": "Encendiendo .NET…",
+      "sold": "Vendido. Queda {{count}}.",
+      "last": "Vendido. Era el último.",
+      "none": "No quedan: el C# rechazó la venta. Repón el estante.",
+      "wrong": "Pidió un {{product}}.",
+      "restocked": "Estante repuesto.",
+      "gone": "Se cansó de esperar.",
+      "error": "No se pudo cargar .NET. Intenta otra vez.",
+      "closed": "Cerraste: atendiste {{served}} de {{total}}.",
+      "again": "Otro turno",
+      "live": "● En vivo",
+      "stats": {
+        "today": "Ventas del día",
+        "served": "Atendidos",
+        "low": "Bajo stock",
+        "lost": "Se fueron"
+      },
+      "invoices": "Últimas facturas",
+      "noInvoices": "Aún no hay ventas."
+    }
   }
 }

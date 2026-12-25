@@ -1,14 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Dos portátiles: dos ventas y un rechazo, decididos por el C#. */
+/** Los tres primeros clientes piden portátil y solo hay dos: decide el C#. */
 async function buyAll(page: Page) {
   const result = page.locator('.shop-result');
-  const buy = page.locator('.shop-buy');
+  const laptop = page.locator('.shop-item', { hasText: 'portátil' });
   for (const text of ['Queda 1', 'Era el último', 'No quedan']) {
-    await expect(buy).toHaveAttribute('aria-disabled', 'false');
-    await buy.click();
+    await expect(laptop).toHaveAttribute('aria-disabled', 'false');
+    await laptop.click();
     await expect(result).toContainText(text, { timeout: 15_000 });
   }
+  await expect(page.locator('.shop-invoices tr')).toHaveCount(2);
   await page.getByRole('button', { name: 'Ver el C#' }).click();
   await page.getByRole('button', { name: 'Ejecutar las pruebas' }).click();
   await expect(page.locator('.shop-code li')).toHaveText([
@@ -18,39 +19,24 @@ async function buyAll(page: Page) {
     /^Pasa/,
   ]);
 }
-test('rides from Kodetto to the shop and only then loads .NET', async ({
-  page,
-}) => {
+test('serves the queue and only then loads .NET', async ({ page }) => {
   const net: string[] = [];
   page.on('request', (r) => {
     if (r.url().includes('/_framework/')) net.push(r.url());
   });
   await page.goto('/');
-  const ride = page.locator('.ride-smart');
-  await ride.waitFor({ state: 'attached' });
-  await expect(page.locator('.shop')).toBeHidden();
-  await expect(async () => {
-    await ride.evaluate((el) =>
-      window.scrollTo({
-        top:
-          window.scrollY +
-          el.getBoundingClientRect().top +
-          window.innerHeight * 3.3,
-        behavior: 'instant',
-      }),
-    );
-    await expect(page.locator('.shop')).toBeVisible({ timeout: 1000 });
-  }).toPass();
+  await page.locator('.ride-smart + .ride-game').scrollIntoViewIfNeeded();
+  await page.locator('.shop').scrollIntoViewIfNeeded();
   expect(net).toEqual([]);
   await buyAll(page);
 });
 test.describe('without motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
-  test('keeps the shop and drops the pipes', async ({ page }) => {
+  test('keeps the games and drops the pipes', async ({ page }) => {
     await page.goto('/');
     await page.locator('.shop').scrollIntoViewIfNeeded();
-    await expect(page.locator('.ride')).toHaveCount(1);
-    await expect(page.locator('.ride canvas')).toHaveCount(0);
+    await expect(page.locator('.ride')).toHaveCount(0);
+    await expect(page.locator('.patience')).toHaveCount(0);
     await buyAll(page);
   });
 });

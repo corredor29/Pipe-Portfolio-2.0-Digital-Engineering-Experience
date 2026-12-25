@@ -5,7 +5,6 @@ import {
   dust,
   flanges,
   hedgehog,
-  laptop,
   mix,
   store,
   tube,
@@ -13,15 +12,10 @@ import {
 } from './draw';
 import { ROUTES, routeFor, spotAt, type RideId, type Route } from './path';
 
-export interface Sale {
-  start: number;
-  ok: boolean;
-}
 interface Props {
   id: RideId;
   /** Pantallas bajadas desde que la escena toca el borde de arriba. */
   scroll: RefObject<number>;
-  sale: RefObject<Sale | null>;
   stock: number;
   /** Capa de letreros: se mueve con la misma cámara. */
   layer: RefObject<HTMLDivElement | null>;
@@ -29,9 +23,8 @@ interface Props {
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
-const pop = (t: number) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
 
-export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
+export default function RideCanvas({ id, scroll, stock, layer }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const left = useRef(stock);
   useEffect(() => {
@@ -114,45 +107,8 @@ export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
         hog.sy += stretch;
       }
 
-      let light = '#5b6b7a';
+      const light = '#5b6b7a';
       let mark = 0;
-      let box: { x: number; y: number; turn: number; size: number } | null =
-        null;
-      const deal = sale.current;
-      if (deal && spot.shop === 1) {
-        const t = (now - deal.start) / 1000;
-        const go = clamp(t / 0.55);
-        const back = clamp((t - (deal.ok ? 1.5 : 0.85)) / 0.6);
-        const near = counter.x - 84 * shopSize - 62 * grown;
-        hog.x = lerp(lerp(route.stop.x, near, smooth(go)), route.stop.x, back);
-        const returning = back > 0 && back < 1;
-        hog.running = go < 1 || returning;
-        hog.turn = t * 26;
-        hog.dir = returning ? -1 : 1;
-        if (t > 0.55) light = deal.ok ? '#00ece0' : '#ff4655';
-        if (deal.ok && t > 0.6 && t < 1.4) {
-          hog.y -= Math.abs(Math.sin((t - 0.6) * 7.8)) * 34 * size;
-          mark = pop(clamp((t - 0.6) / 0.35));
-        }
-        if (!deal.ok && t > 0.55 && back < 1) {
-          hog.tilt = -(t - 0.55) * 12 * (1 - back);
-          hog.y -= Math.abs(Math.sin((t - 0.55) * 6)) * 60 * size * (1 - back);
-          if (t < 0.7) {
-            hog.sx = 0.7;
-            hog.sy = 1.3;
-          }
-        }
-        const f = clamp((t - 0.6) / 1.3);
-        if (deal.ok && f > 0 && f < 1)
-          box = {
-            x: lerp(counter.x, w + 60, f),
-            y: route.stop.y - 100 * shopSize - Math.sin(f * Math.PI) * 130 * f,
-            turn: f * 7,
-            size: shopSize * (1 - 0.35 * f),
-          };
-        if (t > 2.4) sale.current = null;
-      }
-
       const { bg } = PALETTE[id];
       const half = arrive * 0.45;
       c.fillStyle =
@@ -192,7 +148,6 @@ export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
       if (id === 'contact' && s >= arrive - 0.05) mark = 1;
       if (mark > 0)
         codeMark(c, hog.x + 30 * grown, hog.y - 62 * grown, mark * grown);
-      if (box) laptop(c, box.x, box.y, box.size, box.turn);
       c.restore();
 
       const signs = layer.current;
@@ -205,6 +160,6 @@ export default function RideCanvas({ id, scroll, sale, stock, layer }: Props) {
     };
     frame = requestAnimationFrame(paint);
     return () => cancelAnimationFrame(frame);
-  }, [id, scroll, sale, layer]);
+  }, [id, scroll, layer]);
   return <canvas ref={ref} />;
 }

@@ -484,7 +484,7 @@ export const projects: readonly Project[] = [
     links: [
       {
         label: { es: 'Descargar APK', en: 'Download APK' },
-        url: '/descargas/zentra-0.2.0.apk',
+        url: '/descargas/zentra-0.3.0.apk',
       },
       {
         label: {

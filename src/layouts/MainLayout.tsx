@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import {
   Outlet,
   ScrollRestoration,
@@ -10,6 +10,11 @@ import { Navbar } from '@/shared/components/navigation/Navbar';
 import { SkipLink } from '@/shared/components/navigation/SkipLink';
 import { Footer } from '@/shared/components/layout/Footer';
 import { Spinner } from '@/shared/components/feedback/Spinner';
+import { useAfterFirstPaint } from '@/shared/hooks/useAfterFirstPaint';
+// La terminal se descarga después de pintar la página.
+const Terminal = lazy(() =>
+  import('@/features/extras').then((m) => ({ default: m.Terminal })),
+);
 function hashTarget(hash: string) {
   try {
     return document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -23,6 +28,7 @@ export function MainLayout() {
   const type = useNavigationType();
   const previousPath = useRef(pathname);
   const landed = useRef(false);
+  const painted = useAfterFirstPaint();
   useEffect(() => {
     if (navigation.state === 'idle') {
       // Al volver atrás manda la posición guardada, no el enlace antiguo.
@@ -50,6 +56,11 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      {painted && (
+        <Suspense fallback={null}>
+          <Terminal />
+        </Suspense>
+      )}
       <ScrollRestoration />
     </>
   );

@@ -1,0 +1,101 @@
+/* Terminal: un botón discreto y una ventana abajo a la derecha. */
+.term-open {
+  position: fixed;
+  right: clamp(0.5rem, 1.5vw, 1.25rem);
+  bottom: clamp(0.5rem, 1.5vw, 1.25rem);
+  z-index: 30;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #2b3945;
+  border-radius: 0.7rem;
+  background: #0b0f13;
+  color: #7dffb0;
+  font:
+    700 0.95rem/1 'JetBrains Mono',
+    ui-monospace,
+    Consolas,
+    monospace;
+  cursor: pointer;
+}
+.term-open:hover,
+.term-open:focus-visible {
+  border-color: #7dffb0;
+}
+.term {
+  position: fixed;
+  right: clamp(0.5rem, 1.5vw, 1.25rem);
+  bottom: clamp(0.5rem, 1.5vw, 1.25rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(40rem, calc(100vw - 1rem));
+  height: min(26rem, 70vh);
+  border: 2px solid #2b3945;
+  border-radius: 0.8rem;
+  background: #0b0f13;
+  color: #d7e3ea;
+  font:
+    0.875rem/1.55 'JetBrains Mono',
+    ui-monospace,
+    Consolas,
+    monospace;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+.term-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  background: #151c23;
+  color: #8fa3ad;
+}
+.term-bar button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.term-log {
+  flex: 1;
+  padding: 0.75rem 0.9rem;
+  overflow-y: auto;
+}
+.term-log p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term-log p[data-typed='true'] {
+  margin-top: 0.4rem;
+  color: #7dffb0;
+}
+.term form {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid #1d2730;
+}
+.term label {
+  color: #7dffb0;
+  white-space: nowrap;
+}
+.term input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* Por debajo de 16px, iOS acerca la página al enfocar. */
+  font-size: max(1em, 16px);
+}
+@media (max-width: 560px) {
+  .term label {
+    display: none;
+  }
+}
